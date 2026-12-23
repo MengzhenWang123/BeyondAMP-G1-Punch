@@ -49,7 +49,6 @@ def punch_success_reward(env: "ManagerBasedRLEnv", command_name: str):
     first_hit = command.is_attack & command.on_time_hit & ~command.success_reward_paid
     if first_hit.any():
         command.success_reward_paid |= first_hit
-        command._task_counts[1] += first_hit.sum()
     return first_hit.float()
 
 
@@ -61,10 +60,14 @@ def punch_post_hit_stability_reward(env: "ManagerBasedRLEnv", command_name: str,
     return (raw * (~command.is_attack).float()).reshape(-1)
 
 
-def _recover_gate(command: "UniformPunchCommand", delay: float = 0.0, ramp: float = 0.30):
+def _recover_gate(command: "UniformPunchCommand", delay: float = 0.0, ramp: float = 0.30, hit_scaled: bool = True):
     age = command._recover_elapsed[:, 0]
-    g = ((age - delay) / ramp).clamp(0.0, 1.0)
-    return g * command.is_recover.float()
+    g = ((age - delay) / ramp).clamp(0.0, 1.0) * command.is_recover.float()
+    if hit_scaled:
+        # Full recovery reward only after a real hit; missed timeout gets 25% base stability credit
+        scale = torch.where(command.success_reward_paid, torch.ones_like(g), torch.full_like(g, 0.25))
+        g = g * scale
+    return g
 
 
 def fist_return(env: "ManagerBasedRLEnv", command_name: str):
@@ -89,7 +92,7 @@ def torso_upright(env: "ManagerBasedRLEnv", command_name: str):
 def fist_late_speed(env: "ManagerBasedRLEnv", command_name: str):
     c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
     speed = c.hand_lin_vel_w.norm(dim=1)
-    gate = _recover_gate(c, delay=0.40, ramp=0.25) + c.is_wait.float()
+    gate = _recover_gate(c, delay=0.40, ramp=0.25, hit_scaled=False) + c.is_wait.float()
     return gate.clamp(0.0, 1.0) * ((speed - 0.12) / 1.0).clamp(0.0, 1.0)
 
 

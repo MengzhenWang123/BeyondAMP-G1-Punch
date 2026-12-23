@@ -81,6 +81,9 @@ class AMPOnPolicyRunner:
         self.tot_time = 0.0
         self.current_learning_iteration = 0
         self.base_checkpoint = None
+        self.warm_start_lr = 1e-4
+        self.critic_warmup_iters = int(os.environ.get("V5_CRITIC_WARMUP", "30"))
+        self._actor_frozen = False
         # Phase-specific AMP weights: [WAIT, ATTACK, RECOVER]
         self.phase_amp_lerp = torch.tensor([0.00, 0.30, 0.05], device=self.device, dtype=torch.float32)
 
@@ -117,6 +120,26 @@ class AMPOnPolicyRunner:
 
         tot_iter = self.current_learning_iteration + num_learning_iterations
         for it in range(self.current_learning_iteration, tot_iter):
+            # Critic warmup: freeze actor + std during early warm-start iters so distorted GAE
+            # from 3s->12s return scale jump cannot corrupt the pretrained 3cm punch actor.
+            should_freeze = (self.base_checkpoint is not None) and (it < self.critic_warmup_iters)
+            if should_freeze != self._actor_frozen:
+                for p in self.alg.actor_critic.actor.parameters():
+                    p.requires_grad_(not should_freeze)
+                self.alg.actor_critic.std.requires_grad_(not should_freeze)
+                self._actor_frozen = should_freeze
+                target_lr = 5e-4 if should_freeze else self.warm_start_lr
+                self.alg.learning_rate = target_lr
+                for g in self.alg.optimizer.param_groups:
+                    g["lr"] = target_lr
+                if amp_sync.rank == 0:
+                    state = f"FROZEN (critic warmup, lr={target_lr})" if should_freeze else f"UNFROZEN (joint fine-tune, reset lr={target_lr})"
+                    print(f"[V5_WARMUP] it={it} actor+std {state}", flush=True)
+            if self._actor_frozen:
+                # Prevent adaptive KL scheduler (kl=0 while frozen) from inflating lr
+                self.alg.learning_rate = 5e-4
+                for g in self.alg.optimizer.param_groups:
+                    g["lr"] = 5e-4
             start = time.time()
             with torch.inference_mode():
                 for _ in range(self.num_steps_per_env):
@@ -181,8 +204,8 @@ class AMPOnPolicyRunner:
                     hit_rate = 100.0 * tc[1] / max(1, tc[0])
                     rep_rate = 100.0 * tc[2] / max(1, tc[0])
                     print(
-                        f"V5_METRICS it={it+1} started={tc[0]} hit={tc[1]} ({hit_rate:.2f}%) "
-                        f"repeat={tc[2]} ({rep_rate:.2f}%) completed={tc[3]} "
+                        f"V5_METRICS it={it+1} finished={tc[0]} hit={tc[1]} ({hit_rate:.2f}%) "
+                        f"repeat={tc[2]} ({rep_rate:.2f}%) rec_done={tc[3]} "
                         f"coll={collection_time:.3f}s learn={learn_time:.3f}s",
                         flush=True,
                     )
@@ -317,7 +340,8 @@ class AMPOnPolicyRunner:
             self.base_checkpoint = os.path.basename(path)
             self.current_learning_iteration = 0
             # Fresh Adam optimizer for expanded first layer; gentle fine-tune LR
-            lr = float(warm_start_lr) if warm_start_lr is not None else 5e-4
+            lr = float(warm_start_lr) if warm_start_lr is not None else 1e-4
+            self.warm_start_lr = lr
             self.alg.learning_rate = lr
             for g in self.alg.optimizer.param_groups:
                 g["lr"] = lr

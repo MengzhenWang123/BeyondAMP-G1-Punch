@@ -41,8 +41,8 @@ class UniformPunchCommand(CommandTerm):
         self._radius = torch.full((self.num_envs,), cfg.hit_check.pos_eps, device=self.device)
         self._frame_step = -1
 
-        # Continuous task statistics (per-task, not per-episode reset)
-        self._task_counts = torch.zeros(4, device=self.device, dtype=torch.long)  # [started, hit, repeat_approach, completed]
+        # Continuous task statistics: [attack_finished, attack_hit, repeat_approach, recover_completed]
+        self._task_counts = torch.zeros(4, device=self.device, dtype=torch.long)
         self._valid_episode = torch.zeros(self.num_envs, device=self.device, dtype=torch.bool)
         self._episode_counts = torch.zeros(2, device=self.device, dtype=torch.long)
         self._legacy_seen = torch.zeros(self.num_envs, device=self.device, dtype=torch.bool)
@@ -147,11 +147,13 @@ class UniformPunchCommand(CommandTerm):
         self._strict_seen[env_ids] = False
         self._strict_step[env_ids] = False
         self._legacy_seen[env_ids] = False
-        self._task_counts[0] += len(env_ids)
 
     def _enter_recover(self, env_ids: torch.Tensor):
         if len(env_ids) == 0:
             return
+        # Record exact per-task outcome when ATTACK finishes (hit or timeout)
+        self._task_counts[0] += len(env_ids)
+        self._task_counts[1] += self.success_reward_paid[env_ids].sum()
         step = self._env.common_step_counter
         self._phase[env_ids] = PHASE_RECOVER
         self._phase_start_step[env_ids] = step
