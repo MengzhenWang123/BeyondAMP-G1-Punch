@@ -52,20 +52,20 @@ class G1PunchObservationsCfg(ObservationsCfg):
 
 @configclass
 class G1PunchRewardsCfg(RewardsCfg):
-    # v5.1: Make 3cm punch success dominant so policy never trades punching for passive standing
+    # v5.2: Keep dominant 3cm punch reward while raising WAIT/RECOVER stillness & anti-repeat to matching scale
     punch_dist_reward = RewTerm(punch_mdp.punch_dist_reward, params={"command_name": "punch_command"}, weight=1.2)
     punch_velocity_reward = RewTerm(punch_mdp.punch_velocity_reward, params={"command_name": "punch_command"}, weight=0.8)
     punch_on_time_hit_reward = RewTerm(punch_mdp.punch_on_time_hit_reward, params={"command_name": "punch_command"}, weight=0.0)
     punch_success_reward = RewTerm(punch_mdp.punch_success_reward, params={"command_name": "punch_command"}, weight=250.0)
-    punch_post_hit_stability_reward = RewTerm(punch_mdp.punch_post_hit_stability_reward, params={"command_name": "punch_command"}, weight=0.15)
+    punch_post_hit_stability_reward = RewTerm(punch_mdp.punch_post_hit_stability_reward, params={"command_name": "punch_command"}, weight=0.30)
 
-    # Balanced recovery + WAIT standing + strong anti-repeat penalty
-    fist_return = RewTerm(punch_mdp.fist_return, params={"command_name": "punch_command"}, weight=0.25)
-    torso_upright = RewTerm(punch_mdp.torso_upright, params={"command_name": "punch_command"}, weight=0.15)
-    fist_late_speed = RewTerm(punch_mdp.fist_late_speed, params={"command_name": "punch_command"}, weight=-0.15)
-    wait_ready_pose = RewTerm(punch_mdp.wait_ready_pose, params={"command_name": "punch_command"}, weight=0.25)
-    wait_stillness = RewTerm(punch_mdp.wait_stillness, params={"command_name": "punch_command"}, weight=0.20)
-    repeat_punch_penalty = RewTerm(punch_mdp.repeat_punch_penalty, params={"command_name": "punch_command"}, weight=-1.50)
+    # Strong WAIT standing + RECOVER fist return + anti-repeat penalties
+    fist_return = RewTerm(punch_mdp.fist_return, params={"command_name": "punch_command"}, weight=1.50)
+    torso_upright = RewTerm(punch_mdp.torso_upright, params={"command_name": "punch_command"}, weight=0.60)
+    fist_late_speed = RewTerm(punch_mdp.fist_late_speed, params={"command_name": "punch_command"}, weight=-1.20)
+    wait_ready_pose = RewTerm(punch_mdp.wait_ready_pose, params={"command_name": "punch_command"}, weight=1.20)
+    wait_stillness = RewTerm(punch_mdp.wait_stillness, params={"command_name": "punch_command"}, weight=1.00)
+    repeat_punch_penalty = RewTerm(punch_mdp.repeat_punch_penalty, params={"command_name": "punch_command"}, weight=-4.00)
 
 
 @configclass
