@@ -1,0 +1,125 @@
+"""Phase-gated task rewards for continuous WAIT -> ATTACK -> RECOVER -> WAIT punch control."""
+
+import torch
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from isaaclab.envs import ManagerBasedRLEnv
+    from isaaclab.assets import Articulation
+    from .commands import UniformPunchCommand
+
+
+def punch_dist_reward_raw(env: "ManagerBasedRLEnv", command_name: str):
+    command: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    dist = torch.norm(command.hand_pos_w - command.target_pos_w, dim=-1)
+    return torch.exp(-dist)
+
+
+def punch_dist_reward(env: "ManagerBasedRLEnv", command_name: str):
+    raw = punch_dist_reward_raw(env, command_name)
+    command: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    active = command.is_attack & command.is_punch_action_time & ~command.success_reward_paid
+    return (raw * active.float()).reshape(-1)
+
+
+def punch_velocity_reward_raw(env: "ManagerBasedRLEnv", command_name: str):
+    command: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    dir_vec = command.target_pos_w - command.hand_pos_w
+    dir_unit = dir_vec / dir_vec.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+    vel_proj = torch.sum(command.hand_lin_vel_w * dir_unit, dim=-1)
+    return torch.clamp(vel_proj, min=0.0)
+
+
+def punch_velocity_reward(env: "ManagerBasedRLEnv", command_name: str):
+    raw = punch_velocity_reward_raw(env, command_name)
+    command: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    active = command.is_attack & command.is_punch_action_time & ~command.success_reward_paid
+    return (raw * active.float()).reshape(-1)
+
+
+def punch_on_time_hit_reward(env: "ManagerBasedRLEnv", command_name: str):
+    command: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    return (command.is_expected_hit_time.float() * torch.norm(command.hand_lin_vel_w, dim=-1)).reshape(-1)
+
+
+def punch_success_reward(env: "ManagerBasedRLEnv", command_name: str):
+    command: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    command._refresh_time_flags()
+    command._update_hit_info()
+    first_hit = command.is_attack & command.on_time_hit & ~command.success_reward_paid
+    if first_hit.any():
+        command.success_reward_paid |= first_hit
+        command._task_counts[1] += first_hit.sum()
+    return first_hit.float()
+
+
+def punch_post_hit_stability_reward(env: "ManagerBasedRLEnv", command_name: str, asset_name: str = "robot"):
+    robot: "Articulation" = env.scene[asset_name]
+    command: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    base_ang_vel = robot.data.root_ang_vel_b
+    raw = torch.exp(-torch.norm(base_ang_vel, dim=-1))
+    return (raw * (~command.is_attack).float()).reshape(-1)
+
+
+def _recover_gate(command: "UniformPunchCommand", delay: float = 0.0, ramp: float = 0.30):
+    age = command._recover_elapsed[:, 0]
+    g = ((age - delay) / ramp).clamp(0.0, 1.0)
+    return g * command.is_recover.float()
+
+
+def fist_return(env: "ManagerBasedRLEnv", command_name: str):
+    from isaaclab.utils.math import quat_apply_inverse
+    c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    d = c.robot.data
+    local = quat_apply_inverse(d.body_quat_w[:, c._torso], c.hand_pos_w - d.body_pos_w[:, c._torso])
+    err2 = (local - c._ready_xyz).square().sum(-1)
+    # Active in RECOVER (ramped) and WAIT (full)
+    gate = _recover_gate(c, delay=0.0, ramp=0.30) + c.is_wait.float()
+    return gate.clamp(0.0, 1.0) * torch.exp(-err2 / (0.22 ** 2))
+
+
+def torso_upright(env: "ManagerBasedRLEnv", command_name: str):
+    c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    q = c.robot.data.body_quat_w[:, c._torso]
+    tilt_error = 2.0 * (q[:, 1].square() + q[:, 2].square())
+    gate = _recover_gate(c, delay=0.0, ramp=0.25) + c.is_wait.float()
+    return gate.clamp(0.0, 1.0) * torch.exp(-15.0 * tilt_error)
+
+
+def fist_late_speed(env: "ManagerBasedRLEnv", command_name: str):
+    c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    speed = c.hand_lin_vel_w.norm(dim=1)
+    gate = _recover_gate(c, delay=0.40, ramp=0.25) + c.is_wait.float()
+    return gate.clamp(0.0, 1.0) * ((speed - 0.12) / 1.0).clamp(0.0, 1.0)
+
+
+def wait_ready_pose(env: "ManagerBasedRLEnv", command_name: str):
+    """Encourage standing near default joint posture during WAIT and late RECOVER."""
+    c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    d = c.robot.data
+    q_err2 = (d.joint_pos - d.default_joint_pos).square().sum(-1)
+    gate = _recover_gate(c, delay=0.30, ramp=0.40) + c.is_wait.float()
+    return gate.clamp(0.0, 1.0) * torch.exp(-q_err2 / 1.5)
+
+
+def wait_stillness(env: "ManagerBasedRLEnv", command_name: str):
+    """Encourage low joint velocity and low base velocity during WAIT and late RECOVER."""
+    c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    d = c.robot.data
+    jvel2 = d.joint_vel.square().mean(-1)
+    bvel2 = d.root_lin_vel_b.square().sum(-1) + 0.5 * d.root_ang_vel_b.square().sum(-1)
+    gate = _recover_gate(c, delay=0.45, ramp=0.30) + c.is_wait.float()
+    return gate.clamp(0.0, 1.0) * torch.exp(-2.0 * jvel2 - 3.0 * bvel2)
+
+
+def repeat_punch_penalty(env: "ManagerBasedRLEnv", command_name: str):
+    """Penalize re-approaching or re-striking a latched target during RECOVER or WAIT."""
+    c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    # 1) Physics-step re-entry after leaving >=10cm
+    viol = c.repeat_violation.float()
+    # 2) Continuous deterrent: non-attack with latched target, moving toward target fast
+    non_atk = (~c.is_attack) & c._has_latched_target
+    dist, vel_proj = c._hand_target_kinematics()
+    near_reapproach = non_atk & c._left_after_attack & (dist < 0.14) & (vel_proj > 0.25)
+    soft = torch.where(near_reapproach, (vel_proj / 1.0).clamp(0.0, 1.0), torch.zeros_like(vel_proj))
+    return (viol + 0.5 * soft).clamp(0.0, 1.5)

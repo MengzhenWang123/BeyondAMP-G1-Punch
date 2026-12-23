@@ -1,0 +1,110 @@
+"""Continuous v5 G1 Punch environment config (12s no-reset episodes, 105-dim obs, phase-gated rewards)."""
+
+from isaaclab.utils import configclass
+from isaaclab.managers import RewardTermCfg as RewTerm
+from isaaclab.managers import EventTermCfg as EventTerm
+from isaaclab.managers import ObservationTermCfg as ObsTerm
+
+from robotlib.beyondMimic.robots.g1 import G1_ACTION_SCALE, G1_CYLINDER_CFG
+from amp_tasks.others.amp_env_cfg import AMPEnvCfg, RewardsCfg, EventCfg, ObservationsCfg
+
+from . import mdp as punch_mdp
+from isaaclab.envs import mdp
+
+
+def reset_mixed_joints(env, env_ids, position_range, velocity_range, ready_fraction=0.7):
+    import torch
+    if ready_fraction == 0.0:
+        return mdp.reset_joints_by_scale(env, env_ids, position_range, velocity_range)
+    if env_ids is None:
+        env_ids = torch.arange(env.num_envs, device=env.device)
+    ready = torch.rand(len(env_ids), device=env.device) < ready_fraction
+    mdp.reset_joints_by_offset(env, env_ids[ready], (-0.03, 0.03), (0.0, 0.0))
+    mdp.reset_joints_by_scale(env, env_ids[~ready], position_range, velocity_range)
+
+
+def vision_target(env, command_name):
+    return env.command_manager.get_term(command_name).actor_command
+
+
+@configclass
+class G1PunchCommands:
+    punch_command = punch_mdp.UniformPunchCommandCfg(
+        asset_name="robot",
+        hand_names=["right_wrist_yaw_link"],
+        resampling_time_range=(1.0e9, 1.0e9),
+    )
+
+
+@configclass
+class G1PunchObservationsCfg(ObservationsCfg):
+    @configclass
+    class PolicyCfg(ObservationsCfg.PolicyCfg):
+        punch_command = ObsTerm(func=vision_target, params={"command_name": "punch_command"})
+
+    @configclass
+    class PrivilegedCfg(ObservationsCfg.PrivilegedCfg):
+        punch_command = ObsTerm(func=mdp.generated_commands, params={"command_name": "punch_command"})
+
+    policy = PolicyCfg()
+    critic = PrivilegedCfg()
+
+
+@configclass
+class G1PunchRewardsCfg(RewardsCfg):
+    punch_dist_reward = RewTerm(punch_mdp.punch_dist_reward, params={"command_name": "punch_command"}, weight=0.3)
+    punch_velocity_reward = RewTerm(punch_mdp.punch_velocity_reward, params={"command_name": "punch_command"}, weight=0.3)
+    punch_on_time_hit_reward = RewTerm(punch_mdp.punch_on_time_hit_reward, params={"command_name": "punch_command"}, weight=0.0)
+    punch_success_reward = RewTerm(punch_mdp.punch_success_reward, params={"command_name": "punch_command"}, weight=50.0)
+    punch_post_hit_stability_reward = RewTerm(punch_mdp.punch_post_hit_stability_reward, params={"command_name": "punch_command"}, weight=0.3)
+
+    # Enhanced recovery + WAIT standing + anti-repeat rewards
+    fist_return = RewTerm(punch_mdp.fist_return, params={"command_name": "punch_command"}, weight=0.50)
+    torso_upright = RewTerm(punch_mdp.torso_upright, params={"command_name": "punch_command"}, weight=0.35)
+    fist_late_speed = RewTerm(punch_mdp.fist_late_speed, params={"command_name": "punch_command"}, weight=-0.20)
+    wait_ready_pose = RewTerm(punch_mdp.wait_ready_pose, params={"command_name": "punch_command"}, weight=0.60)
+    wait_stillness = RewTerm(punch_mdp.wait_stillness, params={"command_name": "punch_command"}, weight=0.45)
+    repeat_punch_penalty = RewTerm(punch_mdp.repeat_punch_penalty, params={"command_name": "punch_command"}, weight=-1.50)
+
+
+@configclass
+class G1PunchEvents(EventCfg):
+    reset_base = EventTerm(
+        func=mdp.reset_root_state_uniform,
+        mode="reset",
+        params={
+            "pose_range": {"x": (-0.5, 0.5), "y": (-0.5, 0.5), "yaw": (-3.14, 3.14)},
+            "velocity_range": {
+                "x": (0.0, 0.0), "y": (0.0, 0.0), "z": (0.0, 0.0),
+                "roll": (0.0, 0.0), "pitch": (0.0, 0.0), "yaw": (0.0, 0.0),
+            },
+        },
+    )
+    reset_robot_joints = EventTerm(
+        func=reset_mixed_joints,
+        mode="reset",
+        params={
+            "ready_fraction": 0.7,
+            "position_range": (-1.0, 1.0),
+            "velocity_range": (-1.0, 1.0),
+        },
+    )
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.reset_to_ref_motion_dataset = None
+
+
+@configclass
+class G1FlatEnvCfg(AMPEnvCfg):
+    observations = G1PunchObservationsCfg()
+    rewards = G1PunchRewardsCfg()
+    events = G1PunchEvents()
+    commands = G1PunchCommands()
+
+    def __post_init__(self):
+        super().__post_init__()
+        # 12s continuous episode (600 control steps) -> 2-3 sequential tasks without robot reset
+        self.episode_length_s = 12.0
+        self.scene.robot = G1_CYLINDER_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
+        self.actions.joint_pos.scale = G1_ACTION_SCALE
