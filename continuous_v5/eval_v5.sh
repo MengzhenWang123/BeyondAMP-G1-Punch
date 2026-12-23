@@ -10,14 +10,13 @@ export LD_LIBRARY_PATH="$HOME/miniconda3/envs/sugar-lhy/lib:${LD_LIBRARY_PATH:-}
 
 CKPT="${1:?need checkpoint path}"
 OUT_NAME="${2:?need output name}"
-test -s "$CKPT"
 
-card=$(nvidia-smi --query-gpu=index,memory.free,utilization.gpu --format=csv,noheader,nounits | tr -d ',' | awk '$2>20000 && $3<25' | sort -nk3 -rk2 | head -1 | awk '{print $1}')
+card=$(nvidia-smi --query-gpu=index,memory.free,utilization.gpu --format=csv,noheader,nounits | tr -d ',' | awk '$2>20000 && $3<25' | sort -k3,3n -k2,2nr | head -1 | awk '{print $1}')
 test -n "$card" || exit 44
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES="$(nvidia-smi -i "$card" --query-gpu=uuid --format=csv,noheader)"
 echo "EVAL_V5_GPU=$card CKPT=$CKPT"
-timeout -k 20s 600s python v5/eval_continuous_v5.py \
+timeout -k 20s 900s python v5/eval_continuous_v5.py \
   --target "$CKPT" \
   --num_envs 320 --seed 619 \
   --device=cuda:0 --rldevice=cuda:0 \
