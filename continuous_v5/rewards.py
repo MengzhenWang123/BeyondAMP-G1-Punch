@@ -27,7 +27,8 @@ def punch_velocity_reward_raw(env: "ManagerBasedRLEnv", command_name: str):
     dir_vec = command.target_pos_w - command.hand_pos_w
     dir_unit = dir_vec / dir_vec.norm(dim=-1, keepdim=True).clamp_min(1e-6)
     vel_proj = torch.sum(command.hand_lin_vel_w * dir_unit, dim=-1)
-    return torch.clamp(vel_proj, min=0.0)
+    # v5.3: cap velocity reward at 2.0 m/s for safe real-robot punch speed
+    return torch.clamp(vel_proj, min=0.0, max=2.0)
 
 
 def punch_velocity_reward(env: "ManagerBasedRLEnv", command_name: str):
@@ -97,12 +98,19 @@ def fist_late_speed(env: "ManagerBasedRLEnv", command_name: str):
 
 
 def wait_ready_pose(env: "ManagerBasedRLEnv", command_name: str):
-    """Encourage standing near default joint posture during WAIT and late RECOVER."""
+    """Encourage standing in boxing guard posture during WAIT and late RECOVER."""
     c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
     d = c.robot.data
-    q_err2 = (d.joint_pos - d.default_joint_pos).square().sum(-1)
+    q_err2 = (d.joint_pos - c._guard_joint_pos).square().sum(-1)
     gate = _recover_gate(c, delay=0.30, ramp=0.40) + c.is_wait.float()
     return gate.clamp(0.0, 1.0) * torch.exp(-q_err2 / 1.5)
+
+
+def fist_overspeed_penalty(env: "ManagerBasedRLEnv", command_name: str):
+    """v5.3: penalize fist linear speed above 2.4 m/s to keep peak punch speed in 2.0-2.5 m/s safe band."""
+    c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    speed = c.hand_lin_vel_w.norm(dim=1)
+    return ((speed - 2.4) / 1.0).clamp(0.0, 3.0)
 
 
 def wait_stillness(env: "ManagerBasedRLEnv", command_name: str):

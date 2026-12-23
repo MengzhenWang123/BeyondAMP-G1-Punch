@@ -89,12 +89,15 @@ def render_video(npz_path: Path, out_mp4: Path, title: str, env_idx: int = 0):
 
     W, H = 1280, 720
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    out_for_ff = str(out_mp4)
+    if out_for_ff.startswith("/mnt/c/"):
+        out_for_ff = "C:/" + out_for_ff[len("/mnt/c/"):]
     proc = subprocess.Popen(
         [
             str(ff), "-v", "error", "-y",
             "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "25", "-i", "-",
             "-c:v", "libx264", "-threads", "4", "-preset", "veryfast", "-crf", "18",
-            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out_mp4),
+            "-pix_fmt", "yuv420p", "-movflags", "+faststart", out_for_ff,
         ],
         stdin=subprocess.PIPE,
     )

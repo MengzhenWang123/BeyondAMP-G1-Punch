@@ -7,6 +7,7 @@ from isaaclab.managers import ObservationTermCfg as ObsTerm
 
 from robotlib.beyondMimic.robots.g1 import G1_ACTION_SCALE, G1_CYLINDER_CFG
 from amp_tasks.others.amp_env_cfg import AMPEnvCfg, RewardsCfg, EventCfg, ObservationsCfg
+from beyondAMP.obs_groups import AMPObsBaiscCfg
 
 from . import mdp as punch_mdp
 from isaaclab.envs import mdp
@@ -33,6 +34,16 @@ class G1PunchCommands:
         asset_name="robot",
         hand_names=["right_wrist_yaw_link"],
         resampling_time_range=(1.0e9, 1.0e9),
+        guard_joint_overrides={
+            "right_shoulder_pitch_joint": 0.45,
+            "right_shoulder_roll_joint": -0.22,
+            "right_shoulder_yaw_joint": 0.00,
+            "right_elbow_joint": -0.60,
+            "left_shoulder_pitch_joint": 0.35,
+            "left_shoulder_roll_joint": 0.22,
+            "left_shoulder_yaw_joint": 0.00,
+            "left_elbow_joint": -0.50,
+        },
     )
 
 
@@ -46,26 +57,33 @@ class G1PunchObservationsCfg(ObservationsCfg):
     class PrivilegedCfg(ObservationsCfg.PrivilegedCfg):
         punch_command = ObsTerm(func=mdp.generated_commands, params={"command_name": "punch_command"})
 
+    @configclass
+    class AMPAbsCfg(AMPObsBaiscCfg):
+        # v5.3 fix: match expert punch.npz absolute physical joint_pos (was joint_pos_rel)
+        joint_pos = ObsTerm(func=mdp.joint_pos)
+
     policy = PolicyCfg()
     critic = PrivilegedCfg()
+    amp = AMPAbsCfg()
 
 
 @configclass
 class G1PunchRewardsCfg(RewardsCfg):
-    # v5.2: Keep dominant 3cm punch reward while raising WAIT/RECOVER stillness & anti-repeat to matching scale
+    # v5.3: 3cm punch dominant + 2.0 m/s velocity cap + >2.4 m/s overspeed penalty + chest-guard WAIT/RECOVER
     punch_dist_reward = RewTerm(punch_mdp.punch_dist_reward, params={"command_name": "punch_command"}, weight=1.2)
     punch_velocity_reward = RewTerm(punch_mdp.punch_velocity_reward, params={"command_name": "punch_command"}, weight=0.8)
     punch_on_time_hit_reward = RewTerm(punch_mdp.punch_on_time_hit_reward, params={"command_name": "punch_command"}, weight=0.0)
     punch_success_reward = RewTerm(punch_mdp.punch_success_reward, params={"command_name": "punch_command"}, weight=250.0)
     punch_post_hit_stability_reward = RewTerm(punch_mdp.punch_post_hit_stability_reward, params={"command_name": "punch_command"}, weight=0.30)
 
-    # Strong WAIT standing + RECOVER fist return + anti-repeat penalties
+    # Strong chest-guard WAIT + RECOVER + anti-repeat + real-robot speed safety cap
     fist_return = RewTerm(punch_mdp.fist_return, params={"command_name": "punch_command"}, weight=1.50)
     torso_upright = RewTerm(punch_mdp.torso_upright, params={"command_name": "punch_command"}, weight=0.60)
     fist_late_speed = RewTerm(punch_mdp.fist_late_speed, params={"command_name": "punch_command"}, weight=-1.20)
     wait_ready_pose = RewTerm(punch_mdp.wait_ready_pose, params={"command_name": "punch_command"}, weight=1.20)
     wait_stillness = RewTerm(punch_mdp.wait_stillness, params={"command_name": "punch_command"}, weight=1.00)
     repeat_punch_penalty = RewTerm(punch_mdp.repeat_punch_penalty, params={"command_name": "punch_command"}, weight=-4.00)
+    fist_overspeed_penalty = RewTerm(punch_mdp.fist_overspeed_penalty, params={"command_name": "punch_command"}, weight=-2.00)
 
 
 @configclass

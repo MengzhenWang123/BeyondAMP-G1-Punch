@@ -85,7 +85,8 @@ class AMPOnPolicyRunner:
         self.critic_warmup_iters = int(os.environ.get("V5_CRITIC_WARMUP", "30"))
         self._actor_frozen = False
         # Phase-specific AMP weights: [WAIT, ATTACK, RECOVER]
-        self.phase_amp_lerp = torch.tensor([0.00, 0.30, 0.05], device=self.device, dtype=torch.float32)
+        # v5.3: stronger AMP style constraint during ATTACK (0.45) after fixing absolute joint_pos alignment
+        self.phase_amp_lerp = torch.tensor([0.00, 0.45, 0.05], device=self.device, dtype=torch.float32)
 
         _, _ = self.env.reset()
 
@@ -329,24 +330,28 @@ class AMPOnPolicyRunner:
                 raise RuntimeError(f"Incompatible parameter shape for {k}: {tuple(src_v.shape)} vs {tuple(dst_v.shape)}")
 
         self.alg.actor_critic.load_state_dict(new_sd, strict=True)
-        self.alg.discriminator.load_state_dict(loaded_dict["discriminator_state_dict"])
-        self.alg.amp_normalizer = loaded_dict["amp_normalizer"]
-        if "expert_weights" in loaded_dict and loaded_dict["expert_weights"].shape == self.alg.amp_data.weights.shape:
-            self.alg.amp_data.weights.copy_(loaded_dict["expert_weights"])
-        if "rescore_ptr" in loaded_dict:
-            self.alg.rescore_ptr = int(loaded_dict["rescore_ptr"])
+        reset_amp = os.environ.get("V5_RESET_AMP", "0") == "1"
+        if reset_amp:
+            print("[V5.3_RESET_AMP] Keeping fresh discriminator & amp_normalizer for absolute joint_pos AMP alignment", flush=True)
+        else:
+            self.alg.discriminator.load_state_dict(loaded_dict["discriminator_state_dict"])
+            self.alg.amp_normalizer = loaded_dict["amp_normalizer"]
+            if "expert_weights" in loaded_dict and loaded_dict["expert_weights"].shape == self.alg.amp_data.weights.shape:
+                self.alg.amp_data.weights.copy_(loaded_dict["expert_weights"])
+            if "rescore_ptr" in loaded_dict:
+                self.alg.rescore_ptr = int(loaded_dict["rescore_ptr"])
 
-        if expanded:
+        if expanded or reset_amp:
             self.base_checkpoint = os.path.basename(path)
             self.current_learning_iteration = 0
-            # Fresh Adam optimizer for expanded first layer; gentle fine-tune LR
+            # Fresh Adam optimizer; triggers critic+discriminator warmup (freeze actor+std for V5_CRITIC_WARMUP iters)
             lr = float(warm_start_lr) if warm_start_lr is not None else 1e-4
             self.warm_start_lr = lr
             self.alg.learning_rate = lr
             for g in self.alg.optimizer.param_groups:
                 g["lr"] = lr
             self.alg.optimizer.state.clear()
-            print(f"[WARM_START] Reset optimizer state, lr={lr}, base={self.base_checkpoint}", flush=True)
+            print(f"[WARM_START] Reset optimizer state, lr={lr}, base={self.base_checkpoint}, reset_amp={reset_amp}", flush=True)
         elif load_optimizer:
             self.alg.optimizer.load_state_dict(loaded_dict["optimizer_state_dict"])
             self.current_learning_iteration = int(loaded_dict.get("iter", 0))
