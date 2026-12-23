@@ -1,0 +1,31 @@
+{
+  "env.yaml": [
+    {
+      "key": ".rewards.punch_on_time_hit_reward.weight",
+      "B": "0.0",
+      "C_smoke": "0.3"
+    },
+    {
+      "key": ".scene.num_envs",
+      "B": "2048",
+      "C_smoke": "64"
+    },
+    {
+      "key": ".scene.terrain.num_envs",
+      "B": "2048",
+      "C_smoke": "64"
+    }
+  ],
+  "agent.yaml": [
+    {
+      "key": ".max_iterations",
+      "B": "5000",
+      "C_smoke": "10"
+    },
+    {
+      "key": ".run_name",
+      "B": "episode3_success50_gpu7_formal_20261101_r1",
+      "C_smoke": "C_smoke_ablation_generalization_20261103_r1"
+    }
+  ]
+}

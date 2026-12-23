@@ -1,0 +1,30 @@
+# Local credentials and machine runtime
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*credential*
+*secret*
+本地私密/
+tmp/
+.codex/
+.codex-research/
+# Runtime/cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+conda-meta/
+.pytest_cache/
+*.lock
+*.status
+logs/
+outputs/
+wandb/
+runs/
+*.bak
+.DS_Store
+Thumbs.db
+# Results explicitly archived under artifacts are tracked

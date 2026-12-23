@@ -1,0 +1,21 @@
+[
+  {
+    "path": "source/third_party/beyondMimic/scripts/data_replay/csv_to_npz.py",
+    "url": "https://raw.githubusercontent.com/Renforce-Dynamics/beyondAMP/cee88cdc0958c417e316f9452f802e25a71bc289/source/third_party/beyondMimic/scripts/data_replay/csv_to_npz.py",
+    "bytes": 13970,
+    "sha256": "3a3351230f6ae33577952c5a81d995ff27bd29bbfb479c08d2a3bad257454594"
+  },
+  {
+    "path": "source/third_party/beyondMimic/scripts/data_replay/replay_npz.py",
+    "url": "https://raw.githubusercontent.com/Renforce-Dynamics/beyondAMP/cee88cdc0958c417e316f9452f802e25a71bc289/source/third_party/beyondMimic/scripts/data_replay/replay_npz.py",
+    "bytes": 4064,
+    "sha256": "03dc707158f3d035c99d9456a803e6662fa7c8314a0697427e9370423ecfa530"
+  },
+  {
+    "path": "data/demo/punch/punch.npz",
+    "url": "https://raw.githubusercontent.com/Renforce-Dynamics/beyondAMP/cee88cdc0958c417e316f9452f802e25a71bc289/data/demo/punch/punch.npz",
+    "bytes": 1387010,
+    "sha256": "c035a93aa4500f173f97b1bf0361d1d3326782bb3e5bfbc6631280f15f6e7f55",
+    "matches_local_training_data": true
+  }
+]

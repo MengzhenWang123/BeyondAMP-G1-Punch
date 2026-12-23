@@ -1,0 +1,5675 @@
+{
+  "checkpoint": "/home/xiaoji/WMZ/beyondAMP/logs/rsl_rl/g1_punch_hit/2026-11-01_13-58-58_episode3_success50_gpu7_formal_20261101_r1/model_5000.pt",
+  "algorithm_class": "AMPPPOWeighted",
+  "task": "beyondAMP-PunchHitTask-G1-AMPBasic",
+  "seed": 42,
+  "num_envs": 32,
+  "episode_length_s": 3.0,
+  "control_dt_s": 0.02,
+  "max_episode_steps": 150,
+  "requested_episodes": 320,
+  "completed_episodes": 320,
+  "simulation_steps": 1500,
+  "elapsed_seconds": 55.918,
+  "hit_successes": 260,
+  "hit_success_rate": 0.8125,
+  "fall_or_early_termination": 0,
+  "fall_or_early_termination_rate": 0.0,
+  "timeouts": 320,
+  "timeout_rate": 1.0,
+  "hit_then_fell": 0,
+  "geom_hit_episodes": 287,
+  "geom_hit_rate": 0.896875,
+  "mean_min_hand_distance_m": 0.04367245983012254,
+  "best_min_hand_distance_m": 0.004669174086302519,
+  "mean_max_hand_speed_mps": 2.612365222349763,
+  "mean_max_forward_hand_speed_mps": 2.2656384091824293,
+  "stopped_by_step_limit": false,
+  "info_keys": [
+    "log",
+    "observations",
+    "time_outs"
+  ],
+  "task_revision": "punch_target_clock_fix_20261021",
+  "target_range_scale": 3,
+  "fixed_target_b": null,
+  "canonical_reset": false,
+  "physics_dt": 0.005,
+  "control_dt": 0.02,
+  "target_ranges_b": {
+    "pos_x": [
+      0.18,
+      0.3
+    ],
+    "pos_y": [
+      -0.24,
+      -0.11999999999999998
+    ],
+    "pos_z": [
+      0.18,
+      0.3
+    ]
+  },
+  "initial_targets": {
+    "target_b": [
+      [
+        0.21539780497550964,
+        -0.21339401602745056,
+        0.2683676779270172
+      ],
+      [
+        0.24402891099452972,
+        -0.2325318455696106,
+        0.19794011116027832
+      ],
+      [
+        0.29082319140434265,
+        -0.18234488368034363,
+        0.2189394235610962
+      ],
+      [
+        0.28327175974845886,
+        -0.13605007529258728,
+        0.2103421688079834
+      ],
+      [
+        0.26063936948776245,
+        -0.23413583636283875,
+        0.2648355960845947
+      ],
+      [
+        0.2982121706008911,
+        -0.19239869713783264,
+        0.2613070011138916
+      ],
+      [
+        0.27895787358283997,
+        -0.20564256608486176,
+        0.26472485065460205
+      ],
+      [
+        0.1924135982990265,
+        -0.1802670955657959,
+        0.250929594039917
+      ],
+      [
+        0.24105532467365265,
+        -0.14056579768657684,
+        0.18560220301151276
+      ],
+      [
+        0.2500652074813843,
+        -0.2069225162267685,
+        0.18854227662086487
+      ],
+      [
+        0.18563255667686462,
+        -0.17764265835285187,
+        0.18670523166656494
+      ],
+      [
+        0.214779332280159,
+        -0.20910868048667908,
+        0.2603062391281128
+      ],
+      [
+        0.2603587508201599,
+        -0.1886661797761917,
+        0.28061723709106445
+      ],
+      [
+        0.20557481050491333,
+        -0.22451362013816833,
+        0.24359236657619476
+      ],
+      [
+        0.29759538173675537,
+        -0.15934522449970245,
+        0.24319052696228027
+      ],
+      [
+        0.22896671295166016,
+        -0.16217583417892456,
+        0.2077578902244568
+      ],
+      [
+        0.22964361310005188,
+        -0.13980790972709656,
+        0.1869838386774063
+      ],
+      [
+        0.20030076801776886,
+        -0.12318263202905655,
+        0.2789485454559326
+      ],
+      [
+        0.2533121705055237,
+        -0.14207613468170166,
+        0.2176552414894104
+      ],
+      [
+        0.2653358578681946,
+        -0.14694589376449585,
+        0.18601953983306885
+      ],
+      [
+        0.19947341084480286,
+        -0.14975474774837494,
+        0.26983320713043213
+      ],
+      [
+        0.18035438656806946,
+        -0.14229993522167206,
+        0.22533857822418213
+      ],
+      [
+        0.27236202359199524,
+        -0.12927527725696564,
+        0.2638663947582245
+      ],
+      [
+        0.26607847213745117,
+        -0.2394733726978302,
+        0.2840641736984253
+      ],
+      [
+        0.27941596508026123,
+        -0.15659071505069733,
+        0.1878483146429062
+      ],
+      [
+        0.2870332598686218,
+        -0.2292734980583191,
+        0.2547074854373932
+      ],
+      [
+        0.279100626707077,
+        -0.23081952333450317,
+        0.18299144506454468
+      ],
+      [
+        0.24818845093250275,
+        -0.18700915575027466,
+        0.283794641494751
+      ],
+      [
+        0.19865426421165466,
+        -0.22727423906326294,
+        0.2738018035888672
+      ],
+      [
+        0.2749171853065491,
+        -0.20313243567943573,
+        0.2130812555551529
+      ],
+      [
+        0.19001290202140808,
+        -0.16691401600837708,
+        0.2121518850326538
+      ],
+      [
+        0.24351029098033905,
+        -0.19639693200588226,
+        0.2832099199295044
+      ]
+    ],
+    "target_w": [
+      [
+        7.385460376739502,
+        -4.657675743103027,
+        1.0283676385879517
+      ],
+      [
+        7.183309555053711,
+        -2.14159893989563,
+        0.9579401016235352
+      ],
+      [
+        7.825585842132568,
+        -0.7702155113220215,
+        0.978939414024353
+      ],
+      [
+        7.68980598449707,
+        2.3734443187713623,
+        0.9703421592712402
+      ],
+      [
+        6.991952896118164,
+        5.305900573730469,
+        1.0248355865478516
+      ],
+      [
+        5.035833835601807,
+        -5.224895477294922,
+        1.0213069915771484
+      ],
+      [
+        5.706053256988525,
+        -2.7849247455596924,
+        1.0247248411178589
+      ],
+      [
+        4.286303520202637,
+        0.007465958595275879,
+        1.0109295845031738
+      ],
+      [
+        4.508342742919922,
+        2.2711002826690674,
+        0.9456021785736084
+      ],
+      [
+        4.689142227172852,
+        4.401649475097656,
+        0.9485422372817993
+      ],
+      [
+        2.834197759628296,
+        -4.532416820526123,
+        0.9467052221298218
+      ],
+      [
+        2.498009204864502,
+        -2.575819492340088,
+        1.0203062295913696
+      ],
+      [
+        2.636911630630493,
+        0.0919225811958313,
+        1.0406172275543213
+      ],
+      [
+        2.4674489498138428,
+        2.8943662643432617,
+        1.0035923719406128
+      ],
+      [
+        2.227396249771118,
+        5.054132461547852,
+        1.003190517425537
+      ],
+      [
+        -0.3294326066970825,
+        -4.4668049812316895,
+        0.9677578806877136
+      ],
+      [
+        0.6543298363685608,
+        -2.6291909217834473,
+        0.946983814239502
+      ],
+      [
+        0.0493195503950119,
+        -0.008000209927558899,
+        1.0389485359191895
+      ],
+      [
+        0.37317854166030884,
+        2.7532591819763184,
+        0.9776552319526672
+      ],
+      [
+        -0.5237089395523071,
+        5.1301798820495605,
+        0.9460195302963257
+      ],
+      [
+        -2.834820032119751,
+        -4.734015464782715,
+        1.029833197593689
+      ],
+      [
+        -3.0258448123931885,
+        -2.2363765239715576,
+        0.985338568687439
+      ],
+      [
+        -2.736041784286499,
+        -0.512345552444458,
+        1.0238664150238037
+      ],
+      [
+        -2.615250587463379,
+        2.0347654819488525,
+        1.0440641641616821
+      ],
+      [
+        -2.6563894748687744,
+        5.15026330947876,
+        0.9478483200073242
+      ],
+      [
+        -5.095931053161621,
+        -5.144961357116699,
+        1.0147074460983276
+      ],
+      [
+        -4.990561008453369,
+        -2.3964462280273438,
+        0.9429914355278015
+      ],
+      [
+        -5.003921985626221,
+        -0.7240805625915527,
+        1.0437946319580078
+      ],
+      [
+        -5.466163635253906,
+        2.7231383323669434,
+        1.033801794052124
+      ],
+      [
+        -4.7444233894348145,
+        4.594081401824951,
+        0.9730812311172485
+      ],
+      [
+        -7.691038131713867,
+        -5.080877780914307,
+        0.9721518754959106
+      ],
+      [
+        -7.344273567199707,
+        -2.310711622238159,
+        1.0432099103927612
+      ]
+    ],
+    "root_w": [
+      [
+        7.681258678436279,
+        -4.724283695220947,
+        0.7599999904632568
+      ],
+      [
+        7.217378616333008,
+        -2.476950168609619,
+        0.7599999904632568
+      ],
+      [
+        7.7898406982421875,
+        -0.4288212060928345,
+        0.7599999904632568
+      ],
+      [
+        7.659370422363281,
+        2.686216115951538,
+        0.7599999904632568
+      ],
+      [
+        7.13007926940918,
+        4.983916759490967,
+        0.7599999904632568
+      ],
+      [
+        4.799267292022705,
+        -4.960350513458252,
+        0.7599999904632568
+      ],
+      [
+        5.3959832191467285,
+        -2.9397244453430176,
+        0.7599999904632568
+      ],
+      [
+        4.549228191375732,
+        -0.012278825044631958,
+        0.7599999904632568
+      ],
+      [
+        4.751965045928955,
+        2.4071686267852783,
+        0.7599999904632568
+      ],
+      [
+        4.951023578643799,
+        4.593398571014404,
+        0.7599999904632568
+      ],
+      [
+        2.58475661277771,
+        -4.594024181365967,
+        0.7599999904632568
+      ],
+      [
+        2.471534013748169,
+        -2.2772300243377686,
+        0.7599999904632568
+      ],
+      [
+        2.4220662117004395,
+        -0.14729085564613342,
+        0.7599999904632568
+      ],
+      [
+        2.7108020782470703,
+        2.711482048034668,
+        0.7599999904632568
+      ],
+      [
+        2.1418232917785645,
+        4.727588176727295,
+        0.7599999904632568
+      ],
+      [
+        -0.4871603548526764,
+        -4.698858261108398,
+        0.7599999904632568
+      ],
+      [
+        0.403645396232605,
+        -2.726349353790283,
+        0.7599999904632568
+      ],
+      [
+        0.27693819999694824,
+        -0.06702646613121033,
+        0.7599999904632568
+      ],
+      [
+        0.22428518533706665,
+        2.5038931369781494,
+        0.7599999904632568
+      ],
+      [
+        -0.3207615911960602,
+        5.355587482452393,
+        0.7599999904632568
+      ],
+      [
+        -2.593899726867676,
+        -4.798618316650391,
+        0.7599999904632568
+      ],
+      [
+        -2.8831164836883545,
+        -2.056360960006714,
+        0.7599999904632568
+      ],
+      [
+        -2.4354360103607178,
+        -0.4893385171890259,
+        0.7599999904632568
+      ],
+      [
+        -2.472405433654785,
+        2.363003969192505,
+        0.7599999904632568
+      ],
+      [
+        -2.8411951065063477,
+        5.411875247955322,
+        0.7599999904632568
+      ],
+      [
+        -4.860732078552246,
+        -5.427159786224365,
+        0.7599999904632568
+      ],
+      [
+        -5.352134704589844,
+        -2.3754873275756836,
+        0.7599999904632568
+      ],
+      [
+        -5.103496074676514,
+        -0.42970845103263855,
+        0.7599999904632568
+      ],
+      [
+        -5.251100063323975,
+        2.5113253593444824,
+        0.7599999904632568
+      ],
+      [
+        -5.028995990753174,
+        4.783450603485107,
+        0.7599999904632568
+      ],
+      [
+        -7.6159749031066895,
+        -5.322395324707031,
+        0.7599999904632568
+      ],
+      [
+        -7.116511344909668,
+        -2.525172233581543,
+        0.7599999904632568
+      ]
+    ]
+  },
+  "usd_reachability": [],
+  "episodes_with_open_window": 320,
+  "episode_results": [
+    {
+      "env_id": 0,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.011723296716809273,
+      "timeout": true,
+      "initial_target_b": [
+        0.21539780497550964,
+        -0.21339401602745056,
+        0.2683676779270172
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04656349867582321,
+      "timeout": true,
+      "initial_target_b": [
+        0.24402891099452972,
+        -0.2325318455696106,
+        0.19794011116027832
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0492139607667923,
+      "timeout": true,
+      "initial_target_b": [
+        0.29082319140434265,
+        -0.18234488368034363,
+        0.2189394235610962
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.052947986871004105,
+      "timeout": true,
+      "initial_target_b": [
+        0.28327175974845886,
+        -0.13605007529258728,
+        0.2103421688079834
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05989037826657295,
+      "timeout": true,
+      "initial_target_b": [
+        0.26063936948776245,
+        -0.23413583636283875,
+        0.2648355960845947
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.08335696160793304,
+      "timeout": true,
+      "initial_target_b": [
+        0.2982121706008911,
+        -0.19239869713783264,
+        0.2613070011138916
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04981127381324768,
+      "timeout": true,
+      "initial_target_b": [
+        0.27895787358283997,
+        -0.20564256608486176,
+        0.26472485065460205
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07211848348379135,
+      "timeout": true,
+      "initial_target_b": [
+        0.1924135982990265,
+        -0.1802670955657959,
+        0.250929594039917
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02527761459350586,
+      "timeout": true,
+      "initial_target_b": [
+        0.24105532467365265,
+        -0.14056579768657684,
+        0.18560220301151276
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05484391376376152,
+      "timeout": true,
+      "initial_target_b": [
+        0.2500652074813843,
+        -0.2069225162267685,
+        0.18854227662086487
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05849914625287056,
+      "timeout": true,
+      "initial_target_b": [
+        0.18563255667686462,
+        -0.17764265835285187,
+        0.18670523166656494
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.01990394853055477,
+      "timeout": true,
+      "initial_target_b": [
+        0.214779332280159,
+        -0.20910868048667908,
+        0.2603062391281128
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.030839819461107254,
+      "timeout": true,
+      "initial_target_b": [
+        0.2603587508201599,
+        -0.1886661797761917,
+        0.28061723709106445
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04405827447772026,
+      "timeout": true,
+      "initial_target_b": [
+        0.20557481050491333,
+        -0.22451362013816833,
+        0.24359236657619476
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.020317189395427704,
+      "timeout": true,
+      "initial_target_b": [
+        0.29759538173675537,
+        -0.15934522449970245,
+        0.24319052696228027
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0496528223156929,
+      "timeout": true,
+      "initial_target_b": [
+        0.22896671295166016,
+        -0.16217583417892456,
+        0.2077578902244568
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.034593939781188965,
+      "timeout": true,
+      "initial_target_b": [
+        0.22964361310005188,
+        -0.13980790972709656,
+        0.1869838386774063
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03583921864628792,
+      "timeout": true,
+      "initial_target_b": [
+        0.20030076801776886,
+        -0.12318263202905655,
+        0.2789485454559326
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.029419202357530594,
+      "timeout": true,
+      "initial_target_b": [
+        0.2533121705055237,
+        -0.14207613468170166,
+        0.2176552414894104
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05377792567014694,
+      "timeout": true,
+      "initial_target_b": [
+        0.2653358578681946,
+        -0.14694589376449585,
+        0.18601953983306885
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.025952886790037155,
+      "timeout": true,
+      "initial_target_b": [
+        0.19947341084480286,
+        -0.14975474774837494,
+        0.26983320713043213
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05559554323554039,
+      "timeout": true,
+      "initial_target_b": [
+        0.18035438656806946,
+        -0.14229993522167206,
+        0.22533857822418213
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.036442968994379044,
+      "timeout": true,
+      "initial_target_b": [
+        0.27236202359199524,
+        -0.12927527725696564,
+        0.2638663947582245
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06833924353122711,
+      "timeout": true,
+      "initial_target_b": [
+        0.26607847213745117,
+        -0.2394733726978302,
+        0.2840641736984253
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.053932856768369675,
+      "timeout": true,
+      "initial_target_b": [
+        0.27941596508026123,
+        -0.15659071505069733,
+        0.1878483146429062
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04458498954772949,
+      "timeout": true,
+      "initial_target_b": [
+        0.2870332598686218,
+        -0.2292734980583191,
+        0.2547074854373932
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06452949345111847,
+      "timeout": true,
+      "initial_target_b": [
+        0.279100626707077,
+        -0.23081952333450317,
+        0.18299144506454468
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06863506138324738,
+      "timeout": true,
+      "initial_target_b": [
+        0.24818845093250275,
+        -0.18700915575027466,
+        0.283794641494751
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05815275385975838,
+      "timeout": true,
+      "initial_target_b": [
+        0.19865426421165466,
+        -0.22727423906326294,
+        0.2738018035888672
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03395644575357437,
+      "timeout": true,
+      "initial_target_b": [
+        0.2749171853065491,
+        -0.20313243567943573,
+        0.2130812555551529
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.055868882685899734,
+      "timeout": true,
+      "initial_target_b": [
+        0.19001290202140808,
+        -0.16691401600837708,
+        0.2121518850326538
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.030760403722524643,
+      "timeout": true,
+      "initial_target_b": [
+        0.24351029098033905,
+        -0.19639693200588226,
+        0.2832099199295044
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 0,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04144393280148506,
+      "timeout": true,
+      "initial_target_b": [
+        0.19004839658737183,
+        -0.14704158902168274,
+        0.2962128818035126
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.09320478141307831,
+      "timeout": true,
+      "initial_target_b": [
+        0.22161179780960083,
+        -0.1252250373363495,
+        0.18703168630599976
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06276476383209229,
+      "timeout": true,
+      "initial_target_b": [
+        0.19413432478904724,
+        -0.22262471914291382,
+        0.2534596920013428
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03850322216749191,
+      "timeout": true,
+      "initial_target_b": [
+        0.2779322862625122,
+        -0.1604328602552414,
+        0.23903816938400269
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0868472084403038,
+      "timeout": true,
+      "initial_target_b": [
+        0.1953066885471344,
+        -0.15845125913619995,
+        0.19008255004882812
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03884429484605789,
+      "timeout": true,
+      "initial_target_b": [
+        0.27498695254325867,
+        -0.20745432376861572,
+        0.19922614097595215
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06450532376766205,
+      "timeout": true,
+      "initial_target_b": [
+        0.2636733949184418,
+        -0.1299271285533905,
+        0.21280203759670258
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05546075105667114,
+      "timeout": true,
+      "initial_target_b": [
+        0.2621327042579651,
+        -0.14490088820457458,
+        0.18276800215244293
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07457549124956131,
+      "timeout": true,
+      "initial_target_b": [
+        0.2890167534351349,
+        -0.18635351955890656,
+        0.2728283703327179
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05290544033050537,
+      "timeout": true,
+      "initial_target_b": [
+        0.28468120098114014,
+        -0.14874261617660522,
+        0.20125961303710938
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02895227074623108,
+      "timeout": true,
+      "initial_target_b": [
+        0.26213589310646057,
+        -0.1598265916109085,
+        0.2608284652233124
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0468953512609005,
+      "timeout": true,
+      "initial_target_b": [
+        0.24645662307739258,
+        -0.17736580967903137,
+        0.2698330879211426
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05994393303990364,
+      "timeout": true,
+      "initial_target_b": [
+        0.24213290214538574,
+        -0.1308605819940567,
+        0.2625410556793213
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04029644653201103,
+      "timeout": true,
+      "initial_target_b": [
+        0.2996954321861267,
+        -0.2019050121307373,
+        0.2921023368835449
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.12107425183057785,
+      "timeout": true,
+      "initial_target_b": [
+        0.2261747419834137,
+        -0.17737972736358643,
+        0.2433670610189438
+      ],
+      "in_training_target_box": true
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0375593863427639,
+      "timeout": true,
+      "initial_target_b": [
+        0.25621259212493896,
+        -0.20681793987751007,
+        0.21260011196136475
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.032315824180841446,
+      "timeout": true,
+      "initial_target_b": [
+        0.21066507697105408,
+        -0.12532231211662292,
+        0.2455512285232544
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.007521761581301689,
+      "timeout": true,
+      "initial_target_b": [
+        0.23177768290042877,
+        -0.12241651117801666,
+        0.2756465971469879
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.019973184913396835,
+      "timeout": true,
+      "initial_target_b": [
+        0.26915183663368225,
+        -0.18718808889389038,
+        0.21292340755462646
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04670526832342148,
+      "timeout": true,
+      "initial_target_b": [
+        0.19890432059764862,
+        -0.12383849918842316,
+        0.27231693267822266
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.010856535285711288,
+      "timeout": true,
+      "initial_target_b": [
+        0.2232436239719391,
+        -0.17730125784873962,
+        0.2730659246444702
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.031304873526096344,
+      "timeout": true,
+      "initial_target_b": [
+        0.1870887279510498,
+        -0.20679530501365662,
+        0.2787325382232666
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07773736864328384,
+      "timeout": true,
+      "initial_target_b": [
+        0.2879599928855896,
+        -0.20776601135730743,
+        0.2433643341064453
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.011813459917902946,
+      "timeout": true,
+      "initial_target_b": [
+        0.18698567152023315,
+        -0.19857731461524963,
+        0.24946631491184235
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.031614165753126144,
+      "timeout": true,
+      "initial_target_b": [
+        0.2868160307407379,
+        -0.23362663388252258,
+        0.19578011333942413
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05877768620848656,
+      "timeout": true,
+      "initial_target_b": [
+        0.20027966797351837,
+        -0.14377382397651672,
+        0.23001766204833984
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04651455581188202,
+      "timeout": true,
+      "initial_target_b": [
+        0.1838322877883911,
+        -0.13256102800369263,
+        0.25785136222839355
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03733637183904648,
+      "timeout": true,
+      "initial_target_b": [
+        0.18441540002822876,
+        -0.20397678017616272,
+        0.2369469851255417
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03741677477955818,
+      "timeout": true,
+      "initial_target_b": [
+        0.2324792444705963,
+        -0.13562613725662231,
+        0.26056742668151855
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0358433723449707,
+      "timeout": true,
+      "initial_target_b": [
+        0.2678031027317047,
+        -0.14094719290733337,
+        0.2736586332321167
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05509691685438156,
+      "timeout": true,
+      "initial_target_b": [
+        0.2217220664024353,
+        -0.21843677759170532,
+        0.2977270185947418
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06522393971681595,
+      "timeout": true,
+      "initial_target_b": [
+        0.2793276906013489,
+        -0.12005221843719482,
+        0.19744569063186646
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 0,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.14775608479976654,
+      "timeout": true,
+      "initial_target_b": [
+        0.24750494956970215,
+        -0.21791717410087585,
+        0.2778606414794922
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.020310426130890846,
+      "timeout": true,
+      "initial_target_b": [
+        0.2363135665655136,
+        -0.14844754338264465,
+        0.2582240402698517
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02327948436141014,
+      "timeout": true,
+      "initial_target_b": [
+        0.24310031533241272,
+        -0.14717058837413788,
+        0.19815891981124878
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.030069688335061073,
+      "timeout": true,
+      "initial_target_b": [
+        0.24091468751430511,
+        -0.18776464462280273,
+        0.27764058113098145
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.14622089266777039,
+      "timeout": true,
+      "initial_target_b": [
+        0.27227264642715454,
+        -0.14731189608573914,
+        0.29142263531684875
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07664468139410019,
+      "timeout": true,
+      "initial_target_b": [
+        0.18605603277683258,
+        -0.2353619933128357,
+        0.23315924406051636
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02692982368171215,
+      "timeout": true,
+      "initial_target_b": [
+        0.26706579327583313,
+        -0.15272963047027588,
+        0.18022704124450684
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04322699084877968,
+      "timeout": true,
+      "initial_target_b": [
+        0.2931959629058838,
+        -0.20408496260643005,
+        0.22812630236148834
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04479582980275154,
+      "timeout": true,
+      "initial_target_b": [
+        0.2527919411659241,
+        -0.18947383761405945,
+        0.20329302549362183
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.016614241525530815,
+      "timeout": true,
+      "initial_target_b": [
+        0.2921491861343384,
+        -0.12165433168411255,
+        0.21031709015369415
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.025090564042329788,
+      "timeout": true,
+      "initial_target_b": [
+        0.2752472162246704,
+        -0.1229354739189148,
+        0.2405925840139389
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04453800246119499,
+      "timeout": true,
+      "initial_target_b": [
+        0.24512168765068054,
+        -0.2171192616224289,
+        0.2453749179840088
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.08772896230220795,
+      "timeout": true,
+      "initial_target_b": [
+        0.28521835803985596,
+        -0.23650595545768738,
+        0.2918546199798584
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.040152691304683685,
+      "timeout": true,
+      "initial_target_b": [
+        0.28348591923713684,
+        -0.20800739526748657,
+        0.20059199631214142
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.011480502784252167,
+      "timeout": true,
+      "initial_target_b": [
+        0.2080235332250595,
+        -0.16304898262023926,
+        0.25380563735961914
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.031026629731059074,
+      "timeout": true,
+      "initial_target_b": [
+        0.20012472569942474,
+        -0.18450073897838593,
+        0.21707527339458466
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04470863565802574,
+      "timeout": true,
+      "initial_target_b": [
+        0.185433030128479,
+        -0.21328632533550262,
+        0.28099748492240906
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03664914146065712,
+      "timeout": true,
+      "initial_target_b": [
+        0.28216880559921265,
+        -0.12839098274707794,
+        0.25232577323913574
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07190924882888794,
+      "timeout": true,
+      "initial_target_b": [
+        0.2012649029493332,
+        -0.18041378259658813,
+        0.1889422982931137
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.025339534506201744,
+      "timeout": true,
+      "initial_target_b": [
+        0.2993757724761963,
+        -0.16277280449867249,
+        0.2720099687576294
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04843856021761894,
+      "timeout": true,
+      "initial_target_b": [
+        0.24328139424324036,
+        -0.13022643327713013,
+        0.25603723526000977
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06534422934055328,
+      "timeout": true,
+      "initial_target_b": [
+        0.1824868619441986,
+        -0.1440458595752716,
+        0.27724337577819824
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06154925376176834,
+      "timeout": true,
+      "initial_target_b": [
+        0.1933877170085907,
+        -0.13000696897506714,
+        0.19323454797267914
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04888135567307472,
+      "timeout": true,
+      "initial_target_b": [
+        0.28745347261428833,
+        -0.21897025406360626,
+        0.24229848384857178
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03192370757460594,
+      "timeout": true,
+      "initial_target_b": [
+        0.2802990674972534,
+        -0.2140478491783142,
+        0.21673345565795898
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.019537007436156273,
+      "timeout": true,
+      "initial_target_b": [
+        0.25162017345428467,
+        -0.12140300869941711,
+        0.25099387764930725
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04277891293168068,
+      "timeout": true,
+      "initial_target_b": [
+        0.23398326337337494,
+        -0.12289301306009293,
+        0.2115623950958252
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02727293223142624,
+      "timeout": true,
+      "initial_target_b": [
+        0.2539180517196655,
+        -0.19871178269386292,
+        0.1831493377685547
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.016006194055080414,
+      "timeout": true,
+      "initial_target_b": [
+        0.2511732876300812,
+        -0.17443138360977173,
+        0.22566981613636017
+      ],
+      "in_training_target_box": true
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.016561618074774742,
+      "timeout": true,
+      "initial_target_b": [
+        0.26784762740135193,
+        -0.1522979438304901,
+        0.23625773191452026
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.042155589908361435,
+      "timeout": true,
+      "initial_target_b": [
+        0.23850153386592865,
+        -0.2248365879058838,
+        0.23762962222099304
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.035158924758434296,
+      "timeout": true,
+      "initial_target_b": [
+        0.2907121479511261,
+        -0.18240609765052795,
+        0.19102753698825836
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 0,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.004669174086302519,
+      "timeout": true,
+      "initial_target_b": [
+        0.2037973701953888,
+        -0.18587788939476013,
+        0.22497069835662842
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04649265855550766,
+      "timeout": true,
+      "initial_target_b": [
+        0.22188761830329895,
+        -0.21610601246356964,
+        0.22883278131484985
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06187218800187111,
+      "timeout": true,
+      "initial_target_b": [
+        0.273122102022171,
+        -0.13996465504169464,
+        0.1997036337852478
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03855413943529129,
+      "timeout": true,
+      "initial_target_b": [
+        0.18515326082706451,
+        -0.15654303133487701,
+        0.18579483032226562
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07412795722484589,
+      "timeout": true,
+      "initial_target_b": [
+        0.19981637597084045,
+        -0.1714090257883072,
+        0.28492510318756104
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06532807648181915,
+      "timeout": true,
+      "initial_target_b": [
+        0.27309465408325195,
+        -0.22090226411819458,
+        0.2751489579677582
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05505885183811188,
+      "timeout": true,
+      "initial_target_b": [
+        0.19871507585048676,
+        -0.17232713103294373,
+        0.25907862186431885
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.008376951329410076,
+      "timeout": true,
+      "initial_target_b": [
+        0.28308990597724915,
+        -0.17149752378463745,
+        0.27917027473449707
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05997319892048836,
+      "timeout": true,
+      "initial_target_b": [
+        0.19095788896083832,
+        -0.13155236840248108,
+        0.26286470890045166
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.009607641026377678,
+      "timeout": true,
+      "initial_target_b": [
+        0.2143353521823883,
+        -0.13035300374031067,
+        0.25197911262512207
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.029250482097268105,
+      "timeout": true,
+      "initial_target_b": [
+        0.2121903896331787,
+        -0.22173738479614258,
+        0.2113589197397232
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.032597918063402176,
+      "timeout": true,
+      "initial_target_b": [
+        0.2953626811504364,
+        -0.13990530371665955,
+        0.2590128481388092
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.007752473000437021,
+      "timeout": true,
+      "initial_target_b": [
+        0.26234009861946106,
+        -0.16481056809425354,
+        0.22773396968841553
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.032020438462495804,
+      "timeout": true,
+      "initial_target_b": [
+        0.26258546113967896,
+        -0.1272926777601242,
+        0.23475493490695953
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0060391114093363285,
+      "timeout": true,
+      "initial_target_b": [
+        0.28606778383255005,
+        -0.1661594659090042,
+        0.1816510111093521
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.031653206795454025,
+      "timeout": true,
+      "initial_target_b": [
+        0.2882257103919983,
+        -0.1392938196659088,
+        0.25794517993927
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.030201943591237068,
+      "timeout": true,
+      "initial_target_b": [
+        0.24023178219795227,
+        -0.21705299615859985,
+        0.24984468519687653
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03921176865696907,
+      "timeout": true,
+      "initial_target_b": [
+        0.2991333603858948,
+        -0.23698356747627258,
+        0.1936945915222168
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06700246781110764,
+      "timeout": true,
+      "initial_target_b": [
+        0.2678322196006775,
+        -0.2163824737071991,
+        0.209028422832489
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.058972954750061035,
+      "timeout": true,
+      "initial_target_b": [
+        0.20135484635829926,
+        -0.16010159254074097,
+        0.24779152870178223
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.019013557583093643,
+      "timeout": true,
+      "initial_target_b": [
+        0.22973953187465668,
+        -0.13700029253959656,
+        0.25933539867401123
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03781510517001152,
+      "timeout": true,
+      "initial_target_b": [
+        0.20540860295295715,
+        -0.16284750401973724,
+        0.22558993101119995
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04852159321308136,
+      "timeout": true,
+      "initial_target_b": [
+        0.19280187785625458,
+        -0.17036527395248413,
+        0.18290433287620544
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.024207470938563347,
+      "timeout": true,
+      "initial_target_b": [
+        0.240619495511055,
+        -0.19278904795646667,
+        0.2293972671031952
+      ],
+      "in_training_target_box": true
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04384815692901611,
+      "timeout": true,
+      "initial_target_b": [
+        0.25247517228126526,
+        -0.21657490730285645,
+        0.2982511818408966
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.055629514157772064,
+      "timeout": true,
+      "initial_target_b": [
+        0.2778601348400116,
+        -0.21565669775009155,
+        0.28505563735961914
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.040040332823991776,
+      "timeout": true,
+      "initial_target_b": [
+        0.22826486825942993,
+        -0.18546989560127258,
+        0.1878308206796646
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.10756323486566544,
+      "timeout": true,
+      "initial_target_b": [
+        0.1873873472213745,
+        -0.15907174348831177,
+        0.29829907417297363
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05952850729227066,
+      "timeout": true,
+      "initial_target_b": [
+        0.22765938937664032,
+        -0.1563703566789627,
+        0.24501943588256836
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.01086858194321394,
+      "timeout": true,
+      "initial_target_b": [
+        0.19107982516288757,
+        -0.14177408814430237,
+        0.23085632920265198
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03798472508788109,
+      "timeout": true,
+      "initial_target_b": [
+        0.265087753534317,
+        -0.21091759204864502,
+        0.2346864938735962
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.022980453446507454,
+      "timeout": true,
+      "initial_target_b": [
+        0.2750256061553955,
+        -0.15181371569633484,
+        0.267508864402771
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 0,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06597964465618134,
+      "timeout": true,
+      "initial_target_b": [
+        0.23718884587287903,
+        -0.23571541905403137,
+        0.28847765922546387
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04078935831785202,
+      "timeout": true,
+      "initial_target_b": [
+        0.22096280753612518,
+        -0.1352664828300476,
+        0.2742807865142822
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.034713566303253174,
+      "timeout": true,
+      "initial_target_b": [
+        0.1956242471933365,
+        -0.23069830238819122,
+        0.20241880416870117
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05735652521252632,
+      "timeout": true,
+      "initial_target_b": [
+        0.1959138810634613,
+        -0.16386687755584717,
+        0.2348109483718872
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.025072049349546432,
+      "timeout": true,
+      "initial_target_b": [
+        0.29178836941719055,
+        -0.14235442876815796,
+        0.29620853066444397
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.040052395313978195,
+      "timeout": true,
+      "initial_target_b": [
+        0.2884328067302704,
+        -0.19436755776405334,
+        0.28088271617889404
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.01939593255519867,
+      "timeout": true,
+      "initial_target_b": [
+        0.24325096607208252,
+        -0.17395806312561035,
+        0.21148711442947388
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.024910463020205498,
+      "timeout": true,
+      "initial_target_b": [
+        0.19947165250778198,
+        -0.23576895892620087,
+        0.2223309427499771
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.020171070471405983,
+      "timeout": true,
+      "initial_target_b": [
+        0.24680516123771667,
+        -0.18620076775550842,
+        0.1996561735868454
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.052003275603055954,
+      "timeout": true,
+      "initial_target_b": [
+        0.2532902956008911,
+        -0.19279120862483978,
+        0.2942080497741699
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.030911503359675407,
+      "timeout": true,
+      "initial_target_b": [
+        0.2514055371284485,
+        -0.20734895765781403,
+        0.2777523994445801
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06413009017705917,
+      "timeout": true,
+      "initial_target_b": [
+        0.29898735880851746,
+        -0.14926555752754211,
+        0.1910138577222824
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.024463608860969543,
+      "timeout": true,
+      "initial_target_b": [
+        0.24375313520431519,
+        -0.2207038849592209,
+        0.22065788507461548
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.01754949800670147,
+      "timeout": true,
+      "initial_target_b": [
+        0.2939402461051941,
+        -0.1397227942943573,
+        0.25663530826568604
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0358976311981678,
+      "timeout": true,
+      "initial_target_b": [
+        0.23392896354198456,
+        -0.23092246055603027,
+        0.20885048806667328
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0550796203315258,
+      "timeout": true,
+      "initial_target_b": [
+        0.19809848070144653,
+        -0.23684380948543549,
+        0.27596715092658997
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06802856922149658,
+      "timeout": true,
+      "initial_target_b": [
+        0.2810853123664856,
+        -0.1791209876537323,
+        0.297670841217041
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.08162616193294525,
+      "timeout": true,
+      "initial_target_b": [
+        0.27067840099334717,
+        -0.19978022575378418,
+        0.18775677680969238
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03361809253692627,
+      "timeout": true,
+      "initial_target_b": [
+        0.2745288014411926,
+        -0.1273813098669052,
+        0.2451462596654892
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04929880425333977,
+      "timeout": true,
+      "initial_target_b": [
+        0.24024848639965057,
+        -0.12544766068458557,
+        0.24279199540615082
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05916859582066536,
+      "timeout": true,
+      "initial_target_b": [
+        0.2867460250854492,
+        -0.22884893417358398,
+        0.25546810030937195
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.014006363227963448,
+      "timeout": true,
+      "initial_target_b": [
+        0.23368212580680847,
+        -0.16646188497543335,
+        0.2722001075744629
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.01281133946031332,
+      "timeout": true,
+      "initial_target_b": [
+        0.19564121961593628,
+        -0.20344863831996918,
+        0.22793906927108765
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.060043416917324066,
+      "timeout": true,
+      "initial_target_b": [
+        0.28372722864151,
+        -0.16627326607704163,
+        0.20661872625350952
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03240474313497543,
+      "timeout": true,
+      "initial_target_b": [
+        0.23246388137340546,
+        -0.2212495505809784,
+        0.2808082103729248
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.024836378172039986,
+      "timeout": true,
+      "initial_target_b": [
+        0.2952515482902527,
+        -0.14711549878120422,
+        0.20373880863189697
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02228785865008831,
+      "timeout": true,
+      "initial_target_b": [
+        0.25550025701522827,
+        -0.17577743530273438,
+        0.24422931671142578
+      ],
+      "in_training_target_box": true
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05917764827609062,
+      "timeout": true,
+      "initial_target_b": [
+        0.24233832955360413,
+        -0.1583908051252365,
+        0.2730220556259155
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.053821634501218796,
+      "timeout": true,
+      "initial_target_b": [
+        0.25969406962394714,
+        -0.23706209659576416,
+        0.2720390856266022
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.026568051427602768,
+      "timeout": true,
+      "initial_target_b": [
+        0.26731112599372864,
+        -0.1716025471687317,
+        0.27093052864074707
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03739446401596069,
+      "timeout": true,
+      "initial_target_b": [
+        0.20860165357589722,
+        -0.15981075167655945,
+        0.2397923469543457
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04930663853883743,
+      "timeout": true,
+      "initial_target_b": [
+        0.27765679359436035,
+        -0.204694002866745,
+        0.25188326835632324
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 0,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05559748038649559,
+      "timeout": true,
+      "initial_target_b": [
+        0.21547968685626984,
+        -0.2026546597480774,
+        0.26946520805358887
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.024554934352636337,
+      "timeout": true,
+      "initial_target_b": [
+        0.19644533097743988,
+        -0.14218299090862274,
+        0.27172529697418213
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.037067972123622894,
+      "timeout": true,
+      "initial_target_b": [
+        0.18258436024188995,
+        -0.1794981062412262,
+        0.24938884377479553
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04733419418334961,
+      "timeout": true,
+      "initial_target_b": [
+        0.19690965116024017,
+        -0.1945817470550537,
+        0.28903067111968994
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.023213380947709084,
+      "timeout": true,
+      "initial_target_b": [
+        0.2058272659778595,
+        -0.22465310990810394,
+        0.18410518765449524
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.050279345363378525,
+      "timeout": true,
+      "initial_target_b": [
+        0.21478688716888428,
+        -0.16577588021755219,
+        0.25211191177368164
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.028563786298036575,
+      "timeout": true,
+      "initial_target_b": [
+        0.22305330634117126,
+        -0.13286136090755463,
+        0.1815965175628662
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.011428372003138065,
+      "timeout": true,
+      "initial_target_b": [
+        0.19000855088233948,
+        -0.2257837951183319,
+        0.23514963686466217
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.01646564155817032,
+      "timeout": true,
+      "initial_target_b": [
+        0.1888875663280487,
+        -0.19144390523433685,
+        0.23729091882705688
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.052630309015512466,
+      "timeout": true,
+      "initial_target_b": [
+        0.18553374707698822,
+        -0.22583159804344177,
+        0.24606990814208984
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06227335333824158,
+      "timeout": true,
+      "initial_target_b": [
+        0.2870667576789856,
+        -0.23673096299171448,
+        0.2728092074394226
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.029380133375525475,
+      "timeout": true,
+      "initial_target_b": [
+        0.18244105577468872,
+        -0.23022545874118805,
+        0.18791985511779785
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04594721272587776,
+      "timeout": true,
+      "initial_target_b": [
+        0.18855099380016327,
+        -0.1590057909488678,
+        0.23034274578094482
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.023881806060671806,
+      "timeout": true,
+      "initial_target_b": [
+        0.23713739216327667,
+        -0.16371697187423706,
+        0.28675922751426697
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03979673236608505,
+      "timeout": true,
+      "initial_target_b": [
+        0.23932357132434845,
+        -0.12845981121063232,
+        0.23213104903697968
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06902553141117096,
+      "timeout": true,
+      "initial_target_b": [
+        0.2319047600030899,
+        -0.13840068876743317,
+        0.20061534643173218
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07047699391841888,
+      "timeout": true,
+      "initial_target_b": [
+        0.18133869767189026,
+        -0.19697268307209015,
+        0.28283917903900146
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.031154699623584747,
+      "timeout": true,
+      "initial_target_b": [
+        0.2102643996477127,
+        -0.21543286740779877,
+        0.24155867099761963
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02948850952088833,
+      "timeout": true,
+      "initial_target_b": [
+        0.18606789410114288,
+        -0.2262994647026062,
+        0.22868885099887848
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.044874247163534164,
+      "timeout": true,
+      "initial_target_b": [
+        0.2817174792289734,
+        -0.1845134198665619,
+        0.2681396007537842
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06713981926441193,
+      "timeout": true,
+      "initial_target_b": [
+        0.26801371574401855,
+        -0.16244755685329437,
+        0.2821309566497803
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03378890082240105,
+      "timeout": true,
+      "initial_target_b": [
+        0.23969009518623352,
+        -0.15377771854400635,
+        0.22624896466732025
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.029132213443517685,
+      "timeout": true,
+      "initial_target_b": [
+        0.2416985183954239,
+        -0.225788414478302,
+        0.23802506923675537
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07095178961753845,
+      "timeout": true,
+      "initial_target_b": [
+        0.20443621277809143,
+        -0.1409047245979309,
+        0.28191936016082764
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02464189939200878,
+      "timeout": true,
+      "initial_target_b": [
+        0.20844878256320953,
+        -0.22077620029449463,
+        0.18393726646900177
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02174495905637741,
+      "timeout": true,
+      "initial_target_b": [
+        0.21450521051883698,
+        -0.20483709871768951,
+        0.2299041599035263
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03134942427277565,
+      "timeout": true,
+      "initial_target_b": [
+        0.2466803789138794,
+        -0.17996713519096375,
+        0.2772650718688965
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05432679504156113,
+      "timeout": true,
+      "initial_target_b": [
+        0.24553191661834717,
+        -0.21712596714496613,
+        0.26199495792388916
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.025602005422115326,
+      "timeout": true,
+      "initial_target_b": [
+        0.25114285945892334,
+        -0.2118941843509674,
+        0.21019130945205688
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03816530480980873,
+      "timeout": true,
+      "initial_target_b": [
+        0.19418321549892426,
+        -0.1645888090133667,
+        0.23087084293365479
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0629643127322197,
+      "timeout": true,
+      "initial_target_b": [
+        0.2654435932636261,
+        -0.22165998816490173,
+        0.26576387882232666
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04008261859416962,
+      "timeout": true,
+      "initial_target_b": [
+        0.20893004536628723,
+        -0.14066872000694275,
+        0.23086431622505188
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 0,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07426971942186356,
+      "timeout": true,
+      "initial_target_b": [
+        0.28177815675735474,
+        -0.1904037594795227,
+        0.18141071498394012
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04384591802954674,
+      "timeout": true,
+      "initial_target_b": [
+        0.22112788259983063,
+        -0.15146364271640778,
+        0.25461244583129883
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04757770523428917,
+      "timeout": true,
+      "initial_target_b": [
+        0.21040208637714386,
+        -0.16250455379486084,
+        0.25889086723327637
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.036911722272634506,
+      "timeout": true,
+      "initial_target_b": [
+        0.24235041439533234,
+        -0.22583255171775818,
+        0.18559062480926514
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0228829775005579,
+      "timeout": true,
+      "initial_target_b": [
+        0.27575910091400146,
+        -0.13593408465385437,
+        0.18513351678848267
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03154304251074791,
+      "timeout": true,
+      "initial_target_b": [
+        0.19588986039161682,
+        -0.21452105045318604,
+        0.2180078625679016
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.17106960713863373,
+      "timeout": true,
+      "initial_target_b": [
+        0.2902463674545288,
+        -0.1421499103307724,
+        0.2739698886871338
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.022980906069278717,
+      "timeout": true,
+      "initial_target_b": [
+        0.18199677765369415,
+        -0.18185852468013763,
+        0.22253882884979248
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.01919442228972912,
+      "timeout": true,
+      "initial_target_b": [
+        0.24845647811889648,
+        -0.1553497016429901,
+        0.2496129274368286
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06198941916227341,
+      "timeout": true,
+      "initial_target_b": [
+        0.2955301105976105,
+        -0.2206597924232483,
+        0.238195538520813
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03588978573679924,
+      "timeout": true,
+      "initial_target_b": [
+        0.2725640535354614,
+        -0.1507960557937622,
+        0.19040870666503906
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.011511490680277348,
+      "timeout": true,
+      "initial_target_b": [
+        0.2878894805908203,
+        -0.14264294505119324,
+        0.18447241187095642
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05326841026544571,
+      "timeout": true,
+      "initial_target_b": [
+        0.23286059498786926,
+        -0.19120316207408905,
+        0.23093795776367188
+      ],
+      "in_training_target_box": true
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0573824942111969,
+      "timeout": true,
+      "initial_target_b": [
+        0.2792644500732422,
+        -0.2106405794620514,
+        0.29914653301239014
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03984183818101883,
+      "timeout": true,
+      "initial_target_b": [
+        0.27560746669769287,
+        -0.19733723998069763,
+        0.240713968873024
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.045372117310762405,
+      "timeout": true,
+      "initial_target_b": [
+        0.27349722385406494,
+        -0.16000822186470032,
+        0.21373046934604645
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0436309352517128,
+      "timeout": true,
+      "initial_target_b": [
+        0.2060128003358841,
+        -0.20419371128082275,
+        0.28920745849609375
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.01651008427143097,
+      "timeout": true,
+      "initial_target_b": [
+        0.265596866607666,
+        -0.18468858301639557,
+        0.23966334760189056
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05801326781511307,
+      "timeout": true,
+      "initial_target_b": [
+        0.20671162009239197,
+        -0.1554269641637802,
+        0.29313433170318604
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05533992871642113,
+      "timeout": true,
+      "initial_target_b": [
+        0.20738017559051514,
+        -0.23391690850257874,
+        0.2672315835952759
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05269813537597656,
+      "timeout": true,
+      "initial_target_b": [
+        0.2174946665763855,
+        -0.23363052308559418,
+        0.2546769082546234
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.044539209455251694,
+      "timeout": true,
+      "initial_target_b": [
+        0.19287990033626556,
+        -0.15993908047676086,
+        0.2506585121154785
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.034279245883226395,
+      "timeout": true,
+      "initial_target_b": [
+        0.20037487149238586,
+        -0.16642358899116516,
+        0.26183342933654785
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.029217632487416267,
+      "timeout": true,
+      "initial_target_b": [
+        0.256653368473053,
+        -0.22302700579166412,
+        0.2304280698299408
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04848562180995941,
+      "timeout": true,
+      "initial_target_b": [
+        0.23601509630680084,
+        -0.2366848737001419,
+        0.27454233169555664
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04619419574737549,
+      "timeout": true,
+      "initial_target_b": [
+        0.23782029747962952,
+        -0.1674237996339798,
+        0.2844662368297577
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07619854062795639,
+      "timeout": true,
+      "initial_target_b": [
+        0.27853724360466003,
+        -0.2269311547279358,
+        0.2510530948638916
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.041579924523830414,
+      "timeout": true,
+      "initial_target_b": [
+        0.18753325939178467,
+        -0.18608804047107697,
+        0.2748671770095825
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04399694874882698,
+      "timeout": true,
+      "initial_target_b": [
+        0.19114111363887787,
+        -0.22580347955226898,
+        0.2417597770690918
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03268950805068016,
+      "timeout": true,
+      "initial_target_b": [
+        0.1858982890844345,
+        -0.17595785856246948,
+        0.2661893367767334
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.039116021245718,
+      "timeout": true,
+      "initial_target_b": [
+        0.2075260728597641,
+        -0.13307353854179382,
+        0.20690932869911194
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03818558529019356,
+      "timeout": true,
+      "initial_target_b": [
+        0.28707602620124817,
+        -0.1570281982421875,
+        0.26764607429504395
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 0,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03689887002110481,
+      "timeout": true,
+      "initial_target_b": [
+        0.28420329093933105,
+        -0.2007356882095337,
+        0.28844642639160156
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.016215797513723373,
+      "timeout": true,
+      "initial_target_b": [
+        0.27360790967941284,
+        -0.13224849104881287,
+        0.26891160011291504
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.019894186407327652,
+      "timeout": true,
+      "initial_target_b": [
+        0.2805638313293457,
+        -0.14630934596061707,
+        0.26497161388397217
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.013070817105472088,
+      "timeout": true,
+      "initial_target_b": [
+        0.19252315163612366,
+        -0.12012821435928345,
+        0.22549889981746674
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.048231855034828186,
+      "timeout": true,
+      "initial_target_b": [
+        0.2390493005514145,
+        -0.22940371930599213,
+        0.20610111951828003
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02912016585469246,
+      "timeout": true,
+      "initial_target_b": [
+        0.23613859713077545,
+        -0.21755452454090118,
+        0.2284550666809082
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05644155293703079,
+      "timeout": true,
+      "initial_target_b": [
+        0.1853012591600418,
+        -0.20100808143615723,
+        0.2693071663379669
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.020341187715530396,
+      "timeout": true,
+      "initial_target_b": [
+        0.24351456761360168,
+        -0.12640222907066345,
+        0.23166319727897644
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.014894031919538975,
+      "timeout": true,
+      "initial_target_b": [
+        0.23432208597660065,
+        -0.17059475183486938,
+        0.24450409412384033
+      ],
+      "in_training_target_box": true
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.031149953603744507,
+      "timeout": true,
+      "initial_target_b": [
+        0.22893773019313812,
+        -0.21805638074874878,
+        0.19685329496860504
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04947328194975853,
+      "timeout": true,
+      "initial_target_b": [
+        0.24179711937904358,
+        -0.22624951601028442,
+        0.19354939460754395
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.007847724482417107,
+      "timeout": true,
+      "initial_target_b": [
+        0.18013277649879456,
+        -0.19153770804405212,
+        0.24075056612491608
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.050831448286771774,
+      "timeout": true,
+      "initial_target_b": [
+        0.1896974891424179,
+        -0.15140827000141144,
+        0.25536322593688965
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.061692267656326294,
+      "timeout": true,
+      "initial_target_b": [
+        0.2403361052274704,
+        -0.12624086439609528,
+        0.20723406970500946
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03354574367403984,
+      "timeout": true,
+      "initial_target_b": [
+        0.2861514687538147,
+        -0.1500360518693924,
+        0.2913193702697754
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0515839047729969,
+      "timeout": true,
+      "initial_target_b": [
+        0.2666075527667999,
+        -0.18051777780056,
+        0.29234230518341064
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03712603449821472,
+      "timeout": true,
+      "initial_target_b": [
+        0.24620041251182556,
+        -0.1488025188446045,
+        0.1915757656097412
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03211949020624161,
+      "timeout": true,
+      "initial_target_b": [
+        0.22236290574073792,
+        -0.15641911327838898,
+        0.22996003925800323
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.023382248356938362,
+      "timeout": true,
+      "initial_target_b": [
+        0.2351430207490921,
+        -0.12347876280546188,
+        0.20619940757751465
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02432672120630741,
+      "timeout": true,
+      "initial_target_b": [
+        0.20713041722774506,
+        -0.18456384539604187,
+        0.24301958084106445
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05840207636356354,
+      "timeout": true,
+      "initial_target_b": [
+        0.24587033689022064,
+        -0.12291879951953888,
+        0.27428102493286133
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.014032883569598198,
+      "timeout": true,
+      "initial_target_b": [
+        0.25000596046447754,
+        -0.1955140084028244,
+        0.22600966691970825
+      ],
+      "in_training_target_box": true
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06319619715213776,
+      "timeout": true,
+      "initial_target_b": [
+        0.24140708148479462,
+        -0.22042077779769897,
+        0.22628234326839447
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03260257467627525,
+      "timeout": true,
+      "initial_target_b": [
+        0.23667168617248535,
+        -0.1555119752883911,
+        0.2756456136703491
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.010496417060494423,
+      "timeout": true,
+      "initial_target_b": [
+        0.24377289414405823,
+        -0.13454605638980865,
+        0.24816834926605225
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.030948186293244362,
+      "timeout": true,
+      "initial_target_b": [
+        0.222932830452919,
+        -0.21703709661960602,
+        0.21916913986206055
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.1908007562160492,
+      "timeout": true,
+      "initial_target_b": [
+        0.18718861043453217,
+        -0.15584415197372437,
+        0.2587575614452362
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05309771001338959,
+      "timeout": true,
+      "initial_target_b": [
+        0.2881491780281067,
+        -0.2161933183670044,
+        0.24413849413394928
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05762951448559761,
+      "timeout": true,
+      "initial_target_b": [
+        0.2912213206291199,
+        -0.21799719333648682,
+        0.2786742150783539
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.018995599821209908,
+      "timeout": true,
+      "initial_target_b": [
+        0.18899115920066833,
+        -0.22910550236701965,
+        0.18650829792022705
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03776630386710167,
+      "timeout": true,
+      "initial_target_b": [
+        0.2739737033843994,
+        -0.18533456325531006,
+        0.2616541385650635
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0497809499502182,
+      "timeout": true,
+      "initial_target_b": [
+        0.2946174740791321,
+        -0.152657151222229,
+        0.23680570721626282
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 0,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06681499630212784,
+      "timeout": true,
+      "initial_target_b": [
+        0.2913103699684143,
+        -0.20751875638961792,
+        0.28006696701049805
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.023207969963550568,
+      "timeout": true,
+      "initial_target_b": [
+        0.29107439517974854,
+        -0.14231544733047485,
+        0.27098703384399414
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.017330076545476913,
+      "timeout": true,
+      "initial_target_b": [
+        0.2453646957874298,
+        -0.19681139290332794,
+        0.20726853609085083
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07375603914260864,
+      "timeout": true,
+      "initial_target_b": [
+        0.18739208579063416,
+        -0.15461426973342896,
+        0.28572332859039307
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.048687227070331573,
+      "timeout": true,
+      "initial_target_b": [
+        0.23343561589717865,
+        -0.12262696772813797,
+        0.2096223682165146
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.08270027488470078,
+      "timeout": true,
+      "initial_target_b": [
+        0.2485126256942749,
+        -0.23084987699985504,
+        0.285163015127182
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04097505658864975,
+      "timeout": true,
+      "initial_target_b": [
+        0.21142025291919708,
+        -0.14426273107528687,
+        0.28858089447021484
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03106806054711342,
+      "timeout": true,
+      "initial_target_b": [
+        0.28949689865112305,
+        -0.22714918851852417,
+        0.18983876705169678
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05505372956395149,
+      "timeout": true,
+      "initial_target_b": [
+        0.28633415699005127,
+        -0.15223747491836548,
+        0.19021821022033691
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03743194788694382,
+      "timeout": true,
+      "initial_target_b": [
+        0.2926795482635498,
+        -0.1229371577501297,
+        0.2484593540430069
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06700976938009262,
+      "timeout": true,
+      "initial_target_b": [
+        0.2985456883907318,
+        -0.1343534290790558,
+        0.186582550406456
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03106982633471489,
+      "timeout": true,
+      "initial_target_b": [
+        0.29328617453575134,
+        -0.18512527644634247,
+        0.28276872634887695
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06651539355516434,
+      "timeout": true,
+      "initial_target_b": [
+        0.2202681452035904,
+        -0.15840262174606323,
+        0.29560357332229614
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.015312403440475464,
+      "timeout": true,
+      "initial_target_b": [
+        0.27402395009994507,
+        -0.14280256628990173,
+        0.19376759231090546
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.020136229693889618,
+      "timeout": true,
+      "initial_target_b": [
+        0.23455810546875,
+        -0.17709612846374512,
+        0.27403151988983154
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.054884523153305054,
+      "timeout": true,
+      "initial_target_b": [
+        0.22913309931755066,
+        -0.206406369805336,
+        0.20224785804748535
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.027152594178915024,
+      "timeout": true,
+      "initial_target_b": [
+        0.2664559781551361,
+        -0.15845361351966858,
+        0.18440192937850952
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03587355464696884,
+      "timeout": true,
+      "initial_target_b": [
+        0.2429870367050171,
+        -0.13544759154319763,
+        0.2349945604801178
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.09038586169481277,
+      "timeout": true,
+      "initial_target_b": [
+        0.2949831485748291,
+        -0.23579299449920654,
+        0.18278656899929047
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04521411284804344,
+      "timeout": true,
+      "initial_target_b": [
+        0.19041238725185394,
+        -0.14996054768562317,
+        0.2144559621810913
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.013820416294038296,
+      "timeout": true,
+      "initial_target_b": [
+        0.18342581391334534,
+        -0.21757401525974274,
+        0.1907781958580017
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06838400661945343,
+      "timeout": true,
+      "initial_target_b": [
+        0.20647549629211426,
+        -0.1603984236717224,
+        0.26477646827697754
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06962032616138458,
+      "timeout": true,
+      "initial_target_b": [
+        0.1920020878314972,
+        -0.13230209052562714,
+        0.2943183183670044
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05627163127064705,
+      "timeout": true,
+      "initial_target_b": [
+        0.2822023630142212,
+        -0.14295944571495056,
+        0.20889832079410553
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02522437460720539,
+      "timeout": true,
+      "initial_target_b": [
+        0.25739598274230957,
+        -0.1570790410041809,
+        0.227240189909935
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07400324195623398,
+      "timeout": true,
+      "initial_target_b": [
+        0.207059845328331,
+        -0.22054898738861084,
+        0.2607070207595825
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.034318603575229645,
+      "timeout": true,
+      "initial_target_b": [
+        0.22482937574386597,
+        -0.2110089510679245,
+        0.1981096714735031
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03579847514629364,
+      "timeout": true,
+      "initial_target_b": [
+        0.21441161632537842,
+        -0.14918604493141174,
+        0.23709610104560852
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04333161562681198,
+      "timeout": true,
+      "initial_target_b": [
+        0.2709415853023529,
+        -0.15189999341964722,
+        0.19460837543010712
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.045264676213264465,
+      "timeout": true,
+      "initial_target_b": [
+        0.2412721812725067,
+        -0.21410079300403595,
+        0.25016626715660095
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05595973879098892,
+      "timeout": true,
+      "initial_target_b": [
+        0.27241599559783936,
+        -0.12075385451316833,
+        0.20827460289001465
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04459413141012192,
+      "timeout": true,
+      "initial_target_b": [
+        0.26212090253829956,
+        -0.23808714747428894,
+        0.20231199264526367
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 0,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.054528772830963135,
+      "timeout": true,
+      "initial_target_b": [
+        0.23063403367996216,
+        -0.12099069356918335,
+        0.23484548926353455
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 1,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.04689686372876167,
+      "timeout": true,
+      "initial_target_b": [
+        0.2209509313106537,
+        -0.2367555797100067,
+        0.19902248680591583
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 2,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.028811758384108543,
+      "timeout": true,
+      "initial_target_b": [
+        0.2291170060634613,
+        -0.16231751441955566,
+        0.21294061839580536
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 3,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.024607710540294647,
+      "timeout": true,
+      "initial_target_b": [
+        0.2846857011318207,
+        -0.1593414843082428,
+        0.20117038488388062
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 4,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.024434668943285942,
+      "timeout": true,
+      "initial_target_b": [
+        0.18458308279514313,
+        -0.1870879977941513,
+        0.21321535110473633
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 5,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.023431062698364258,
+      "timeout": true,
+      "initial_target_b": [
+        0.2874029874801636,
+        -0.138019397854805,
+        0.2893115282058716
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 6,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.036475371569395065,
+      "timeout": true,
+      "initial_target_b": [
+        0.18824800848960876,
+        -0.23173508048057556,
+        0.2447448968887329
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 7,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.037257302552461624,
+      "timeout": true,
+      "initial_target_b": [
+        0.2771476209163666,
+        -0.17083826661109924,
+        0.18662235140800476
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 8,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.06512049585580826,
+      "timeout": true,
+      "initial_target_b": [
+        0.2202056348323822,
+        -0.23068620264530182,
+        0.291080504655838
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 9,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.024374734610319138,
+      "timeout": true,
+      "initial_target_b": [
+        0.25111526250839233,
+        -0.15645986795425415,
+        0.23335953056812286
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 10,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.08543761074542999,
+      "timeout": true,
+      "initial_target_b": [
+        0.2976122498512268,
+        -0.23485000431537628,
+        0.25932466983795166
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 11,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.021051906049251556,
+      "timeout": true,
+      "initial_target_b": [
+        0.18636634945869446,
+        -0.23677155375480652,
+        0.24850499629974365
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 12,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.028320420533418655,
+      "timeout": true,
+      "initial_target_b": [
+        0.1998448371887207,
+        -0.16379833221435547,
+        0.22324371337890625
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 13,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02397816814482212,
+      "timeout": true,
+      "initial_target_b": [
+        0.24570085108280182,
+        -0.2150859385728836,
+        0.18193590641021729
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 14,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.039287060499191284,
+      "timeout": true,
+      "initial_target_b": [
+        0.2663555145263672,
+        -0.2128223478794098,
+        0.21335965394973755
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 15,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03389483317732811,
+      "timeout": true,
+      "initial_target_b": [
+        0.2540350556373596,
+        -0.15139266848564148,
+        0.18683207035064697
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 16,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.057008758187294006,
+      "timeout": true,
+      "initial_target_b": [
+        0.26192760467529297,
+        -0.23194286227226257,
+        0.2770768105983734
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 17,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.057671982795000076,
+      "timeout": true,
+      "initial_target_b": [
+        0.2993737757205963,
+        -0.14177624881267548,
+        0.18372569978237152
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 18,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.08049803972244263,
+      "timeout": true,
+      "initial_target_b": [
+        0.24547386169433594,
+        -0.23432663083076477,
+        0.21459372341632843
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 19,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.033139925450086594,
+      "timeout": true,
+      "initial_target_b": [
+        0.1880636215209961,
+        -0.1754736751317978,
+        0.22730958461761475
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 20,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0378035232424736,
+      "timeout": true,
+      "initial_target_b": [
+        0.20880065858364105,
+        -0.1706448495388031,
+        0.26051226258277893
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 21,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0455862358212471,
+      "timeout": true,
+      "initial_target_b": [
+        0.2954796254634857,
+        -0.20852026343345642,
+        0.26742494106292725
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 22,
+      "on_time_hit": false,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07015551626682281,
+      "timeout": true,
+      "initial_target_b": [
+        0.227731853723526,
+        -0.20037339627742767,
+        0.297683984041214
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 23,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0750514343380928,
+      "timeout": true,
+      "initial_target_b": [
+        0.19815754890441895,
+        -0.17730365693569183,
+        0.24714529514312744
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 24,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.023917244747281075,
+      "timeout": true,
+      "initial_target_b": [
+        0.2547241151332855,
+        -0.15062224864959717,
+        0.29664385318756104
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 25,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.02762109786272049,
+      "timeout": true,
+      "initial_target_b": [
+        0.22876623272895813,
+        -0.1701187789440155,
+        0.23119916021823883
+      ],
+      "in_training_target_box": true
+    },
+    {
+      "env_id": 26,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.03734036162495613,
+      "timeout": true,
+      "initial_target_b": [
+        0.29993027448654175,
+        -0.2064347267150879,
+        0.25447964668273926
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 27,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.029360007494688034,
+      "timeout": true,
+      "initial_target_b": [
+        0.24050214886665344,
+        -0.21650242805480957,
+        0.181287482380867
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 28,
+      "on_time_hit": false,
+      "geom_hit": false,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.07542726397514343,
+      "timeout": true,
+      "initial_target_b": [
+        0.18915894627571106,
+        -0.16939711570739746,
+        0.25412309169769287
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 29,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.020340440794825554,
+      "timeout": true,
+      "initial_target_b": [
+        0.24514399468898773,
+        -0.16995927691459656,
+        0.2580580711364746
+      ],
+      "in_training_target_box": true
+    },
+    {
+      "env_id": 30,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.0728672668337822,
+      "timeout": true,
+      "initial_target_b": [
+        0.26721155643463135,
+        -0.22460761666297913,
+        0.18236728012561798
+      ],
+      "in_training_target_box": false
+    },
+    {
+      "env_id": 31,
+      "on_time_hit": true,
+      "geom_hit": true,
+      "window_steps": 26,
+      "elapsed_at_done": 3.0,
+      "commands_in_episode": 1,
+      "min_distance_m": 0.05190146341919899,
+      "timeout": true,
+      "initial_target_b": [
+        0.26846352219581604,
+        -0.19828882813453674,
+        0.28799474239349365
+      ],
+      "in_training_target_box": false
+    }
+  ],
+  "terminal_measurements": "captured before automatic reset",
+  "definition": {
+    "success": "command.on_time_hit became true during the episode",
+    "geom_hit": "command.geom_hit became true during the episode",
+    "distance": "minimum Euclidean distance between selected hand and target",
+    "hand_speed": "maximum norm of selected hand linear velocity",
+    "forward_hand_speed": "maximum velocity projected toward the target",
+    "fall_or_early_termination": "done is true while time_outs is false",
+    "timeout": "done is true while time_outs is true"
+  }
+}

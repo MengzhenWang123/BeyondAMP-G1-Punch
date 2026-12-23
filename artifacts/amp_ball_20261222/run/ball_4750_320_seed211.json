@@ -1,0 +1,4486 @@
+{
+  "checkpoint": "/home/airsea/WMZ/amp_ball_20261222/logs/rsl_rl/g1_punch_hit/2026-12-22_14-58-24_ball4096_20261222_145807/model_4750.pt",
+  "seed": 211,
+  "rows": [
+    {
+      "target": [
+        0.39560773968696594,
+        -0.13081198930740356,
+        0.31578338146209717
+      ],
+      "first_hit_s": 0.7000000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01445514801889658,
+      "qualified_min": 0.01445514801889658
+    },
+    {
+      "target": [
+        0.38867929577827454,
+        -0.2212953120470047,
+        0.14150503277778625
+      ],
+      "first_hit_s": 0.7000000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03670889511704445,
+      "qualified_min": 0.03670889511704445
+    },
+    {
+      "target": [
+        0.31189975142478943,
+        -0.15712925791740417,
+        0.19263027608394623
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.044544022530317307,
+      "qualified_min": 0.04752606898546219
+    },
+    {
+      "target": [
+        0.44645801186561584,
+        -0.010493344627320766,
+        0.10570906102657318
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.005163578316569328,
+      "qualified_min": 0.005163578316569328
+    },
+    {
+      "target": [
+        0.31440943479537964,
+        -0.18154354393482208,
+        0.12507352232933044
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.031666308641433716,
+      "qualified_min": 0.05398422107100487
+    },
+    {
+      "target": [
+        0.4148947596549988,
+        -0.11905045062303543,
+        0.1671721190214157
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.022600580006837845,
+      "qualified_min": 0.03038557805120945
+    },
+    {
+      "target": [
+        0.3885652720928192,
+        -0.02475738897919655,
+        0.15572091937065125
+      ],
+      "first_hit_s": 0.9,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.023518554866313934,
+      "qualified_min": 0.032016512006521225
+    },
+    {
+      "target": [
+        0.3327581286430359,
+        -0.04244200140237808,
+        0.26971182227134705
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03197880834341049,
+      "qualified_min": 0.03324390947818756
+    },
+    {
+      "target": [
+        0.44557011127471924,
+        -0.05240076407790184,
+        0.2045629918575287
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01904997043311596,
+      "qualified_min": 0.01904997043311596
+    },
+    {
+      "target": [
+        0.424860417842865,
+        -0.09226306527853012,
+        0.2396574318408966
+      ],
+      "first_hit_s": 0.68,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02207206003367901,
+      "qualified_min": 0.02578088827431202
+    },
+    {
+      "target": [
+        0.4754848778247833,
+        -0.09050910174846649,
+        0.2331288605928421
+      ],
+      "first_hit_s": 0.9400000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02262929268181324,
+      "qualified_min": 0.030079569667577744
+    },
+    {
+      "target": [
+        0.4560512602329254,
+        -0.07603634893894196,
+        0.18373437225818634
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.0404379777610302,
+      "qualified_min": 0.0404379777610302
+    },
+    {
+      "target": [
+        0.41551804542541504,
+        -0.06594932079315186,
+        0.2958051562309265
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.03413655236363411,
+      "qualified_min": 0.05248149484395981
+    },
+    {
+      "target": [
+        0.3395727872848511,
+        -0.14073535799980164,
+        0.2701256573200226
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.09521663188934326,
+      "qualified_min": 0.10157362371683121
+    },
+    {
+      "target": [
+        0.3675115704536438,
+        -0.18380123376846313,
+        0.10259823501110077
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.016190219670534134,
+      "qualified_min": 0.027441518381237984
+    },
+    {
+      "target": [
+        0.4069686830043793,
+        -0.1677560806274414,
+        0.220896914601326
+      ],
+      "first_hit_s": 0.76,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02231970801949501,
+      "qualified_min": 0.03570178896188736
+    },
+    {
+      "target": [
+        0.3645464777946472,
+        -0.06372397392988205,
+        0.24289585649967194
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.012384377419948578,
+      "qualified_min": 0.012384377419948578
+    },
+    {
+      "target": [
+        0.35003381967544556,
+        -0.09761717170476913,
+        0.2545275390148163
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.027704786509275436,
+      "qualified_min": 0.027704786509275436
+    },
+    {
+      "target": [
+        0.46350547671318054,
+        -0.05406896770000458,
+        0.12712031602859497
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.014201371930539608,
+      "qualified_min": 0.03221925348043442
+    },
+    {
+      "target": [
+        0.3578947186470032,
+        -0.023297138512134552,
+        0.31601136922836304
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.0288030207157135,
+      "qualified_min": 0.03183161839842796
+    },
+    {
+      "target": [
+        0.4408615827560425,
+        -0.19482995569705963,
+        0.1602741926908493
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.009094041772186756,
+      "qualified_min": 0.009094041772186756
+    },
+    {
+      "target": [
+        0.39988818764686584,
+        -0.17884686589241028,
+        0.22762303054332733
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02069098688662052,
+      "qualified_min": 0.03363373130559921
+    },
+    {
+      "target": [
+        0.3527778685092926,
+        -0.02581053227186203,
+        0.2020072191953659
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.028271598741412163,
+      "qualified_min": 0.028271598741412163
+    },
+    {
+      "target": [
+        0.4507778286933899,
+        -0.01958850771188736,
+        0.21508653461933136
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.028934286907315254,
+      "qualified_min": 0.028934286907315254
+    },
+    {
+      "target": [
+        0.4965776205062866,
+        -0.046131432056427,
+        0.3096967041492462
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.020393721759319305,
+      "qualified_min": 0.020393721759319305
+    },
+    {
+      "target": [
+        0.363831102848053,
+        -0.06269893050193787,
+        0.24727334082126617
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.007477194536477327,
+      "qualified_min": 0.007477194536477327
+    },
+    {
+      "target": [
+        0.38269487023353577,
+        -0.01805032230913639,
+        0.3126239776611328
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.016116192564368248,
+      "qualified_min": 0.01985178515315056
+    },
+    {
+      "target": [
+        0.3485310971736908,
+        -0.050901859998703,
+        0.25939109921455383
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.039203446358442307,
+      "qualified_min": 0.05725926160812378
+    },
+    {
+      "target": [
+        0.30942627787590027,
+        -0.07169334590435028,
+        0.1239398866891861
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03197527304291725,
+      "qualified_min": 0.04025324806571007
+    },
+    {
+      "target": [
+        0.4379972815513611,
+        -0.04032121226191521,
+        0.11546052247285843
+      ],
+      "first_hit_s": 0.9,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02824000082910061,
+      "qualified_min": 0.02920994535088539
+    },
+    {
+      "target": [
+        0.46767204999923706,
+        -0.18849244713783264,
+        0.22667717933654785
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.025738639757037163,
+      "qualified_min": 0.026057017967104912
+    },
+    {
+      "target": [
+        0.30662301182746887,
+        -0.22697597742080688,
+        0.26537463068962097
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.027210116386413574,
+      "qualified_min": 0.028518008068203926
+    },
+    {
+      "target": [
+        0.49367350339889526,
+        -0.15701109170913696,
+        0.2250218391418457
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04673057049512863,
+      "qualified_min": 0.054036881774663925
+    },
+    {
+      "target": [
+        0.3165109157562256,
+        -0.22260114550590515,
+        0.2571987211704254
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.026652706786990166,
+      "qualified_min": 0.03172309324145317
+    },
+    {
+      "target": [
+        0.4699486196041107,
+        -0.1755702793598175,
+        0.2766656279563904
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.020832359790802002,
+      "qualified_min": 0.03056374192237854
+    },
+    {
+      "target": [
+        0.49291008710861206,
+        -0.15612369775772095,
+        0.26450279355049133
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.030147626996040344,
+      "qualified_min": 0.030147626996040344
+    },
+    {
+      "target": [
+        0.41638898849487305,
+        -0.21273209154605865,
+        0.23984764516353607
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02098230831325054,
+      "qualified_min": 0.032562121748924255
+    },
+    {
+      "target": [
+        0.46944159269332886,
+        -0.16239316761493683,
+        0.1250293254852295
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.014717460609972477,
+      "qualified_min": 0.016796404495835304
+    },
+    {
+      "target": [
+        0.482999712228775,
+        -0.17676231265068054,
+        0.19243860244750977
+      ],
+      "first_hit_s": 0.74,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.018109876662492752,
+      "qualified_min": 0.018109876662492752
+    },
+    {
+      "target": [
+        0.39456501603126526,
+        -0.19798950850963593,
+        0.27051833271980286
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019700024276971817,
+      "qualified_min": 0.019700024276971817
+    },
+    {
+      "target": [
+        0.31186455488204956,
+        -0.22800977528095245,
+        0.14315225183963776
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.018288245424628258,
+      "qualified_min": 0.018288245424628258
+    },
+    {
+      "target": [
+        0.3656744062900543,
+        -0.1931186467409134,
+        0.17847192287445068
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01593116670846939,
+      "qualified_min": 0.01593116670846939
+    },
+    {
+      "target": [
+        0.4272674322128296,
+        -0.2084743082523346,
+        0.10741335898637772
+      ],
+      "first_hit_s": 0.9,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.04323430359363556,
+      "qualified_min": 0.04323430359363556
+    },
+    {
+      "target": [
+        0.3987879157066345,
+        -0.18678584694862366,
+        0.23350073397159576
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.011654348112642765,
+      "qualified_min": 0.03311006352305412
+    },
+    {
+      "target": [
+        0.37351489067077637,
+        -0.1658942699432373,
+        0.22600291669368744
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.029924830421805382,
+      "qualified_min": 0.03428685665130615
+    },
+    {
+      "target": [
+        0.4082728922367096,
+        -0.020883692428469658,
+        0.13600371778011322
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.008623922243714333,
+      "qualified_min": 0.034893475472927094
+    },
+    {
+      "target": [
+        0.39276495575904846,
+        -0.21705321967601776,
+        0.1984967291355133
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02579963020980358,
+      "qualified_min": 0.04031139239668846
+    },
+    {
+      "target": [
+        0.4155271351337433,
+        -0.06256440281867981,
+        0.1235487088561058
+      ],
+      "first_hit_s": 0.9,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.028736714273691177,
+      "qualified_min": 0.028736714273691177
+    },
+    {
+      "target": [
+        0.36326003074645996,
+        -0.20437832176685333,
+        0.30155858397483826
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.0390934944152832,
+      "qualified_min": 0.05347715690732002
+    },
+    {
+      "target": [
+        0.4912295341491699,
+        -0.033404331654310226,
+        0.1478898674249649
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02328963577747345,
+      "qualified_min": 0.02328963577747345
+    },
+    {
+      "target": [
+        0.35426628589630127,
+        -0.21303677558898926,
+        0.12206073105335236
+      ],
+      "first_hit_s": 0.98,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.008600465022027493,
+      "qualified_min": 0.0429973229765892
+    },
+    {
+      "target": [
+        0.31452158093452454,
+        -0.07643849402666092,
+        0.2910532057285309
+      ],
+      "first_hit_s": 0.7000000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02612779475748539,
+      "qualified_min": 0.0414312444627285
+    },
+    {
+      "target": [
+        0.46937698125839233,
+        -0.08016575872898102,
+        0.13991914689540863
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.015375662595033646,
+      "qualified_min": 0.030307145789265633
+    },
+    {
+      "target": [
+        0.3713008761405945,
+        -0.1267528086900711,
+        0.26140621304512024
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01468463521450758,
+      "qualified_min": 0.01468463521450758
+    },
+    {
+      "target": [
+        0.49893489480018616,
+        -0.11267247796058655,
+        0.11484873294830322
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03691205009818077,
+      "qualified_min": 0.0374688021838665
+    },
+    {
+      "target": [
+        0.3800748288631439,
+        -0.17859286069869995,
+        0.15663005411624908
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02031034603714943,
+      "qualified_min": 0.02031034603714943
+    },
+    {
+      "target": [
+        0.3406851589679718,
+        -0.17192856967449188,
+        0.11406496912240982
+      ],
+      "first_hit_s": 0.5,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.038056861609220505,
+      "qualified_min": 0.041971173137426376
+    },
+    {
+      "target": [
+        0.3737715780735016,
+        -0.05439472571015358,
+        0.1808478981256485
+      ],
+      "first_hit_s": 0.84,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.028883662074804306,
+      "qualified_min": 0.03401368111371994
+    },
+    {
+      "target": [
+        0.3694062829017639,
+        -0.004136166535317898,
+        0.12259522080421448
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03887924551963806,
+      "qualified_min": 0.03887924551963806
+    },
+    {
+      "target": [
+        0.3617607057094574,
+        -0.1940399557352066,
+        0.24270257353782654
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.024960462003946304,
+      "qualified_min": 0.04086320102214813
+    },
+    {
+      "target": [
+        0.43592143058776855,
+        -0.1680222600698471,
+        0.1687352955341339
+      ],
+      "first_hit_s": 0.7000000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.0045438725501298904,
+      "qualified_min": 0.0045438725501298904
+    },
+    {
+      "target": [
+        0.3999389708042145,
+        -0.2314205765724182,
+        0.12578466534614563
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.03371308371424675,
+      "qualified_min": 0.05061810836195946
+    },
+    {
+      "target": [
+        0.49108120799064636,
+        -0.11214789003133774,
+        0.31028029322624207
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.0365421362221241,
+      "qualified_min": 0.045144762843847275
+    },
+    {
+      "target": [
+        0.4992508888244629,
+        -0.23686635494232178,
+        0.1814408004283905
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04265115037560463,
+      "qualified_min": 0.05878892168402672
+    },
+    {
+      "target": [
+        0.4441603422164917,
+        -0.16518807411193848,
+        0.1997954547405243
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.027897391468286514,
+      "qualified_min": 0.027897391468286514
+    },
+    {
+      "target": [
+        0.47240957617759705,
+        -0.19238653779029846,
+        0.23544111847877502
+      ],
+      "first_hit_s": 0.76,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019172323867678642,
+      "qualified_min": 0.023348022252321243
+    },
+    {
+      "target": [
+        0.4396863579750061,
+        -0.13302363455295563,
+        0.19104403257369995
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.0089441342279315,
+      "qualified_min": 0.013034428469836712
+    },
+    {
+      "target": [
+        0.47197815775871277,
+        -0.10449168086051941,
+        0.1483459621667862
+      ],
+      "first_hit_s": 0.72,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.025559112429618835,
+      "qualified_min": 0.037045348435640335
+    },
+    {
+      "target": [
+        0.48356759548187256,
+        -0.09126220643520355,
+        0.14802850782871246
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": true,
+      "window_min": 0.0857168659567833,
+      "qualified_min": 0.09384888410568237
+    },
+    {
+      "target": [
+        0.4164850413799286,
+        -0.017199082300066948,
+        0.3178741931915283
+      ],
+      "first_hit_s": 0.84,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.027983438223600388,
+      "qualified_min": 0.027983438223600388
+    },
+    {
+      "target": [
+        0.3651992678642273,
+        -0.1801968812942505,
+        0.20412011444568634
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.010223970748484135,
+      "qualified_min": 0.010223970748484135
+    },
+    {
+      "target": [
+        0.3013728857040405,
+        -0.027937788516283035,
+        0.278207391500473
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.024792203679680824,
+      "qualified_min": 0.024792203679680824
+    },
+    {
+      "target": [
+        0.40834125876426697,
+        -0.014405050314962864,
+        0.1960780918598175
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.011877495795488358,
+      "qualified_min": 0.024956874549388885
+    },
+    {
+      "target": [
+        0.45495468378067017,
+        -0.12113089859485626,
+        0.2551584839820862
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01884615235030651,
+      "qualified_min": 0.03736923635005951
+    },
+    {
+      "target": [
+        0.34937751293182373,
+        -0.20476990938186646,
+        0.3000331521034241
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.025545762851834297,
+      "qualified_min": 0.03137094900012016
+    },
+    {
+      "target": [
+        0.3148362636566162,
+        -0.05317364260554314,
+        0.27644699811935425
+      ],
+      "first_hit_s": 0.76,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.012574397027492523,
+      "qualified_min": 0.033936966210603714
+    },
+    {
+      "target": [
+        0.35243532061576843,
+        -0.17865055799484253,
+        0.28678396344184875
+      ],
+      "first_hit_s": 0.8,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.029754480347037315,
+      "qualified_min": 0.029754480347037315
+    },
+    {
+      "target": [
+        0.4729520380496979,
+        -0.21150903403759003,
+        0.29519572854042053
+      ],
+      "first_hit_s": 0.9,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02298729680478573,
+      "qualified_min": 0.02298729680478573
+    },
+    {
+      "target": [
+        0.49175551533699036,
+        -0.009611634537577629,
+        0.24058449268341064
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.047747645527124405,
+      "qualified_min": 0.04957381263375282
+    },
+    {
+      "target": [
+        0.44499045610427856,
+        -0.05391205847263336,
+        0.13917222619056702
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03271246701478958,
+      "qualified_min": 0.0498226135969162
+    },
+    {
+      "target": [
+        0.36504948139190674,
+        -0.006346134934574366,
+        0.2977040112018585
+      ],
+      "first_hit_s": 0.9,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02266741544008255,
+      "qualified_min": 0.03305413946509361
+    },
+    {
+      "target": [
+        0.47466111183166504,
+        -0.1622602939605713,
+        0.1777516007423401
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04338429495692253,
+      "qualified_min": 0.0569496713578701
+    },
+    {
+      "target": [
+        0.33523255586624146,
+        -0.19080299139022827,
+        0.1366148144006729
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.00841506663709879,
+      "qualified_min": 0.04977620765566826
+    },
+    {
+      "target": [
+        0.34778979420661926,
+        -0.1491186022758484,
+        0.15975749492645264
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01630331575870514,
+      "qualified_min": 0.01630331575870514
+    },
+    {
+      "target": [
+        0.35609856247901917,
+        -0.07458758354187012,
+        0.2736293375492096
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.010242842137813568,
+      "qualified_min": 0.010242842137813568
+    },
+    {
+      "target": [
+        0.45550066232681274,
+        -0.07730134576559067,
+        0.13305214047431946
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.041835200041532516,
+      "qualified_min": 0.04699253663420677
+    },
+    {
+      "target": [
+        0.3085392117500305,
+        -0.1718169003725052,
+        0.1820368617773056
+      ],
+      "first_hit_s": 0.8200000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019269537180662155,
+      "qualified_min": 0.048362910747528076
+    },
+    {
+      "target": [
+        0.3087872564792633,
+        -0.13755419850349426,
+        0.1865662932395935
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.010594753548502922,
+      "qualified_min": 0.03691847249865532
+    },
+    {
+      "target": [
+        0.4461429715156555,
+        -0.004977550357580185,
+        0.3122830390930176
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04632014036178589,
+      "qualified_min": 0.05560573935508728
+    },
+    {
+      "target": [
+        0.4660623073577881,
+        -0.16374966502189636,
+        0.1003209799528122
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.042571019381284714,
+      "qualified_min": 0.042571019381284714
+    },
+    {
+      "target": [
+        0.46888893842697144,
+        -0.15905478596687317,
+        0.2791886329650879
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.018448516726493835,
+      "qualified_min": 0.018448516726493835
+    },
+    {
+      "target": [
+        0.3071664869785309,
+        -0.08198096603155136,
+        0.3127674162387848
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.03284478187561035,
+      "qualified_min": 0.058094099164009094
+    },
+    {
+      "target": [
+        0.47881072759628296,
+        -0.09871939569711685,
+        0.3101760745048523
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04240085929632187,
+      "qualified_min": 0.05369085446000099
+    },
+    {
+      "target": [
+        0.4824073314666748,
+        -0.03895348310470581,
+        0.2950674891471863
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.014874405227601528,
+      "qualified_min": 0.028689764440059662
+    },
+    {
+      "target": [
+        0.4561227560043335,
+        -0.18283648788928986,
+        0.21110129356384277
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02245793305337429,
+      "qualified_min": 0.02497672662138939
+    },
+    {
+      "target": [
+        0.45349717140197754,
+        -0.1912071853876114,
+        0.18876731395721436
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.07497262209653854,
+      "qualified_min": 0.0894213542342186
+    },
+    {
+      "target": [
+        0.32314619421958923,
+        -0.13320699334144592,
+        0.18552245199680328
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.039117563515901566,
+      "qualified_min": 0.039117563515901566
+    },
+    {
+      "target": [
+        0.4974655210971832,
+        -0.1886327713727951,
+        0.23349985480308533
+      ],
+      "first_hit_s": 0.78,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.031211046501994133,
+      "qualified_min": 0.042048707604408264
+    },
+    {
+      "target": [
+        0.3934513032436371,
+        -0.20173339545726776,
+        0.12676014006137848
+      ],
+      "first_hit_s": 0.5,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.016857154667377472,
+      "qualified_min": 0.027819208800792694
+    },
+    {
+      "target": [
+        0.3352755606174469,
+        -0.13768981397151947,
+        0.24231307208538055
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.029607336968183517,
+      "qualified_min": 0.029607336968183517
+    },
+    {
+      "target": [
+        0.3834541440010071,
+        -0.07447698712348938,
+        0.3050905764102936
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.023784564808011055,
+      "qualified_min": 0.04850485175848007
+    },
+    {
+      "target": [
+        0.4259958565235138,
+        -0.05436088144779205,
+        0.11529166996479034
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02898741140961647,
+      "qualified_min": 0.02898741140961647
+    },
+    {
+      "target": [
+        0.4202530086040497,
+        -0.13637632131576538,
+        0.2863607704639435
+      ],
+      "first_hit_s": 0.84,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02986905537545681,
+      "qualified_min": 0.04696592688560486
+    },
+    {
+      "target": [
+        0.3009231388568878,
+        -0.22708919644355774,
+        0.22627843916416168
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02436615712940693,
+      "qualified_min": 0.02436615712940693
+    },
+    {
+      "target": [
+        0.3642260432243347,
+        -0.17351622879505157,
+        0.19490747153759003
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04109782725572586,
+      "qualified_min": 0.051520563662052155
+    },
+    {
+      "target": [
+        0.44988390803337097,
+        -0.010484418831765652,
+        0.10135059803724289
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.024242134764790535,
+      "qualified_min": 0.04056786373257637
+    },
+    {
+      "target": [
+        0.34616798162460327,
+        -0.18370181322097778,
+        0.3156401813030243
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.05459379777312279,
+      "qualified_min": 0.05459379777312279
+    },
+    {
+      "target": [
+        0.4662294387817383,
+        -0.14064882695674896,
+        0.19961421191692352
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.05227004736661911,
+      "qualified_min": 0.05988531559705734
+    },
+    {
+      "target": [
+        0.3209664821624756,
+        -0.01870090514421463,
+        0.2688470482826233
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04617039114236832,
+      "qualified_min": 0.062259286642074585
+    },
+    {
+      "target": [
+        0.4852755665779114,
+        -0.05770309641957283,
+        0.23667891323566437
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.046634092926979065,
+      "qualified_min": 0.06648455560207367
+    },
+    {
+      "target": [
+        0.40875664353370667,
+        -0.04425015300512314,
+        0.24257716536521912
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.009558000601828098,
+      "qualified_min": 0.009558000601828098
+    },
+    {
+      "target": [
+        0.375366747379303,
+        -0.22191868722438812,
+        0.1696363091468811
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.031056728214025497,
+      "qualified_min": 0.032914482057094574
+    },
+    {
+      "target": [
+        0.41017988324165344,
+        -0.15132573246955872,
+        0.1929018795490265
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.016082102432847023,
+      "qualified_min": 0.025324638932943344
+    },
+    {
+      "target": [
+        0.3322520852088928,
+        -0.21064022183418274,
+        0.17547273635864258
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019825085997581482,
+      "qualified_min": 0.026156025007367134
+    },
+    {
+      "target": [
+        0.4280568063259125,
+        -0.147252157330513,
+        0.11279450356960297
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.006990830879658461,
+      "qualified_min": 0.04153432324528694
+    },
+    {
+      "target": [
+        0.455205500125885,
+        -0.1265793740749359,
+        0.10167922079563141
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.05025671049952507,
+      "qualified_min": 0.0579671710729599
+    },
+    {
+      "target": [
+        0.441592276096344,
+        -0.1368325799703598,
+        0.20921969413757324
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03040928952395916,
+      "qualified_min": 0.04323875531554222
+    },
+    {
+      "target": [
+        0.3322441577911377,
+        -0.1193375289440155,
+        0.1079028844833374
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.015246069990098476,
+      "qualified_min": 0.015246069990098476
+    },
+    {
+      "target": [
+        0.38011401891708374,
+        -0.15387095510959625,
+        0.15422143042087555
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.015491270460188389,
+      "qualified_min": 0.034193869680166245
+    },
+    {
+      "target": [
+        0.4246140122413635,
+        -0.15942507982254028,
+        0.2081158310174942
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.018301688134670258,
+      "qualified_min": 0.0343950092792511
+    },
+    {
+      "target": [
+        0.4365697205066681,
+        -0.09708746522665024,
+        0.15749132633209229
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.029100829735398293,
+      "qualified_min": 0.03966430574655533
+    },
+    {
+      "target": [
+        0.4594637453556061,
+        -0.19469285011291504,
+        0.3179849088191986
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.0545705147087574,
+      "qualified_min": 0.059773899614810944
+    },
+    {
+      "target": [
+        0.34271037578582764,
+        -0.017721332609653473,
+        0.16479235887527466
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.00993149820715189,
+      "qualified_min": 0.00993149820715189
+    },
+    {
+      "target": [
+        0.47979962825775146,
+        -0.05891517177224159,
+        0.17269004881381989
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03380783647298813,
+      "qualified_min": 0.046477966010570526
+    },
+    {
+      "target": [
+        0.4546271562576294,
+        -0.15818403661251068,
+        0.3021537959575653
+      ],
+      "first_hit_s": 0.8200000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.010178077034652233,
+      "qualified_min": 0.0376020111143589
+    },
+    {
+      "target": [
+        0.42097070813179016,
+        -0.0635102167725563,
+        0.26382043957710266
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.022673163563013077,
+      "qualified_min": 0.03334753215312958
+    },
+    {
+      "target": [
+        0.4664786756038666,
+        -0.010721325874328613,
+        0.24548056721687317
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03475136682391167,
+      "qualified_min": 0.0498308464884758
+    },
+    {
+      "target": [
+        0.3332129716873169,
+        -0.21250422298908234,
+        0.14717940986156464
+      ],
+      "first_hit_s": 0.5,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.013270345516502857,
+      "qualified_min": 0.028651079162955284
+    },
+    {
+      "target": [
+        0.39950263500213623,
+        -0.18674840033054352,
+        0.21611438691616058
+      ],
+      "first_hit_s": 0.74,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01919631101191044,
+      "qualified_min": 0.035404421389102936
+    },
+    {
+      "target": [
+        0.41043874621391296,
+        -0.019223427399992943,
+        0.3051198124885559
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.017570802941918373,
+      "qualified_min": 0.03428700566291809
+    },
+    {
+      "target": [
+        0.38839808106422424,
+        -0.1418321281671524,
+        0.11373724043369293
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01828158274292946,
+      "qualified_min": 0.01828158274292946
+    },
+    {
+      "target": [
+        0.48987051844596863,
+        -0.06110246479511261,
+        0.13114683330059052
+      ],
+      "first_hit_s": 0.96,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.042023058980703354,
+      "qualified_min": 0.042023058980703354
+    },
+    {
+      "target": [
+        0.48288893699645996,
+        -0.04094070941209793,
+        0.12619809806346893
+      ],
+      "first_hit_s": 0.9400000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.024429017677903175,
+      "qualified_min": 0.024429017677903175
+    },
+    {
+      "target": [
+        0.32897868752479553,
+        -0.10132478177547455,
+        0.24680674076080322
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03325990214943886,
+      "qualified_min": 0.036860141903162
+    },
+    {
+      "target": [
+        0.3853268027305603,
+        -0.1628551483154297,
+        0.2186894714832306
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.005916785914450884,
+      "qualified_min": 0.025335686281323433
+    },
+    {
+      "target": [
+        0.3502632975578308,
+        -0.11336488276720047,
+        0.1585484892129898
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03412789851427078,
+      "qualified_min": 0.03531675040721893
+    },
+    {
+      "target": [
+        0.3227059841156006,
+        -0.15471577644348145,
+        0.21987110376358032
+      ],
+      "first_hit_s": 0.5,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02173479273915291,
+      "qualified_min": 0.02173479273915291
+    },
+    {
+      "target": [
+        0.4030626118183136,
+        -0.049610037356615067,
+        0.3136600852012634
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019497159868478775,
+      "qualified_min": 0.019497159868478775
+    },
+    {
+      "target": [
+        0.46832677721977234,
+        -0.015954965725541115,
+        0.15386341512203217
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02662963792681694,
+      "qualified_min": 0.02931542694568634
+    },
+    {
+      "target": [
+        0.4170320928096771,
+        -0.10285312682390213,
+        0.22280363738536835
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.030022278428077698,
+      "qualified_min": 0.03331207484006882
+    },
+    {
+      "target": [
+        0.3354297876358032,
+        -0.0024488638155162334,
+        0.19639091193675995
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02613033913075924,
+      "qualified_min": 0.02613033913075924
+    },
+    {
+      "target": [
+        0.3419668972492218,
+        -0.0088416188955307,
+        0.15889336168766022
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.012274044565856457,
+      "qualified_min": 0.034410540014505386
+    },
+    {
+      "target": [
+        0.3319595754146576,
+        -0.17369863390922546,
+        0.31468451023101807
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.010725234635174274,
+      "qualified_min": 0.010725234635174274
+    },
+    {
+      "target": [
+        0.36365723609924316,
+        -0.007942957803606987,
+        0.22276926040649414
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.031348396092653275,
+      "qualified_min": 0.04929624870419502
+    },
+    {
+      "target": [
+        0.3503182828426361,
+        -0.22127994894981384,
+        0.21950140595436096
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": true,
+      "window_min": 0.0431322380900383,
+      "qualified_min": 0.05742419511079788
+    },
+    {
+      "target": [
+        0.4090929627418518,
+        -0.0881221815943718,
+        0.1286631077528
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.015124289318919182,
+      "qualified_min": 0.015124289318919182
+    },
+    {
+      "target": [
+        0.45244520902633667,
+        -0.09616091102361679,
+        0.10173660516738892
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.027724167332053185,
+      "qualified_min": 0.047880567610263824
+    },
+    {
+      "target": [
+        0.49058300256729126,
+        -0.029805593192577362,
+        0.2771618068218231
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02851615846157074,
+      "qualified_min": 0.04997903108596802
+    },
+    {
+      "target": [
+        0.4480314552783966,
+        -0.09001587331295013,
+        0.31009119749069214
+      ],
+      "first_hit_s": 0.68,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.014270675368607044,
+      "qualified_min": 0.023545626550912857
+    },
+    {
+      "target": [
+        0.4374905526638031,
+        -0.19977296888828278,
+        0.25867772102355957
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.027400868013501167,
+      "qualified_min": 0.027400868013501167
+    },
+    {
+      "target": [
+        0.3091653287410736,
+        -0.10754264891147614,
+        0.17197203636169434
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02184891141951084,
+      "qualified_min": 0.04409118369221687
+    },
+    {
+      "target": [
+        0.32066306471824646,
+        -0.23186416923999786,
+        0.16681520640850067
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01555029209703207,
+      "qualified_min": 0.02266712673008442
+    },
+    {
+      "target": [
+        0.4632759690284729,
+        -0.23077994585037231,
+        0.21724864840507507
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03424350172281265,
+      "qualified_min": 0.03424350172281265
+    },
+    {
+      "target": [
+        0.4184756577014923,
+        -0.16613279283046722,
+        0.2978554964065552
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.006518050562590361,
+      "qualified_min": 0.030608875676989555
+    },
+    {
+      "target": [
+        0.4704645276069641,
+        -0.06420467048883438,
+        0.21066242456436157
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04765912517905235,
+      "qualified_min": 0.05118844658136368
+    },
+    {
+      "target": [
+        0.3565188944339752,
+        -0.16567406058311462,
+        0.31450673937797546
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019951477646827698,
+      "qualified_min": 0.019951477646827698
+    },
+    {
+      "target": [
+        0.3613375127315521,
+        -0.03443102166056633,
+        0.18931342661380768
+      ],
+      "first_hit_s": 0.5,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.036166612058877945,
+      "qualified_min": 0.036166612058877945
+    },
+    {
+      "target": [
+        0.4678213894367218,
+        -0.13710829615592957,
+        0.23191086947917938
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01913534291088581,
+      "qualified_min": 0.026871344074606895
+    },
+    {
+      "target": [
+        0.48606595396995544,
+        -0.13775427639484406,
+        0.16572915017604828
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.021049676463007927,
+      "qualified_min": 0.0439235121011734
+    },
+    {
+      "target": [
+        0.37606480717658997,
+        -0.04198455065488815,
+        0.10399892926216125
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.05547790974378586,
+      "qualified_min": 0.05790577828884125
+    },
+    {
+      "target": [
+        0.38497576117515564,
+        -0.2299536019563675,
+        0.16783061623573303
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.022491266950964928,
+      "qualified_min": 0.04817156121134758
+    },
+    {
+      "target": [
+        0.3755235970020294,
+        -0.09861885756254196,
+        0.10438434779644012
+      ],
+      "first_hit_s": 0.9400000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.024976946413517,
+      "qualified_min": 0.027776548638939857
+    },
+    {
+      "target": [
+        0.3878864347934723,
+        -0.16228754818439484,
+        0.14840346574783325
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.054455455392599106,
+      "qualified_min": 0.06705693900585175
+    },
+    {
+      "target": [
+        0.4255002737045288,
+        -0.02696063369512558,
+        0.22487473487854004
+      ],
+      "first_hit_s": 0.8200000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.009939328767359257,
+      "qualified_min": 0.03738601133227348
+    },
+    {
+      "target": [
+        0.4085818827152252,
+        -0.01856941170990467,
+        0.292175829410553
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.031155403703451157,
+      "qualified_min": 0.04082845523953438
+    },
+    {
+      "target": [
+        0.43217962980270386,
+        -0.0352645106613636,
+        0.25737541913986206
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.015644412487745285,
+      "qualified_min": 0.03113706223666668
+    },
+    {
+      "target": [
+        0.395374059677124,
+        -0.14760470390319824,
+        0.28671765327453613
+      ],
+      "first_hit_s": 0.7000000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.025295479223132133,
+      "qualified_min": 0.04229314625263214
+    },
+    {
+      "target": [
+        0.36067652702331543,
+        -0.007086281664669514,
+        0.3147227466106415
+      ],
+      "first_hit_s": 0.5,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01614261604845524,
+      "qualified_min": 0.01614261604845524
+    },
+    {
+      "target": [
+        0.4875764846801758,
+        -0.20908012986183167,
+        0.13966619968414307
+      ],
+      "first_hit_s": 0.8200000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.027421796694397926,
+      "qualified_min": 0.030777668580412865
+    },
+    {
+      "target": [
+        0.3387415111064911,
+        -0.23687495291233063,
+        0.11773550510406494
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.26428472995758057,
+      "qualified_min": 0.2956104874610901
+    },
+    {
+      "target": [
+        0.39484477043151855,
+        -0.09281419962644577,
+        0.23175163567066193
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.013740289956331253,
+      "qualified_min": 0.03473929315805435
+    },
+    {
+      "target": [
+        0.47378894686698914,
+        -0.07102024555206299,
+        0.2721008062362671
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02204602211713791,
+      "qualified_min": 0.044627685099840164
+    },
+    {
+      "target": [
+        0.32496243715286255,
+        -0.014012746512889862,
+        0.2244928628206253
+      ],
+      "first_hit_s": 0.8200000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02208632230758667,
+      "qualified_min": 0.02208632230758667
+    },
+    {
+      "target": [
+        0.4528443217277527,
+        -0.041476406157016754,
+        0.27953454852104187
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.029801780357956886,
+      "qualified_min": 0.03460550308227539
+    },
+    {
+      "target": [
+        0.39212551712989807,
+        -0.012581119313836098,
+        0.19654588401317596
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.022052763029932976,
+      "qualified_min": 0.029153961688280106
+    },
+    {
+      "target": [
+        0.39797571301460266,
+        -0.06374482065439224,
+        0.22081993520259857
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01944282092154026,
+      "qualified_min": 0.046410661190748215
+    },
+    {
+      "target": [
+        0.36680883169174194,
+        -0.0032438135240226984,
+        0.26120588183403015
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02308841422200203,
+      "qualified_min": 0.039553143084049225
+    },
+    {
+      "target": [
+        0.43631649017333984,
+        -0.1016567200422287,
+        0.2531132102012634
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019124681130051613,
+      "qualified_min": 0.02732437662780285
+    },
+    {
+      "target": [
+        0.4010908901691437,
+        -0.07138586789369583,
+        0.21407344937324524
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.025960206985473633,
+      "qualified_min": 0.031766265630722046
+    },
+    {
+      "target": [
+        0.376919150352478,
+        -0.1941177099943161,
+        0.3186807930469513
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.035783667117357254,
+      "qualified_min": 0.05058809742331505
+    },
+    {
+      "target": [
+        0.3811524212360382,
+        -0.16980427503585815,
+        0.10307781398296356
+      ],
+      "first_hit_s": 0.7000000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.026818735525012016,
+      "qualified_min": 0.027398018166422844
+    },
+    {
+      "target": [
+        0.45016705989837646,
+        -6.073951590224169e-05,
+        0.1403132826089859
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.026496849954128265,
+      "qualified_min": 0.026496849954128265
+    },
+    {
+      "target": [
+        0.3009929656982422,
+        -0.23473113775253296,
+        0.22426952421665192
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.03377722203731537,
+      "qualified_min": 0.05259384214878082
+    },
+    {
+      "target": [
+        0.33499598503112793,
+        -0.18316605687141418,
+        0.29459959268569946
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.018096987158060074,
+      "qualified_min": 0.03360266610980034
+    },
+    {
+      "target": [
+        0.31385597586631775,
+        -0.01383812353014946,
+        0.2761200964450836
+      ],
+      "first_hit_s": 0.8200000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03560764342546463,
+      "qualified_min": 0.04761485010385513
+    },
+    {
+      "target": [
+        0.4786100685596466,
+        -0.056180547922849655,
+        0.1832929104566574
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.028001099824905396,
+      "qualified_min": 0.028001099824905396
+    },
+    {
+      "target": [
+        0.36639267206192017,
+        -0.19709499180316925,
+        0.13317328691482544
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02009631134569645,
+      "qualified_min": 0.02009631134569645
+    },
+    {
+      "target": [
+        0.44095638394355774,
+        -0.16758055984973907,
+        0.10736025869846344
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.039231009781360626,
+      "qualified_min": 0.05184120684862137
+    },
+    {
+      "target": [
+        0.30943578481674194,
+        -0.0652078166604042,
+        0.2947693169116974
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.04136880487203598,
+      "qualified_min": 0.048168085515499115
+    },
+    {
+      "target": [
+        0.35000771284103394,
+        -0.175679013133049,
+        0.2722542881965637
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.022548172622919083,
+      "qualified_min": 0.04979031905531883
+    },
+    {
+      "target": [
+        0.31722256541252136,
+        -0.045261166989803314,
+        0.2396848350763321
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03911653906106949,
+      "qualified_min": 0.044314172118902206
+    },
+    {
+      "target": [
+        0.45564234256744385,
+        -0.1051449105143547,
+        0.3050391972064972
+      ],
+      "first_hit_s": 0.76,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.011685558594763279,
+      "qualified_min": 0.011685558594763279
+    },
+    {
+      "target": [
+        0.36063241958618164,
+        -0.20701637864112854,
+        0.14388121664524078
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.026025788858532906,
+      "qualified_min": 0.026025788858532906
+    },
+    {
+      "target": [
+        0.46268659830093384,
+        -0.21605844795703888,
+        0.2566085457801819
+      ],
+      "first_hit_s": 0.9400000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.030238717794418335,
+      "qualified_min": 0.030238717794418335
+    },
+    {
+      "target": [
+        0.3673538565635681,
+        -0.16719603538513184,
+        0.14143891632556915
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02564331702888012,
+      "qualified_min": 0.03135348856449127
+    },
+    {
+      "target": [
+        0.34379199147224426,
+        -0.0663769319653511,
+        0.1442972868680954
+      ],
+      "first_hit_s": 0.5,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019988244399428368,
+      "qualified_min": 0.021882737055420876
+    },
+    {
+      "target": [
+        0.41951748728752136,
+        -0.04503752291202545,
+        0.10259801894426346
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.0415908582508564,
+      "qualified_min": 0.05488016828894615
+    },
+    {
+      "target": [
+        0.4169413447380066,
+        -0.06779508292675018,
+        0.29364728927612305
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.017066989094018936,
+      "qualified_min": 0.022036166861653328
+    },
+    {
+      "target": [
+        0.3159298002719879,
+        -0.05655445531010628,
+        0.18216876685619354
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": true,
+      "window_min": 0.03562343493103981,
+      "qualified_min": 0.05442294105887413
+    },
+    {
+      "target": [
+        0.4187898337841034,
+        -0.0963800922036171,
+        0.21546845138072968
+      ],
+      "first_hit_s": 0.9400000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.017725424841046333,
+      "qualified_min": 0.04472092166543007
+    },
+    {
+      "target": [
+        0.4105614125728607,
+        -0.03142726421356201,
+        0.18179064989089966
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02856033481657505,
+      "qualified_min": 0.03693685308098793
+    },
+    {
+      "target": [
+        0.4606364369392395,
+        -0.23112009465694427,
+        0.2523522675037384
+      ],
+      "first_hit_s": 0.72,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.022635050117969513,
+      "qualified_min": 0.042251672595739365
+    },
+    {
+      "target": [
+        0.335920125246048,
+        -0.13042761385440826,
+        0.21258969604969025
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04183175414800644,
+      "qualified_min": 0.05591459944844246
+    },
+    {
+      "target": [
+        0.48357051610946655,
+        -0.029769357293844223,
+        0.18304471671581268
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.0318540558218956,
+      "qualified_min": 0.05372924357652664
+    },
+    {
+      "target": [
+        0.4981408417224884,
+        -0.16410313546657562,
+        0.1373082548379898
+      ],
+      "first_hit_s": 0.84,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02055826596915722,
+      "qualified_min": 0.02055826596915722
+    },
+    {
+      "target": [
+        0.38021939992904663,
+        -0.037891171872615814,
+        0.148421511054039
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.028751512989401817,
+      "qualified_min": 0.03350459784269333
+    },
+    {
+      "target": [
+        0.3052317500114441,
+        -0.10698188841342926,
+        0.17512226104736328
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": true,
+      "window_min": 0.04731699451804161,
+      "qualified_min": 0.07911524921655655
+    },
+    {
+      "target": [
+        0.4084107577800751,
+        -0.0007891130517236888,
+        0.111822709441185
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.021412920206785202,
+      "qualified_min": 0.04280208796262741
+    },
+    {
+      "target": [
+        0.40506890416145325,
+        -0.09225907921791077,
+        0.2679252028465271
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.020892905071377754,
+      "qualified_min": 0.020892905071377754
+    },
+    {
+      "target": [
+        0.45889812707901,
+        -0.10647494345903397,
+        0.13428592681884766
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02691696211695671,
+      "qualified_min": 0.02691696211695671
+    },
+    {
+      "target": [
+        0.32549476623535156,
+        -0.1874963790178299,
+        0.30837321281433105
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.04048880934715271,
+      "qualified_min": 0.04578769952058792
+    },
+    {
+      "target": [
+        0.307425856590271,
+        -0.1562914252281189,
+        0.2746591567993164
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.031041739508509636,
+      "qualified_min": 0.03877068683505058
+    },
+    {
+      "target": [
+        0.3124840557575226,
+        -0.20845025777816772,
+        0.12051422894001007
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01127249002456665,
+      "qualified_min": 0.04272058978676796
+    },
+    {
+      "target": [
+        0.4903861880302429,
+        -0.13441644608974457,
+        0.2941003143787384
+      ],
+      "first_hit_s": 0.76,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01765800639986992,
+      "qualified_min": 0.026573512703180313
+    },
+    {
+      "target": [
+        0.48517048358917236,
+        -0.21083827316761017,
+        0.27630504965782166
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.023221753537654877,
+      "qualified_min": 0.038767628371715546
+    },
+    {
+      "target": [
+        0.3286623954772949,
+        -0.15701855719089508,
+        0.24947130680084229
+      ],
+      "first_hit_s": 0.7000000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.014155257493257523,
+      "qualified_min": 0.014155257493257523
+    },
+    {
+      "target": [
+        0.31106331944465637,
+        -0.14739449322223663,
+        0.26143592596054077
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.052856218069791794,
+      "qualified_min": 0.0598997063934803
+    },
+    {
+      "target": [
+        0.43194979429244995,
+        -0.005094823893159628,
+        0.11165952682495117
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.042775239795446396,
+      "qualified_min": 0.042775239795446396
+    },
+    {
+      "target": [
+        0.4492904841899872,
+        -0.06670733541250229,
+        0.12183231860399246
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.05069798231124878,
+      "qualified_min": 0.056287191808223724
+    },
+    {
+      "target": [
+        0.4281350076198578,
+        -0.03388213738799095,
+        0.10666727274656296
+      ],
+      "first_hit_s": 0.9400000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01167984027415514,
+      "qualified_min": 0.025253288447856903
+    },
+    {
+      "target": [
+        0.3665045499801636,
+        -0.15460990369319916,
+        0.22877202928066254
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.015561860986053944,
+      "qualified_min": 0.015561860986053944
+    },
+    {
+      "target": [
+        0.49890923500061035,
+        -0.12576603889465332,
+        0.2413877695798874
+      ],
+      "first_hit_s": 0.78,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02820865996181965,
+      "qualified_min": 0.03404157608747482
+    },
+    {
+      "target": [
+        0.4366203546524048,
+        -0.04011915251612663,
+        0.2893501818180084
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.021214233711361885,
+      "qualified_min": 0.02795000933110714
+    },
+    {
+      "target": [
+        0.40392860770225525,
+        -0.12483491748571396,
+        0.2928754687309265
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.015193142928183079,
+      "qualified_min": 0.02734985388815403
+    },
+    {
+      "target": [
+        0.48708969354629517,
+        -0.0698632150888443,
+        0.23808574676513672
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03336288034915924,
+      "qualified_min": 0.03336288034915924
+    },
+    {
+      "target": [
+        0.404802143573761,
+        -0.23298318684101105,
+        0.13292299211025238
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.045946940779685974,
+      "qualified_min": 0.053881075233221054
+    },
+    {
+      "target": [
+        0.31745585799217224,
+        -0.07038155198097229,
+        0.2790428102016449
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03717401623725891,
+      "qualified_min": 0.04369201138615608
+    },
+    {
+      "target": [
+        0.4269522726535797,
+        -0.010622290894389153,
+        0.2497456967830658
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02387264557182789,
+      "qualified_min": 0.029286524280905724
+    },
+    {
+      "target": [
+        0.4197983741760254,
+        -0.16118907928466797,
+        0.30075305700302124
+      ],
+      "first_hit_s": 0.68,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03671813756227493,
+      "qualified_min": 0.03671813756227493
+    },
+    {
+      "target": [
+        0.4164234399795532,
+        -0.21719489991664886,
+        0.24732117354869843
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.058274127542972565,
+      "qualified_min": 0.06075567752122879
+    },
+    {
+      "target": [
+        0.3855038583278656,
+        -0.0466129444539547,
+        0.29405921697616577
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01822461187839508,
+      "qualified_min": 0.022864991798996925
+    },
+    {
+      "target": [
+        0.30651065707206726,
+        -0.004156393930315971,
+        0.23128913342952728
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03402729332447052,
+      "qualified_min": 0.03402729332447052
+    },
+    {
+      "target": [
+        0.34412190318107605,
+        -0.07840166985988617,
+        0.2949438989162445
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.02048698253929615,
+      "qualified_min": 0.05248795449733734
+    },
+    {
+      "target": [
+        0.32535865902900696,
+        -0.018734978511929512,
+        0.31221944093704224
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.023495938628911972,
+      "qualified_min": 0.023495938628911972
+    },
+    {
+      "target": [
+        0.46638959646224976,
+        -0.04723910614848137,
+        0.1589726060628891
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.049968235194683075,
+      "qualified_min": 0.058098677545785904
+    },
+    {
+      "target": [
+        0.4872738718986511,
+        -0.1341100037097931,
+        0.20718500018119812
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.014257223345339298,
+      "qualified_min": 0.01819259114563465
+    },
+    {
+      "target": [
+        0.31113359332084656,
+        -0.07548120617866516,
+        0.21549750864505768
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03969043493270874,
+      "qualified_min": 0.045239150524139404
+    },
+    {
+      "target": [
+        0.45739680528640747,
+        -0.022592997178435326,
+        0.12421590834856033
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.028881391510367393,
+      "qualified_min": 0.0324801504611969
+    },
+    {
+      "target": [
+        0.4113076627254486,
+        -0.04212305322289467,
+        0.1297965943813324
+      ],
+      "first_hit_s": 0.8200000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02316948212683201,
+      "qualified_min": 0.04766971617937088
+    },
+    {
+      "target": [
+        0.3203830420970917,
+        -0.14439192414283752,
+        0.14923538267612457
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04033392667770386,
+      "qualified_min": 0.05148495361208916
+    },
+    {
+      "target": [
+        0.33138737082481384,
+        -0.22473984956741333,
+        0.13791213929653168
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.023475605994462967,
+      "qualified_min": 0.023475605994462967
+    },
+    {
+      "target": [
+        0.43776461482048035,
+        -0.1528598666191101,
+        0.1897599995136261
+      ],
+      "first_hit_s": 0.8200000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.028056513518095016,
+      "qualified_min": 0.04299955070018768
+    },
+    {
+      "target": [
+        0.3109433650970459,
+        -0.15684176981449127,
+        0.16407765448093414
+      ],
+      "first_hit_s": 0.78,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.029362628236413002,
+      "qualified_min": 0.029362628236413002
+    },
+    {
+      "target": [
+        0.49901899695396423,
+        -0.139784038066864,
+        0.2104414701461792
+      ],
+      "first_hit_s": 0.76,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03010648861527443,
+      "qualified_min": 0.03160073980689049
+    },
+    {
+      "target": [
+        0.37562769651412964,
+        -0.034781571477651596,
+        0.2587927579879761
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01834765635430813,
+      "qualified_min": 0.03475068509578705
+    },
+    {
+      "target": [
+        0.30291828513145447,
+        -0.1075570210814476,
+        0.16036641597747803
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.035372693091630936,
+      "qualified_min": 0.035913340747356415
+    },
+    {
+      "target": [
+        0.48842859268188477,
+        -0.11607756465673447,
+        0.14686766266822815
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02733517810702324,
+      "qualified_min": 0.02733517810702324
+    },
+    {
+      "target": [
+        0.4436935782432556,
+        -0.021060289815068245,
+        0.12464302778244019
+      ],
+      "first_hit_s": 0.9,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.041052356362342834,
+      "qualified_min": 0.04818696901202202
+    },
+    {
+      "target": [
+        0.3911316990852356,
+        -0.11420239508152008,
+        0.2944311499595642
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.022558005526661873,
+      "qualified_min": 0.022558005526661873
+    },
+    {
+      "target": [
+        0.3029913604259491,
+        -0.026587728410959244,
+        0.25065329670906067
+      ],
+      "first_hit_s": 0.9400000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.013988460414111614,
+      "qualified_min": 0.029403505846858025
+    },
+    {
+      "target": [
+        0.44265982508659363,
+        -0.20782682299613953,
+        0.13440394401550293
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.017540011554956436,
+      "qualified_min": 0.03450988978147507
+    },
+    {
+      "target": [
+        0.36433371901512146,
+        -0.15614153444766998,
+        0.12814144790172577
+      ],
+      "first_hit_s": 0.88,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03611993044614792,
+      "qualified_min": 0.03611993044614792
+    },
+    {
+      "target": [
+        0.4264315366744995,
+        -0.14513452351093292,
+        0.13292089104652405
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.016685238108038902,
+      "qualified_min": 0.022638577967882156
+    },
+    {
+      "target": [
+        0.4102160930633545,
+        -0.1713789701461792,
+        0.18403153121471405
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.026461049914360046,
+      "qualified_min": 0.026788756251335144
+    },
+    {
+      "target": [
+        0.3232031762599945,
+        -0.2138015180826187,
+        0.2783014178276062
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.015759417787194252,
+      "qualified_min": 0.025067081674933434
+    },
+    {
+      "target": [
+        0.3166579306125641,
+        -0.09058698266744614,
+        0.14522695541381836
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.03938695043325424,
+      "qualified_min": 0.0538838766515255
+    },
+    {
+      "target": [
+        0.45791247487068176,
+        -0.12341196089982986,
+        0.200741246342659
+      ],
+      "first_hit_s": 0.9,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.026339977979660034,
+      "qualified_min": 0.026339977979660034
+    },
+    {
+      "target": [
+        0.3277381658554077,
+        -0.05214327201247215,
+        0.22517021000385284
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02158462256193161,
+      "qualified_min": 0.02158462256193161
+    },
+    {
+      "target": [
+        0.4138546884059906,
+        -0.07790639996528625,
+        0.25634875893592834
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.030605630949139595,
+      "qualified_min": 0.031050466001033783
+    },
+    {
+      "target": [
+        0.3206365704536438,
+        -0.17110854387283325,
+        0.2642439007759094
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.030008351430296898,
+      "qualified_min": 0.051285192370414734
+    },
+    {
+      "target": [
+        0.426225483417511,
+        -0.21232740581035614,
+        0.2815307676792145
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.014126347377896309,
+      "qualified_min": 0.014126347377896309
+    },
+    {
+      "target": [
+        0.4290536046028137,
+        -0.09818345308303833,
+        0.12115349620580673
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.04511723667383194,
+      "qualified_min": 0.05274581164121628
+    },
+    {
+      "target": [
+        0.3632495701313019,
+        -0.1780093014240265,
+        0.2995980381965637
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.06489522010087967,
+      "qualified_min": 0.07076364010572433
+    },
+    {
+      "target": [
+        0.481099933385849,
+        -0.09427140653133392,
+        0.15663035213947296
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.027292463928461075,
+      "qualified_min": 0.04236520826816559
+    },
+    {
+      "target": [
+        0.39529305696487427,
+        -0.041463617235422134,
+        0.14264625310897827
+      ],
+      "first_hit_s": 0.7000000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.026734063401818275,
+      "qualified_min": 0.0433473140001297
+    },
+    {
+      "target": [
+        0.322662889957428,
+        -0.16715438663959503,
+        0.119678795337677
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.015437796711921692,
+      "qualified_min": 0.02460675872862339
+    },
+    {
+      "target": [
+        0.45760104060173035,
+        -0.13300931453704834,
+        0.13358210027217865
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.03866082429885864,
+      "qualified_min": 0.05589620769023895
+    },
+    {
+      "target": [
+        0.3253178596496582,
+        -0.011014151386916637,
+        0.11530232429504395
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.05600619316101074,
+      "qualified_min": 0.05600619316101074
+    },
+    {
+      "target": [
+        0.3770080804824829,
+        -0.030586151406168938,
+        0.16651657223701477
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03858431428670883,
+      "qualified_min": 0.03858431428670883
+    },
+    {
+      "target": [
+        0.45612528920173645,
+        -0.2076176553964615,
+        0.2021481692790985
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.05218537524342537,
+      "qualified_min": 0.05218537524342537
+    },
+    {
+      "target": [
+        0.4996119439601898,
+        -0.05148463696241379,
+        0.18631184101104736
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.037904947996139526,
+      "qualified_min": 0.053953804075717926
+    },
+    {
+      "target": [
+        0.41681113839149475,
+        -0.09871731698513031,
+        0.13266704976558685
+      ],
+      "first_hit_s": 0.68,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03191102296113968,
+      "qualified_min": 0.035132527351379395
+    },
+    {
+      "target": [
+        0.3470204472541809,
+        -0.14502808451652527,
+        0.14918909966945648
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.037893448024988174,
+      "qualified_min": 0.05298350378870964
+    },
+    {
+      "target": [
+        0.4726945161819458,
+        -0.187320739030838,
+        0.15246674418449402
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.06086766719818115,
+      "qualified_min": 0.06496617943048477
+    },
+    {
+      "target": [
+        0.4956003427505493,
+        -0.13704977929592133,
+        0.13630782067775726
+      ],
+      "first_hit_s": 0.86,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.0326981283724308,
+      "qualified_min": 0.0326981283724308
+    },
+    {
+      "target": [
+        0.3356652557849884,
+        -0.000996708869934082,
+        0.19176903367042542
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.026692809537053108,
+      "qualified_min": 0.026692809537053108
+    },
+    {
+      "target": [
+        0.3443143367767334,
+        -0.059664200991392136,
+        0.2295760065317154
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.033909693360328674,
+      "qualified_min": 0.034283917397260666
+    },
+    {
+      "target": [
+        0.4281529486179352,
+        -0.19709694385528564,
+        0.255454421043396
+      ],
+      "first_hit_s": 0.72,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.0229715034365654,
+      "qualified_min": 0.04362734034657478
+    },
+    {
+      "target": [
+        0.3283398151397705,
+        -0.22460129857063293,
+        0.14862094819545746
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.0141244912520051,
+      "qualified_min": 0.023695949465036392
+    },
+    {
+      "target": [
+        0.47860169410705566,
+        -0.10319041460752487,
+        0.12231630831956863
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03923923894762993,
+      "qualified_min": 0.04165111109614372
+    },
+    {
+      "target": [
+        0.4839657247066498,
+        -0.21262474358081818,
+        0.12112218141555786
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.055872101336717606,
+      "qualified_min": 0.055872101336717606
+    },
+    {
+      "target": [
+        0.41227760910987854,
+        -0.18505313992500305,
+        0.2543622851371765
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.06742921471595764,
+      "qualified_min": 0.06824253499507904
+    },
+    {
+      "target": [
+        0.4221653640270233,
+        -0.18079453706741333,
+        0.15103688836097717
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02800237014889717,
+      "qualified_min": 0.04463482275605202
+    },
+    {
+      "target": [
+        0.4791121184825897,
+        -0.13093891739845276,
+        0.19011127948760986
+      ],
+      "first_hit_s": 0.74,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02876708284020424,
+      "qualified_min": 0.030159562826156616
+    },
+    {
+      "target": [
+        0.3371739089488983,
+        -0.05799484997987747,
+        0.2739928960800171
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.027130533009767532,
+      "qualified_min": 0.02731633000075817
+    },
+    {
+      "target": [
+        0.39179521799087524,
+        -0.2218562215566635,
+        0.24387331306934357
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02234748750925064,
+      "qualified_min": 0.02234748750925064
+    },
+    {
+      "target": [
+        0.432054728269577,
+        -0.08742570877075195,
+        0.10587206482887268
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.012397577986121178,
+      "qualified_min": 0.025331666693091393
+    },
+    {
+      "target": [
+        0.3800535202026367,
+        -0.09513068199157715,
+        0.27527785301208496
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02231976017355919,
+      "qualified_min": 0.028396697714924812
+    },
+    {
+      "target": [
+        0.44336846470832825,
+        -0.02587629295885563,
+        0.16291828453540802
+      ],
+      "first_hit_s": 0.84,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.021134603768587112,
+      "qualified_min": 0.026896830648183823
+    },
+    {
+      "target": [
+        0.3523825407028198,
+        -0.11394628882408142,
+        0.13730880618095398
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.016980884596705437,
+      "qualified_min": 0.016980884596705437
+    },
+    {
+      "target": [
+        0.398701548576355,
+        -0.12838268280029297,
+        0.2847391366958618
+      ],
+      "first_hit_s": 0.7000000000000001,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02488241158425808,
+      "qualified_min": 0.03879132866859436
+    },
+    {
+      "target": [
+        0.32827842235565186,
+        -0.21875110268592834,
+        0.3030785322189331
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.021799325942993164,
+      "qualified_min": 0.029085760936141014
+    },
+    {
+      "target": [
+        0.4697417914867401,
+        -0.09564398229122162,
+        0.24180300533771515
+      ],
+      "first_hit_s": 0.6,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02145841158926487,
+      "qualified_min": 0.02363845705986023
+    },
+    {
+      "target": [
+        0.4343019127845764,
+        -0.19359175860881805,
+        0.27179035544395447
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.023825405165553093,
+      "qualified_min": 0.023825405165553093
+    },
+    {
+      "target": [
+        0.3707142174243927,
+        -0.20402218401432037,
+        0.21207666397094727
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019735809415578842,
+      "qualified_min": 0.019735809415578842
+    },
+    {
+      "target": [
+        0.416695773601532,
+        -0.12053918838500977,
+        0.2829553484916687
+      ],
+      "first_hit_s": 0.66,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.023263346403837204,
+      "qualified_min": 0.02982332743704319
+    },
+    {
+      "target": [
+        0.3681662380695343,
+        -0.21993650496006012,
+        0.21127308905124664
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.021546466276049614,
+      "qualified_min": 0.022128241136670113
+    },
+    {
+      "target": [
+        0.3828243315219879,
+        -0.23127378523349762,
+        0.2595726251602173
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.016839846968650818,
+      "qualified_min": 0.016839846968650818
+    },
+    {
+      "target": [
+        0.45796477794647217,
+        -0.06060672178864479,
+        0.22453173995018005
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01910882256925106,
+      "qualified_min": 0.01910882256925106
+    },
+    {
+      "target": [
+        0.4341277778148651,
+        -0.08004572987556458,
+        0.12149898707866669
+      ],
+      "first_hit_s": 0.54,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.02737182378768921,
+      "qualified_min": 0.028755011036992073
+    },
+    {
+      "target": [
+        0.42044320702552795,
+        -0.21214592456817627,
+        0.3147701621055603
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.03285767510533333,
+      "qualified_min": 0.0526643805205822
+    },
+    {
+      "target": [
+        0.3992936909198761,
+        -0.23178738355636597,
+        0.28523901104927063
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.010326596908271313,
+      "qualified_min": 0.010326596908271313
+    },
+    {
+      "target": [
+        0.425820529460907,
+        -0.1636810153722763,
+        0.3137667179107666
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.006685853935778141,
+      "qualified_min": 0.006685853935778141
+    },
+    {
+      "target": [
+        0.368947297334671,
+        -0.11183430999517441,
+        0.2804420590400696
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.026032963767647743,
+      "qualified_min": 0.026032963767647743
+    },
+    {
+      "target": [
+        0.34416136145591736,
+        -0.0861000120639801,
+        0.26447901129722595
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.020081931725144386,
+      "qualified_min": 0.03260594233870506
+    },
+    {
+      "target": [
+        0.3016277551651001,
+        -0.18203549087047577,
+        0.10507053881883621
+      ],
+      "first_hit_s": 0.64,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.013214859180152416,
+      "qualified_min": 0.013214859180152416
+    },
+    {
+      "target": [
+        0.4444306194782257,
+        -0.02930271066725254,
+        0.14493867754936218
+      ],
+      "first_hit_s": 0.84,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.009818440303206444,
+      "qualified_min": 0.043561771512031555
+    },
+    {
+      "target": [
+        0.3852972388267517,
+        -0.05623489245772362,
+        0.1282375007867813
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.06512962281703949,
+      "qualified_min": 0.08233176916837692
+    },
+    {
+      "target": [
+        0.3506247103214264,
+        -0.03952264040708542,
+        0.16705206036567688
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.0716460719704628,
+      "qualified_min": 0.08462188392877579
+    },
+    {
+      "target": [
+        0.3776966631412506,
+        -0.01663988083600998,
+        0.18246442079544067
+      ],
+      "first_hit_s": 0.84,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.01913546212017536,
+      "qualified_min": 0.01913546212017536
+    },
+    {
+      "target": [
+        0.44008272886276245,
+        -0.100357785820961,
+        0.12774333357810974
+      ],
+      "first_hit_s": 0.52,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.029674392193555832,
+      "qualified_min": 0.029674392193555832
+    },
+    {
+      "target": [
+        0.45829683542251587,
+        -0.18643303215503693,
+        0.12953539192676544
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.024914903566241264,
+      "qualified_min": 0.029730048030614853
+    },
+    {
+      "target": [
+        0.3795250654220581,
+        -0.048208966851234436,
+        0.28356990218162537
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.008488910272717476,
+      "qualified_min": 0.027682730928063393
+    },
+    {
+      "target": [
+        0.3767927587032318,
+        -0.11568021029233932,
+        0.2157079577445984
+      ],
+      "first_hit_s": 0.58,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.019582677632570267,
+      "qualified_min": 0.02177034132182598
+    },
+    {
+      "target": [
+        0.4478878974914551,
+        -0.10455244779586792,
+        0.15456725656986237
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.055006448179483414,
+      "qualified_min": 0.06656456738710403
+    },
+    {
+      "target": [
+        0.45746758580207825,
+        -0.16678228974342346,
+        0.23014859855175018
+      ],
+      "first_hit_s": 0.8,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.03274213895201683,
+      "qualified_min": 0.04357170686125755
+    },
+    {
+      "target": [
+        0.37395110726356506,
+        -0.19653485715389252,
+        0.250020295381546
+      ],
+      "first_hit_s": 0.62,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.022601047530770302,
+      "qualified_min": 0.022601047530770302
+    },
+    {
+      "target": [
+        0.3386806547641754,
+        -0.012834777124226093,
+        0.13093964755535126
+      ],
+      "first_hit_s": 0.92,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.038900841027498245,
+      "qualified_min": 0.038900841027498245
+    },
+    {
+      "target": [
+        0.3443916141986847,
+        -0.036760468035936356,
+        0.24854297935962677
+      ],
+      "first_hit_s": 0.56,
+      "steps": 150,
+      "timeout": true,
+      "hit": true,
+      "geom": true,
+      "window_min": 0.014065690338611603,
+      "qualified_min": 0.014065690338611603
+    },
+    {
+      "target": [
+        0.3814380168914795,
+        -0.08282485604286194,
+        0.17312365770339966
+      ],
+      "first_hit_s": null,
+      "steps": 150,
+      "timeout": true,
+      "hit": false,
+      "geom": false,
+      "window_min": 0.02793869376182556,
+      "qualified_min": 0.05182914063334465
+    }
+  ]
+}

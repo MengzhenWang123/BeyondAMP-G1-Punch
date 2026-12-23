@@ -1,0 +1,36 @@
+{
+  "A_vs_C_env.yaml": [
+    {
+      "key": ".rewards.punch_success_reward",
+      "left": null,
+      "right": {
+        "func": "amp_tasks.others.g1_punch_hit.mdp.rewards:punch_success_reward",
+        "params": {
+          "command_name": "punch_command"
+        },
+        "weight": "50.0"
+      }
+    }
+  ],
+  "A_vs_C_agent.yaml": [
+    {
+      "key": ".run_name",
+      "left": "episode3_single_gpu7_formal_20261031_r3",
+      "right": "C_formal_ablation_generalization_20261103_r1"
+    }
+  ],
+  "B_vs_C_env.yaml": [
+    {
+      "key": ".rewards.punch_on_time_hit_reward.weight",
+      "left": "0.0",
+      "right": "0.3"
+    }
+  ],
+  "B_vs_C_agent.yaml": [
+    {
+      "key": ".run_name",
+      "left": "episode3_success50_gpu7_formal_20261101_r1",
+      "right": "C_formal_ablation_generalization_20261103_r1"
+    }
+  ]
+}

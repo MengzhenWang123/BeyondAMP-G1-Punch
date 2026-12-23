@@ -1,0 +1,39 @@
+task: beyondAMP-PunchHitTask-G1-AMPBasic
+alg: PPO
+cfg: null
+num_envs: 4096
+max_iterations: 6250
+save_interval: 250
+reset_optimizer: false
+seed: 42
+replicate: null
+rldevice: cuda:0
+video: false
+video_length: 200
+video_interval: 2000
+local: false
+experiment_name: null
+run_name: precision_v4_20261222_222221
+resume: true
+checkpoint: /home/airsea/WMZ/amp_ball_20261222/logs/rsl_rl/g1_punch_hit/2026-12-22_21-16-45_extend8000_20261222_211630/model_5750.pt
+logger: null
+log_project_name: null
+enable_cameras: false
+xr: false
+device: cuda:0
+cpu: false
+verbose: false
+info: false
+rendering_mode: null
+kit_args: --/plugins/carb.tasking.plugin/threadCount=8 --/plugins/omni.tbb.globalcontrol/maxThreadCount=8
+  --/renderer/activeGpu=1 --/app/settings/persistent=false --/persistent/isaac/asset_root/cloud=/home/airsea/WMZ/amp_ball_20261222/assets/isaac/5.1
+  --/renderer/multiGpu/enabled=false --/renderer/multiGpu/autoEnable=false --/renderer/multiGpu/maxGpuCount=1
+anim_recording_enabled: false
+anim_recording_start_time: 0
+anim_recording_stop_time: 10
+multi_gpu: false
+headless: true
+hide_ui: true
+create_new_stage: false
+physics_gpu: 0
+active_gpu: 0

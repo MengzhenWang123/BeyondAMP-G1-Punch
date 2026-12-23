@@ -1,0 +1,60 @@
+{
+  "method": "URDF FK compared to npz body pose using recorded robot joint order and body index joint_index+1; read-only consistency audit",
+  "rows": [
+    {
+      "frame": 0,
+      "raw_q_wrist_error_m": 1.1535055454395836e-07,
+      "q_plus_default_wrist_error_m": 0.13503231943054309,
+      "body_index_assuming_joint_order_plus_root": 25
+    },
+    {
+      "frame": 100,
+      "raw_q_wrist_error_m": 6.179133470345077e-06,
+      "q_plus_default_wrist_error_m": 0.08925090734918577,
+      "body_index_assuming_joint_order_plus_root": 25
+    },
+    {
+      "frame": 400,
+      "raw_q_wrist_error_m": 1.3047996633287563e-06,
+      "q_plus_default_wrist_error_m": 0.08847251435431015,
+      "body_index_assuming_joint_order_plus_root": 25
+    },
+    {
+      "frame": 772,
+      "raw_q_wrist_error_m": 1.263952521504887e-07,
+      "q_plus_default_wrist_error_m": 0.13503230698411622,
+      "body_index_assuming_joint_order_plus_root": 25
+    }
+  ],
+  "default_angles_used": {
+    "left_hip_pitch_joint": -0.312,
+    "right_hip_pitch_joint": -0.312,
+    "waist_yaw_joint": 0.0,
+    "left_hip_roll_joint": 0.0,
+    "right_hip_roll_joint": 0.0,
+    "waist_roll_joint": 0.0,
+    "left_hip_yaw_joint": 0.0,
+    "right_hip_yaw_joint": 0.0,
+    "waist_pitch_joint": 0.0,
+    "left_knee_joint": 0.669,
+    "right_knee_joint": 0.669,
+    "left_shoulder_pitch_joint": 0.2,
+    "right_shoulder_pitch_joint": 0.2,
+    "left_ankle_pitch_joint": -0.363,
+    "right_ankle_pitch_joint": -0.363,
+    "left_shoulder_roll_joint": 0.2,
+    "right_shoulder_roll_joint": -0.2,
+    "left_ankle_roll_joint": 0.0,
+    "right_ankle_roll_joint": 0.0,
+    "left_shoulder_yaw_joint": 0.0,
+    "right_shoulder_yaw_joint": 0.0,
+    "left_elbow_joint": 0.6,
+    "right_elbow_joint": 0.6,
+    "left_wrist_roll_joint": 0.0,
+    "right_wrist_roll_joint": 0.0,
+    "left_wrist_pitch_joint": 0.0,
+    "right_wrist_pitch_joint": 0.0,
+    "left_wrist_yaw_joint": 0.0,
+    "right_wrist_yaw_joint": 0.0
+  }
+}

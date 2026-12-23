@@ -1,0 +1,52 @@
+--- eval_windows.py
++++ eval_windows_active3cm.py
+@@ -111,6 +111,7 @@
+     agent_cfg = rsl_arg_cli.parse_rsl_rl_cfg(task_name, args_cli, None)
+ 
+     env_cfg.sim.device = args_cli.device
++    env_cfg.commands.punch_command.hit_check.pos_eps = .03
+     env_cfg.seed = args_cli.seed
+     env_cfg.scene.num_envs = args_cli.num_envs
+     # 仅覆盖此次评估的时限，新旧模型使用相同值才能比较。
+@@ -201,7 +202,7 @@
+         import numpy as np
+         from isaaclab.utils.math import quat_apply,quat_apply_inverse
+         robot=command.robot
+-        assert not command.cfg.train_course and command.cfg.hit_check.pos_eps==0.05 and torch.cuda.device_count()==1
++        assert not command.cfg.train_course and command.cfg.hit_check.pos_eps==0.03 and torch.cuda.device_count()==1
+         feet=[robot.body_names.index(k+'_ankle_roll_link') for k in ['left','right']]
+         torso=robot.body_names.index('torso_link')
+         # Record 3/4/5 cm for each physics tick under identical conditions.
+@@ -235,7 +236,7 @@
+             terminal['v']=snap()
+             return orig(ids,*a,**kw)
+         env.unwrapped.recorder_manager.record_pre_reset=pre
+-        print('MODEL_PHASE',resume_path,command._phase_mix,flush=True)
++        print('MODEL_PHASE',resume_path,command._phase_mix,'ACTIVE_RADIUS',command.cfg.hit_check.pos_eps,flush=True)
+         for mode,n in [('random',320),('grid',288)]:
+             env.unwrapped.common_step_counter=0
+             command._frame_step=-1
+@@ -269,12 +270,12 @@
+             stop=a[:,:,-2].argmax(0)
+             valid=np.arange(len(a))[:,None]<=stop
+             strict=(a[:,:,57]>0)&valid
+-            coarse=(a[:,:,0]<.05)&(a[:,:,1]>.5)&(np.arange(151)[:,None]>=25)&(np.arange(151)[:,None]<=50)&valid
++            coarse=(a[:,:,0]<.03)&(a[:,:,1]>.5)&(np.arange(151)[:,None]>=25)&(np.arange(151)[:,None]<=50)&valid
+             fine=(a[:,:,3]>0)&valid
+             assert not (coarse&~strict).any() and not (strict&~fine).any()
+             paid=fine.any(0)
+             events=torch.stack(samples).cpu().numpy()[:,:n,:]&valid[1:,:,None]
+-            assert np.array_equal(events[:,:,2],fine[1:])
++            assert np.array_equal(events[:,:,0],fine[1:])
+             raw=torch.stack(frames).cpu().numpy()[:,:n,:]
+             assert raw.shape==(600,n,3)
+             tick,dist,vel=raw.transpose(2,0,1)
+@@ -283,7 +284,7 @@
+                 check=((tick>=lo)&(tick<=hi)&(vel>.5)&np.repeat(valid[1:],4,axis=0))[:,:,None] & (dist[:,:,None]<np.array([.03,.04,.05],np.float32))
+                 out=check.any(0)
+                 print('WINDOW',mode,lo,hi,out.sum(0),flush=True)
+-                if lo==100: assert np.array_equal(out[:,2],strict.any(0))
++                if lo==100: assert np.array_equal(out[:,0],strict.any(0))
+                 else: assert np.array_equal(out,events.any(0))
+             counts=events.any(0).sum(0)
+             print('PRECISION_3_4_5_CM',mode,n,counts.tolist(),flush=True)

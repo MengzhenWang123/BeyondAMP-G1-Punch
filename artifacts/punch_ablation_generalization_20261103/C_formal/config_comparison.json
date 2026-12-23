@@ -1,0 +1,16 @@
+{
+  "env.yaml": [
+    {
+      "key": ".rewards.punch_on_time_hit_reward.weight",
+      "B": "0.0",
+      "C": "0.3"
+    }
+  ],
+  "agent.yaml": [
+    {
+      "key": ".run_name",
+      "B": "episode3_success50_gpu7_formal_20261101_r1",
+      "C": "C_formal_ablation_generalization_20261103_r1"
+    }
+  ]
+}

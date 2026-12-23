@@ -1,0 +1,194 @@
+{
+  "frames": 773,
+  "fps": 50,
+  "first_to_last_seconds": 15.44,
+  "body_order_audit": [
+    {
+      "frame": 0,
+      "max_body_origin_error_m": 1.6665300282636678e-07
+    },
+    {
+      "frame": 100,
+      "max_body_origin_error_m": 6.361461391550011e-06
+    },
+    {
+      "frame": 400,
+      "max_body_origin_error_m": 1.3529587273779056e-06
+    },
+    {
+      "frame": 772,
+      "max_body_origin_error_m": 2.1954921437693073e-07
+    }
+  ],
+  "body_names_under_verified_order": [
+    "pelvis",
+    "left_hip_pitch_link",
+    "right_hip_pitch_link",
+    "waist_yaw_link",
+    "left_hip_roll_link",
+    "right_hip_roll_link",
+    "waist_roll_link",
+    "left_hip_yaw_link",
+    "right_hip_yaw_link",
+    "torso_link",
+    "left_knee_link",
+    "right_knee_link",
+    "left_shoulder_pitch_link",
+    "right_shoulder_pitch_link",
+    "left_ankle_pitch_link",
+    "right_ankle_pitch_link",
+    "left_shoulder_roll_link",
+    "right_shoulder_roll_link",
+    "left_ankle_roll_link",
+    "right_ankle_roll_link",
+    "left_shoulder_yaw_link",
+    "right_shoulder_yaw_link",
+    "left_elbow_link",
+    "right_elbow_link",
+    "left_wrist_roll_link",
+    "right_wrist_roll_link",
+    "left_wrist_pitch_link",
+    "right_wrist_pitch_link",
+    "left_wrist_yaw_link",
+    "right_wrist_yaw_link"
+  ],
+  "root_position_min_world_m": [
+    -0.06768839806318283,
+    0.3045833706855774,
+    0.6250418424606323
+  ],
+  "root_position_max_world_m": [
+    0.06252399832010269,
+    0.40554240345954895,
+    0.777952253818512
+  ],
+  "hand_motion": {
+    "left": {
+      "forward_reach_range_m": [
+        0.0030561276089010603,
+        0.2909157902002546
+      ],
+      "max_world_hand_speed_mps": 1.3498026132583618,
+      "high_forward_reach_intervals_heuristic": [
+        {
+          "start_s": 0.22,
+          "end_s": 0.48,
+          "peak_frame": 17,
+          "peak_forward_reach_m": 0.2118
+        },
+        {
+          "start_s": 0.66,
+          "end_s": 0.94,
+          "peak_frame": 40,
+          "peak_forward_reach_m": 0.2042
+        },
+        {
+          "start_s": 2.06,
+          "end_s": 2.48,
+          "peak_frame": 111,
+          "peak_forward_reach_m": 0.2241
+        },
+        {
+          "start_s": 3.44,
+          "end_s": 4.02,
+          "peak_frame": 184,
+          "peak_forward_reach_m": 0.2459
+        },
+        {
+          "start_s": 4.9,
+          "end_s": 5.36,
+          "peak_frame": 254,
+          "peak_forward_reach_m": 0.2238
+        },
+        {
+          "start_s": 6.38,
+          "end_s": 6.82,
+          "peak_frame": 330,
+          "peak_forward_reach_m": 0.2296
+        },
+        {
+          "start_s": 7.72,
+          "end_s": 8.44,
+          "peak_frame": 402,
+          "peak_forward_reach_m": 0.2575
+        },
+        {
+          "start_s": 9.08,
+          "end_s": 9.8,
+          "peak_frame": 473,
+          "peak_forward_reach_m": 0.2738
+        },
+        {
+          "start_s": 10.62,
+          "end_s": 11.34,
+          "peak_frame": 546,
+          "peak_forward_reach_m": 0.2753
+        },
+        {
+          "start_s": 12.06,
+          "end_s": 12.92,
+          "peak_frame": 622,
+          "peak_forward_reach_m": 0.2909
+        },
+        {
+          "start_s": 13.64,
+          "end_s": 14.18,
+          "peak_frame": 694,
+          "peak_forward_reach_m": 0.2173
+        }
+      ]
+    },
+    "right": {
+      "forward_reach_range_m": [
+        0.04515898753878533,
+        0.5531560559756082
+      ],
+      "max_world_hand_speed_mps": 1.7905547618865967,
+      "high_forward_reach_intervals_heuristic": [
+        {
+          "start_s": 4.24,
+          "end_s": 4.58,
+          "peak_frame": 224,
+          "peak_forward_reach_m": 0.3893
+        },
+        {
+          "start_s": 5.64,
+          "end_s": 6.02,
+          "peak_frame": 294,
+          "peak_forward_reach_m": 0.4082
+        },
+        {
+          "start_s": 6.98,
+          "end_s": 7.5,
+          "peak_frame": 362,
+          "peak_forward_reach_m": 0.4712
+        },
+        {
+          "start_s": 8.42,
+          "end_s": 9.0,
+          "peak_frame": 436,
+          "peak_forward_reach_m": 0.5235
+        },
+        {
+          "start_s": 9.78,
+          "end_s": 10.48,
+          "peak_frame": 499,
+          "peak_forward_reach_m": 0.4861
+        },
+        {
+          "start_s": 11.3,
+          "end_s": 12.0,
+          "peak_frame": 577,
+          "peak_forward_reach_m": 0.5517
+        },
+        {
+          "start_s": 12.84,
+          "end_s": 13.54,
+          "peak_frame": 652,
+          "peak_forward_reach_m": 0.5532
+        }
+      ]
+    }
+  },
+  "note": "Reach intervals are a numerical heuristic, not human action labels or task hit events. The animation directly replays expert body positions; the schematic head marker uses the URDF head center of mass. This is not the source human video or a trained policy rollout."
+}

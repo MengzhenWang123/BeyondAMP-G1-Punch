@@ -1,0 +1,101 @@
+{
+  "source_snapshot": "C:\\Users\\86133\\.codex\\tmp\\beyondamp-source-20261011",
+  "comment_only": true,
+  "validation": [
+    "Python编译检查",
+    "抽象语法树一致",
+    "非注释词法单元一致",
+    "原始代码行原样保留（去除行号标记）",
+    "全部语句起点有解释"
+  ],
+  "files": [
+    {
+      "path": "scripts/factoryIsaac/train.py",
+      "original_lines": 111,
+      "annotated_lines": 265,
+      "annotated_statements": 66,
+      "functions": {
+        "main": {
+          "original_line": 55,
+          "annotated_line": 140
+        }
+      }
+    },
+    {
+      "path": "source/rsl_rl_amp/rsl_rl_amp/runners/amp_on_policy_runner.py",
+      "original_lines": 282,
+      "annotated_lines": 672,
+      "annotated_statements": 179,
+      "functions": {
+        "__init__": {
+          "original_line": 30,
+          "annotated_line": 78
+        },
+        "learn": {
+          "original_line": 83,
+          "annotated_line": 200
+        },
+        "log_loc": {
+          "original_line": 167,
+          "annotated_line": 418
+        },
+        "log": {
+          "original_line": 172,
+          "annotated_line": 432
+        },
+        "save": {
+          "original_line": 258,
+          "annotated_line": 618
+        },
+        "load": {
+          "original_line": 268,
+          "annotated_line": 634
+        },
+        "get_inference_policy": {
+          "original_line": 278,
+          "annotated_line": 660
+        }
+      }
+    },
+    {
+      "path": "source/rsl_rl_amp/rsl_rl_amp/algorithms/amp_ppo/amp_ppo.py",
+      "original_lines": 247,
+      "annotated_lines": 612,
+      "annotated_statements": 152,
+      "functions": {
+        "__init__": {
+          "original_line": 13,
+          "annotated_line": 53
+        },
+        "init_storage": {
+          "original_line": 78,
+          "annotated_line": 178
+        },
+        "test_mode": {
+          "original_line": 82,
+          "annotated_line": 186
+        },
+        "train_mode": {
+          "original_line": 85,
+          "annotated_line": 193
+        },
+        "act": {
+          "original_line": 88,
+          "annotated_line": 201
+        },
+        "process_env_step": {
+          "original_line": 104,
+          "annotated_line": 245
+        },
+        "compute_returns": {
+          "original_line": 121,
+          "annotated_line": 287
+        },
+        "update": {
+          "original_line": 126,
+          "annotated_line": 304
+        }
+      }
+    }
+  ]
+}

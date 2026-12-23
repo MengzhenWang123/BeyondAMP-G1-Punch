@@ -1,0 +1,43 @@
+punch_old_speed_weight: 0.3
+study_output_dir: /home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/C_formal
+task: beyondAMP-PunchHitTask-G1-AMPBasic
+alg: PPO
+cfg: null
+num_envs: 2048
+max_iterations: 5000
+save_interval: 100
+reset_optimizer: false
+seed: 42
+replicate: null
+rldevice: cuda:0
+video: false
+video_length: 200
+video_interval: 2000
+local: false
+experiment_name: null
+run_name: C_formal_ablation_generalization_20261103_r1
+resume: false
+checkpoint: null
+logger: null
+log_project_name: null
+enable_cameras: false
+xr: false
+device: cuda:0
+cpu: false
+verbose: false
+info: false
+rendering_mode: null
+kit_args: --portable-root /home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/C_formal/kit
+  --/plugins/carb.tasking.plugin/threadCount=8 --/plugins/omni.tbb.globalcontrol/maxThreadCount=8
+  --/renderer/activeGpu=6 --/log/file=/home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/C_formal/kit.log
+  --/persistent/isaac/asset_root/cloud=/home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/frozen/assets/isaac/5.1
+  --/renderer/multiGpu/enabled=false --/renderer/multiGpu/autoEnable=false --/renderer/multiGpu/maxGpuCount=1
+anim_recording_enabled: false
+anim_recording_start_time: 0
+anim_recording_stop_time: 10
+multi_gpu: false
+headless: true
+hide_ui: true
+create_new_stage: false
+physics_gpu: 0
+active_gpu: 0

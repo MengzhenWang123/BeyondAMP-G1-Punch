@@ -1,0 +1,10 @@
+{
+  "scripts/factoryIsaac/evaluate_punch.py": {
+    "before": "6aeeb53791800f1bf07102b10995c6cf7d1a5e2e6fa1f8af98dd443717f449cd",
+    "after": "51682bd311c4da2aa35222f268a90fe175e8f9e23f8ce075fdfb54ffaa92ee97"
+  },
+  "scripts/factoryIsaac/train.py": {
+    "before": "8b946cb8db6fd3e339b75d14c3063efd75197d7b953b7e53d6dd210015781d4f",
+    "after": "459d873ddb739789acd7344def29cd57ae24b6a7049ce65d23d0432f6e221623"
+  }
+}

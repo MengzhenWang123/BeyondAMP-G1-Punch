@@ -1,0 +1,11 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.pt binary
+*.npz binary
+*.mp4 binary
+*.gif binary
+*.usd binary
+*.gz binary

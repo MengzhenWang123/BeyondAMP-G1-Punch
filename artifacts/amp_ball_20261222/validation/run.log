@@ -1,0 +1,261 @@
+GPU=7
+[EVAL] local_ground_asset=/home/airsea/WMZ/amp_ball_20261222/assets/isaac/5.1/Isaac/Environments/Grid/default_environment.usd
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/airsea/miniconda3/envs/wmz_sugar/lib/python3.11/site-packages/isaaclab/apps/isaaclab.python.headless.kit
+Loading user config located at: '/home/airsea/miniconda3/envs/wmz_sugar/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/airsea/miniconda3/envs/wmz_sugar/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261222_211157.log
+2026-12-22T13:11:57Z [172ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-22T13:11:58Z [660ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-22T13:11:58Z [819ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-22T13:11:58Z [1,113ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-22T13:12:02Z [4,864ms] [Warning] [carb.cudainterop.plugin] CUDA_VISIBLE_DEVICES environment variable is set.
+2026-12-22T13:12:02Z [4,864ms] [Warning] [carb.cudainterop.plugin] Note CUDA device enumeration and Omniverse device enumeration are different.
+2026-12-22T13:12:02Z [4,864ms] [Warning] [carb.cudainterop.plugin] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.
+2026-12-22T13:12:03Z [6,067ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA GeForce RTX 4090
+2026-12-22T13:12:03Z [6,067ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-12-22T13:12:03Z [6,069ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA GeForce RTX 4090
+2026-12-22T13:12:03Z [6,069ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-12-22T13:12:03Z [6,090ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA GeForce RTX 4090
+2026-12-22T13:12:03Z [6,090ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-12-22T13:12:03Z [6,102ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA GeForce RTX 4090
+2026-12-22T13:12:03Z [6,102ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-12-22T13:12:03Z [6,107ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA GeForce RTX 4090
+2026-12-22T13:12:03Z [6,107ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-12-22T13:12:03Z [6,113ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA GeForce RTX 4090
+2026-12-22T13:12:03Z [6,113ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-12-22T13:12:03Z [6,114ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA GeForce RTX 4090
+2026-12-22T13:12:03Z [6,114ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 570.86.10     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4090          |        |     | 81898   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | b0670ba6.. |
+|     |                                  |        |     |            | 1         |            |
+|---------------------------------------------------------------------------------------------|
+| 1   | NVIDIA GeForce RTX 4090          |        |     | 81898   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | 7d7608c5.. |
+|     |                                  |        |     |            | 25        |            |
+|---------------------------------------------------------------------------------------------|
+| 2   | NVIDIA GeForce RTX 4090          |        |     | 81898   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | 7eea4d8e.. |
+|     |                                  |        |     |            | 41        |            |
+|---------------------------------------------------------------------------------------------|
+| 3   | NVIDIA GeForce RTX 4090          |        |     | 81898   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | ad9a5bf7.. |
+|     |                                  |        |     |            | 61        |            |
+|---------------------------------------------------------------------------------------------|
+| 4   | NVIDIA GeForce RTX 4090          |        |     | 81898   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | 2e91966f.. |
+|     |                                  |        |     |            | 81        |            |
+|---------------------------------------------------------------------------------------------|
+| 5   | NVIDIA GeForce RTX 4090          |        |     | 81898   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | ceaee51b.. |
+|     |                                  |        |     |            | a1        |            |
+|---------------------------------------------------------------------------------------------|
+| 6   | NVIDIA GeForce RTX 4090          |        |     | 81898   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | 27a100d4.. |
+|     |                                  |        |     |            | c1        |            |
+|---------------------------------------------------------------------------------------------|
+| 7   | NVIDIA GeForce RTX 4090          | Yes: 0 |     | 81898   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | ca04bc66.. |
+|     |                                  |        |     |            | e1        |            |
+|=============================================================================================|
+| OS: 22.04.2 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.2, Kernel: 5.15.0-161-generic
+| Processor: AMD EPYC 7K62 48-Core Processor
+| Cores: 96 | Logical Cores: 192
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 515786 | Free Memory: 416111
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-12-22T13:12:04Z [6,465ms] [Warning] [gpu.foundation.plugin] IOMMU is enabled.
+2026-12-22T13:12:04Z [6,465ms] [Warning] [gpu.foundation.plugin] Detected IOMMU is enabled. Running CUDA peer-to-peer bandwidth and latency validation.
+Unidirectional P2P=Enabled Bandwidth (P2P Writes) Matrix (GB/s)
+   D\D     0 
+     0 943.54 
+P2P=Enabled Latency (P2P Writes) Matrix (us)
+   GPU     0 
+     0   1.47 
+
+   CPU     0 
+     0   4.25 
+[RUNTIME] /plugins/carb.tasking.plugin/threadCount=8
+[RUNTIME] /plugins/omni.tbb.globalcontrol/maxThreadCount=8
+[RUNTIME] /renderer/activeGpu=7
+[RUNTIME] /renderer/multiGpu/enabled=False
+[RUNTIME] /renderer/multiGpu/autoEnable=False
+[RUNTIME] /renderer/multiGpu/maxGpuCount=1
+[INFO]: Parsing configuration from: <class 'amp_tasks.others.g1_punch_hit.g1_punch_amp_only_env_cfg.G1FlatEnvCfg'>
+[INFO]: Parsing configuration from: <class 'amp_tasks.others.g1_punch_hit.agents.amp_ppo_cfg.G1FlatAMPRunnerCfg'>
+Setting seed: 619
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 619
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-22T13:12:05Z [8,206ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 1.291507 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 320
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-12-22T13:12:08Z [10,998ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/ContactSensor.
+[INFO]: Time taken for simulation start : 2.010915 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++---------------------------------------------+
+|             Active Command Terms            |
++-------+---------------+---------------------+
+| Index | Name          |         Type        |
++-------+---------------+---------------------+
+|   0   | punch_command | UniformPunchCommand |
++-------+---------------+---------------------+
+
+[INFO] Event Manager:  <EventManager> contains 3 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
+|    1     | base_com                  |
++----------+---------------------------+
++----------------------------------------------+
+|    Active Event Terms in Mode: 'interval'    |
++-------+------------+-------------------------+
+| Index | Name       | Interval time range (s) |
++-------+------------+-------------------------+
+|   0   | push_robot |        (1.0, 3.0)       |
++-------+------------+-------------------------+
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++---------+---------------------------+
+|  Index  | Name                      |
++---------+---------------------------+
+|    0    | reset_base                |
+|    1    | reset_robot_joints        |
++---------+---------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++------------------------------------+
+|  Active Action Terms (shape: 29)   |
++--------+-------------+-------------+
+| Index  | Name        |   Dimension |
++--------+-------------+-------------+
+|   0    | joint_pos   |          29 |
++--------+-------------+-------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 3 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (101,)) |
++-----------+---------------------------------+-----------+
+|   Index   | Name                            |   Shape   |
++-----------+---------------------------------+-----------+
+|     0     | projected_gravity               |    (3,)   |
+|     1     | base_lin_vel                    |    (3,)   |
+|     2     | base_ang_vel                    |    (3,)   |
+|     3     | joint_pos                       |   (29,)   |
+|     4     | joint_vel                       |   (29,)   |
+|     5     | actions                         |   (29,)   |
+|     6     | punch_command                   |    (5,)   |
++-----------+---------------------------------+-----------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (101,)) |
++-----------+---------------------------------+-----------+
+|   Index   | Name                            |   Shape   |
++-----------+---------------------------------+-----------+
+|     0     | projected_gravity               |    (3,)   |
+|     1     | base_lin_vel                    |    (3,)   |
+|     2     | base_ang_vel                    |    (3,)   |
+|     3     | joint_pos                       |   (29,)   |
+|     4     | joint_vel                       |   (29,)   |
+|     5     | actions                         |   (29,)   |
+|     6     | punch_command                   |    (5,)   |
++-----------+---------------------------------+-----------+
++--------------------------------------------------+
+| Active Observation Terms in Group: 'amp' (shape: (58,)) |
++-------------+----------------------+-------------+
+|    Index    | Name                 |    Shape    |
++-------------+----------------------+-------------+
+|      0      | joint_pos            |    (29,)    |
+|      1      | joint_vel            |    (29,)    |
++-------------+----------------------+-------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 4 active terms.
++------------------------------------+
+|      Active Termination Terms      |
++-------+-----------------+----------+
+| Index | Name            | Time Out |
++-------+-----------------+----------+
+|   0   | time_out        |   True   |
+|   1   | base_contact    |  False   |
+|   2   | base_height     |  False   |
+|   3   | bad_orientation |  False   |
++-------+-----------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 9 active terms.
++--------------------------------------------------+
+|               Active Reward Terms                |
++-------+---------------------------------+--------+
+| Index | Name                            | Weight |
++-------+---------------------------------+--------+
+|   0   | alive                           |      2 |
+|   1   | action_rate_l2                  |   -0.1 |
+|   2   | joint_limit                     |  -10.0 |
+|   3   | undesired_contacts              |   -0.1 |
+|   4   | punch_dist_reward               |    0.3 |
+|   5   | punch_velocity_reward           |    0.3 |
+|   6   | punch_on_time_hit_reward        |    0.0 |
+|   7   | punch_success_reward            |   50.0 |
+|   8   | punch_post_hit_stability_reward |    0.3 |
++-------+---------------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+Using main branch.
+ActorCritic.__init__ got unexpected arguments, which will be ignored: ['class_name', 'noise_std_type']
+Actor MLP: Sequential(
+  (0): Linear(in_features=101, out_features=512, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=512, out_features=256, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=256, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=29, bias=True)
+)
+Critic MLP: Sequential(
+  (0): Linear(in_features=101, out_features=512, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=512, out_features=256, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=256, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+[EVAL] algorithm_class=AMPPPOWeighted
+Setting seed: 619
+MOTION random (151, 320, 59) 286
+Setting seed: 619
+MOTION grid (151, 288, 59) 197

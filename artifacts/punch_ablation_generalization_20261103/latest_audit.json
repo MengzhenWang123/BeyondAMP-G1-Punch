@@ -1,0 +1,39 @@
+{
+  "processes": [
+    {
+      "pid": 3511242,
+      "ppid": 78582,
+      "pgid": 3511242,
+      "cmd": "python3 /usr/local/bin/trainreg run -- bash /home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/run_study.sh "
+    },
+    {
+      "pid": 3513132,
+      "ppid": 3511242,
+      "pgid": 3511242,
+      "cmd": "bash /home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/run_study.sh "
+    },
+    {
+      "pid": 3534627,
+      "ppid": 3513132,
+      "pgid": 3511242,
+      "cmd": "/home/xiaoji/miniconda3/envs/beyondamp/bin/python /home/xiaoji/WMZ/beyondAMP/logs/punch_episode3_direct_20261031/verified_python_pinned.py /home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/frozen/scripts/factoryIsaac/train.py --task=beyondAMP-PunchHitTask-G1-AMPBasic --seed=4"
+    }
+  ],
+  "gpus": [
+    {
+      "uuid": "GPU-4829cdde-955a-63fa-cf32-1a040c21db49",
+      "pid": 3534627,
+      "type": "G",
+      "used_memory": "6 MiB"
+    },
+    {
+      "uuid": "GPU-a637a6f2-dc53-1949-7314-6e100a0cf5a4",
+      "pid": 3534627,
+      "type": "C+G",
+      "used_memory": "4078 MiB"
+    }
+  ],
+  "current_job": "C_formal",
+  "status": "RUNNING",
+  "log_tail": "                  Total time: 57.59s\n                               ETA: 9873.2s\n\n################################################################################\n                       Learning iteration 29/5000                       \n\n                       Computation: 25227 steps/s (collection: 1.366s, learning 0.582s)\n               Value function loss: 0.0112\n                    Surrogate loss: -0.0240\n                          AMP loss: 0.0588\n                 AMP grad pen loss: 0.0763\n              AMP mean policy pred: -0.8754\n              AMP mean expert pred: 0.8275\n             Mean action noise std: 0.89\n                       Mean reward: -1.33\n               Mean episode length: 32.70\nMean episode Episode_Reward/action_rate_l2: -0.8462\n Mean episode Episode_Reward/alive: 0.4114\nMean episode Episode_Reward/joint_limit: -0.0641\nMean episode Episode_Reward/punch_dist_reward: 0.0454\nMean episode Episode_Reward/punch_on_time_hit_reward: 0.0225\nMean episode Episode_Reward/punch_post_hit_stability_reward: 0.0000\nMean episode Episode_Reward/punch_success_reward: 0.0000\nMean episode Episode_Reward/punch_velocity_reward: 0.0064\nMean episode Episode_Reward/undesired_contacts: 0.0000\nMean episode Episode_Termination/bad_orientation: 1.0000\nMean episode Episode_Termination/base_contact: 0.0000\nMean episode Episode_Termination/base_height: 0.0000\nMean episode Episode_Termination/time_out: 0.0000\nMean episode Metrics/punch_command/punch/hand_pos_error: 0.4488\nMean episode Metrics/punch_command/punch/hand_speed: 1.4860\n--------------------------------------------------------------------------------\n                   Total timesteps: 1474560\n                    Iteration time: 1.95s\n                        Total time: 59.54s\n                               ETA: 9865.0s\n\n"
+}

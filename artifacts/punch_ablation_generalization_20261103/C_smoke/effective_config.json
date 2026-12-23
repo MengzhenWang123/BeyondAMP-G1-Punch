@@ -1,0 +1,33 @@
+{
+  "log_dir": "/home/xiaoji/WMZ/beyondAMP/logs/rsl_rl/g1_punch_hit/2026-11-03_17-09-36_C_smoke_ablation_generalization_20261103_r1",
+  "num_envs": 64,
+  "iterations": 10,
+  "seed": 42,
+  "episode_length_s": 3.0,
+  "physics_dt": 0.005,
+  "decimation": 4,
+  "old_speed_weight": 0.3,
+  "success_weight": 50.0,
+  "target_ranges_b": {
+    "pos_x": [
+      0.22,
+      0.26
+    ],
+    "pos_y": [
+      -0.2,
+      -0.16
+    ],
+    "pos_z": [
+      0.22,
+      0.26
+    ]
+  },
+  "algorithm_class": "AMPPPOWeighted",
+  "resume": false,
+  "module_paths": {
+    "amp_tasks": "/home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/frozen/source/amp_tasks/amp_tasks/__init__.py",
+    "beyondAMP": "/home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/frozen/source/beyondAMP/beyondAMP/__init__.py",
+    "rsl_rl_amp": "/home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/frozen/source/rsl_rl_amp/rsl_rl_amp/__init__.py",
+    "robotlib": "/home/xiaoji/WMZ/beyondAMP/logs/punch_ablation_generalization_20261103_r1/frozen/source/robotlib/robotlib/__init__.py"
+  }
+}

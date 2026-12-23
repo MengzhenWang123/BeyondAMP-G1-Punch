@@ -1,0 +1,290 @@
+{
+  "Episode/Episode_Reward/action_rate_l2": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": -0.2653321921825409,
+    "last_100_mean": -0.2666757184267044,
+    "min": -1.512545108795166,
+    "max": -0.26048868894577026
+  },
+  "Episode/Episode_Reward/alive": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 1.9944126605987549,
+    "last_100_mean": 1.996158721446991,
+    "min": 0.1640179455280304,
+    "max": 1.9999988079071045
+  },
+  "Episode/Episode_Reward/joint_limit": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": -0.03261959180235863,
+    "last_100_mean": -0.03855219785124064,
+    "min": -0.5583689212799072,
+    "max": -0.01613612473011017
+  },
+  "Episode/Episode_Reward/punch_dist_reward": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.08215221762657166,
+    "last_100_mean": 0.08241315484046936,
+    "min": 0.018724393099546432,
+    "max": 0.08553515374660492
+  },
+  "Episode/Episode_Reward/punch_on_time_hit_reward": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.0929318368434906,
+    "last_100_mean": 0.09299362435936928,
+    "min": 0.0,
+    "max": 0.10468073934316635
+  },
+  "Episode/Episode_Reward/punch_post_hit_stability_reward": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.09564228355884552,
+    "last_100_mean": 0.09667626202106476,
+    "min": 0.0,
+    "max": 0.10173468291759491
+  },
+  "Episode/Episode_Reward/punch_success_reward": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.3062993288040161,
+    "last_100_mean": 0.30626039147377015,
+    "min": 0.0,
+    "max": 0.3246394395828247
+  },
+  "Episode/Episode_Reward/punch_velocity_reward": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.06326446682214737,
+    "last_100_mean": 0.06460534978657961,
+    "min": 0.001105672912672162,
+    "max": 0.06708546727895737
+  },
+  "Episode/Episode_Reward/undesired_contacts": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.0,
+    "last_100_mean": 0.0,
+    "min": -0.0019363220781087875,
+    "max": 0.0
+  },
+  "Episode/Episode_Termination/bad_orientation": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.00677490234375,
+    "last_100_mean": 0.006549479360692203,
+    "min": 0.0025227866135537624,
+    "max": 1.0
+  },
+  "Episode/Episode_Termination/base_contact": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.0,
+    "last_100_mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "Episode/Episode_Termination/base_height": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.0,
+    "last_100_mean": 0.0001220703134276846,
+    "min": 0.0,
+    "max": 0.2612101435661316
+  },
+  "Episode/Episode_Termination/time_out": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.99322509765625,
+    "last_100_mean": 0.9934505414962769,
+    "min": 0.0,
+    "max": 0.9974772334098816
+  },
+  "Episode/Metrics/punch_command/punch/hand_pos_error": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.320459246635437,
+    "last_100_mean": 0.3041597554087639,
+    "min": 0.23396508395671844,
+    "max": 1.0321314334869385
+  },
+  "Episode/Metrics/punch_command/punch/hand_speed": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.7740353941917419,
+    "last_100_mean": 0.7715541541576385,
+    "min": 0.6316368579864502,
+    "max": 3.426767349243164
+  },
+  "Loss/value_function": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.036361031234264374,
+    "last_100_mean": 0.04170695640146732,
+    "min": 0.010706835426390171,
+    "max": 0.2879902720451355
+  },
+  "Loss/surrogate": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": -0.006491183768957853,
+    "last_100_mean": -0.005910417397099081,
+    "min": -0.025326086208224297,
+    "max": 0.0610785074532032
+  },
+  "Loss/AMP": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.5393176078796387,
+    "last_100_mean": 0.545069900751114,
+    "min": 0.052225157618522644,
+    "max": 0.5592346787452698
+  },
+  "Loss/AMP_grad": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.17417852580547333,
+    "last_100_mean": 0.17211142763495446,
+    "min": 0.06923261284828186,
+    "max": 0.22456520795822144
+  },
+  "Loss/learning_rate": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 2.2500000341096893e-05,
+    "last_100_mean": 2.8549999460665275e-05,
+    "min": 9.999999747378752e-06,
+    "max": 0.0005766503745689988
+  },
+  "Policy/mean_noise_std": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.18963401019573212,
+    "last_100_mean": 0.19036806032061576,
+    "min": 0.18904529511928558,
+    "max": 0.997678279876709
+  },
+  "Perf/total_fps": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 22458.0,
+    "last_100_mean": 28027.16,
+    "min": 11969.0,
+    "max": 39385.0
+  },
+  "Perf/collection time": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 1.3424797058105469,
+    "last_100_mean": 1.225117313861847,
+    "min": 0.9826269149780273,
+    "max": 2.7371842861175537
+  },
+  "Perf/learning_time": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 0.8460967540740967,
+    "last_100_mean": 0.546515564918518,
+    "min": 0.2362360954284668,
+    "max": 1.4030799865722656
+  },
+  "Train/mean_reward": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 6.9965901374816895,
+    "last_100_mean": 6.998598794937134,
+    "min": -3.236870050430298,
+    "max": 7.111340045928955
+  },
+  "Train/mean_episode_length": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 149.72000122070312,
+    "last_100_mean": 149.69670028686522,
+    "min": 23.280000686645508,
+    "max": 150.0
+  },
+  "Train/mean_reward/time": {
+    "count": 5000,
+    "first_step": 4,
+    "last_step": 9069,
+    "last": 6.9965901374816895,
+    "last_100_mean": 6.998598794937134,
+    "min": -3.236870050430298,
+    "max": 7.111340045928955
+  },
+  "Train/mean_episode_length/time": {
+    "count": 5000,
+    "first_step": 4,
+    "last_step": 9069,
+    "last": 149.72000122070312,
+    "last_100_mean": 149.69670028686522,
+    "min": 23.280000686645508,
+    "max": 150.0
+  },
+  "Train/mean_amp_reward": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": 43.64783477783203,
+    "last_100_mean": 43.76832801818848,
+    "min": 2.169558048248291,
+    "max": 44.640953063964844
+  },
+  "Train/mean_discri_logits": {
+    "count": 5000,
+    "first_step": 0,
+    "last_step": 4999,
+    "last": -41.95058059692383,
+    "last_100_mean": -41.498590316772464,
+    "min": -72.57620239257812,
+    "max": 1.7029508352279663
+  },
+  "Train/mean_amp_reward/time": {
+    "count": 5000,
+    "first_step": 4,
+    "last_step": 9069,
+    "last": 43.64783477783203,
+    "last_100_mean": 43.76832801818848,
+    "min": 2.169558048248291,
+    "max": 44.640953063964844
+  },
+  "Train/mean_discri_logits/time": {
+    "count": 5000,
+    "first_step": 4,
+    "last_step": 9069,
+    "last": -41.95058059692383,
+    "last_100_mean": -41.498590316772464,
+    "min": -72.57620239257812,
+    "max": 1.7029508352279663
+  }
+}
