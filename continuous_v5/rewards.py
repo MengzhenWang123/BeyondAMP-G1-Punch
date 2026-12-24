@@ -77,9 +77,10 @@ def fist_return(env: "ManagerBasedRLEnv", command_name: str):
     d = c.robot.data
     local = quat_apply_inverse(d.body_quat_w[:, c._torso], c.hand_pos_w - d.body_pos_w[:, c._torso])
     err2 = (local - c._ready_xyz).square().sum(-1)
-    # Active in RECOVER (ramped) and WAIT (full)
+    err = err2.clamp_min(1e-8).sqrt()
+    # Active in RECOVER (ramped, hit-scaled) and WAIT (full); wide+linear kernel avoids Gaussian deadzone
     gate = _recover_gate(c, delay=0.0, ramp=0.30) + c.is_wait.float()
-    return gate.clamp(0.0, 1.0) * torch.exp(-err2 / (0.22 ** 2))
+    return gate.clamp(0.0, 1.0) * (0.5 * torch.exp(-err2 / (0.45 ** 2)) + 0.5 * torch.exp(-err / 0.25))
 
 
 def torso_upright(env: "ManagerBasedRLEnv", command_name: str):
@@ -98,12 +99,12 @@ def fist_late_speed(env: "ManagerBasedRLEnv", command_name: str):
 
 
 def wait_ready_pose(env: "ManagerBasedRLEnv", command_name: str):
-    """Encourage standing in boxing guard posture during WAIT and late RECOVER."""
+    """Encourage standing in Candidate-3 boxing guard posture during WAIT and late RECOVER (arm-weighted)."""
     c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
     d = c.robot.data
-    q_err2 = (d.joint_pos - c._guard_joint_pos).square().sum(-1)
+    q_err2 = ((d.joint_pos - c._guard_joint_pos).square() * c._arm_joint_weights).sum(-1)
     gate = _recover_gate(c, delay=0.30, ramp=0.40) + c.is_wait.float()
-    return gate.clamp(0.0, 1.0) * torch.exp(-q_err2 / 1.5)
+    return gate.clamp(0.0, 1.0) * torch.exp(-q_err2 / 1.8)
 
 
 def fist_overspeed_penalty(env: "ManagerBasedRLEnv", command_name: str):

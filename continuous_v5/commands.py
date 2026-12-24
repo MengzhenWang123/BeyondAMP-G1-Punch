@@ -58,12 +58,17 @@ class UniformPunchCommand(CommandTerm):
 
         self._torso = self.robot.body_names.index("torso_link")
         self._ready_xyz = torch.tensor(cfg.ready_fist_torso, device=self.device)
-        # v5.3 boxing guard joint posture (legs/waist upright default, arms raised to chest guard)
+        # v5.4 Candidate-3 boxing guard posture (legs/waist upright default, arms in right-back guard)
         guard_q = self.robot.data.default_joint_pos[0].clone()
+        arm_w = torch.ones_like(guard_q)
+        for idx_j, jname in enumerate(self.robot.joint_names):
+            if any(tok in jname for tok in ("shoulder", "elbow", "wrist")):
+                arm_w[idx_j] = 3.0
         for jname, jval in (cfg.guard_joint_overrides or {}).items():
             if jname in self.robot.joint_names:
                 guard_q[self.robot.joint_names.index(jname)] = jval
         self._guard_joint_pos = guard_q.unsqueeze(0)
+        self._arm_joint_weights = (arm_w / arm_w.mean()).unsqueeze(0)
         self._neutral_target = torch.tensor(cfg.neutral_target_b, device=self.device)
         self._phase_mix = 1.0
         self._sub_index = 0
@@ -561,8 +566,8 @@ class UniformPunchCommandCfg(CommandTermCfg):
     asset_name: str = MISSING
     hand_names: tuple[str, ...] = MISSING
 
-    # v5.3 chest-level boxing guard fist position relative to torso_link (computed via MuJoCo FK)
-    ready_fist_torso: tuple = (0.2807, -0.1448, 0.1205)
+    # v5.4 Candidate-3 right-back boxing guard fist position relative to torso_link (verified visually in MuJoCo)
+    ready_fist_torso: tuple = (0.2633, -0.1215, 0.2391)
     guard_joint_overrides: dict = None
     neutral_target_b: tuple = (0.40, -0.12, 0.21)
     train_course: bool = False

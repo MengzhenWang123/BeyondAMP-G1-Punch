@@ -17,7 +17,7 @@ RUN_NAME="${5:?need run_name}"
 WARM_START="${6:-base_models/model_11750.pt}"
 SAVE_INT="${7:-100}"
 
-mapfile -t cards < <(nvidia-smi --query-gpu=index,memory.free,utilization.gpu --format=csv,noheader,nounits | tr -d ',' | awk '$2>20000 && $3<30' | sort -nk3 -rk2 | head -"$NGPU" | awk '{print $1}')
+mapfile -t cards < <(nvidia-smi --query-gpu=index,memory.free,utilization.gpu --format=csv,noheader,nounits | tr -d ',' | awk '$2>24000 && $3<30' | sort -k2,2nr -k3,3n | head -"$NGPU" | awk '{print $1}')
 echo "SELECTED_CARDS=${cards[*]} NGPU=$NGPU TOTAL_ENVS=$TOTAL_ENVS ITERS=$ITERS LR=$LR"
 (( ${#cards[@]} >= NGPU )) || exit 44
 

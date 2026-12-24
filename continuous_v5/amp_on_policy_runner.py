@@ -85,8 +85,8 @@ class AMPOnPolicyRunner:
         self.critic_warmup_iters = int(os.environ.get("V5_CRITIC_WARMUP", "30"))
         self._actor_frozen = False
         # Phase-specific AMP weights: [WAIT, ATTACK, RECOVER]
-        # v5.3: stronger AMP style constraint during ATTACK (0.45) after fixing absolute joint_pos alignment
-        self.phase_amp_lerp = torch.tensor([0.00, 0.45, 0.05], device=self.device, dtype=torch.float32)
+        # v5.4: balanced AMP style during ATTACK (0.25) with absolute joint_pos alignment
+        self.phase_amp_lerp = torch.tensor([0.00, 0.25, 0.05], device=self.device, dtype=torch.float32)
 
         _, _ = self.env.reset()
 

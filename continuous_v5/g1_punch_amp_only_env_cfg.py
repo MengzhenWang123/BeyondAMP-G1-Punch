@@ -13,6 +13,18 @@ from . import mdp as punch_mdp
 from isaaclab.envs import mdp
 
 
+GUARD_JOINT_OVERRIDES = {
+    "right_shoulder_pitch_joint": 0.30,
+    "right_shoulder_roll_joint": -0.30,
+    "right_shoulder_yaw_joint": -0.05,
+    "right_elbow_joint": -0.85,
+    "left_shoulder_pitch_joint": 0.05,
+    "left_shoulder_roll_joint": 0.25,
+    "left_shoulder_yaw_joint": 0.05,
+    "left_elbow_joint": -0.70,
+}
+
+
 def reset_mixed_joints(env, env_ids, position_range, velocity_range, ready_fraction=0.7):
     import torch
     if ready_fraction == 0.0:
@@ -20,8 +32,21 @@ def reset_mixed_joints(env, env_ids, position_range, velocity_range, ready_fract
     if env_ids is None:
         env_ids = torch.arange(env.num_envs, device=env.device)
     ready = torch.rand(len(env_ids), device=env.device) < ready_fraction
-    mdp.reset_joints_by_offset(env, env_ids[ready], (-0.03, 0.03), (0.0, 0.0))
-    mdp.reset_joints_by_scale(env, env_ids[~ready], position_range, velocity_range)
+    ready_ids = env_ids[ready]
+    other_ids = env_ids[~ready]
+    if len(ready_ids) > 0:
+        # Reset ready envs directly into Candidate-3 boxing guard posture (+/-0.03 rad)
+        robot = env.scene["robot"]
+        q = robot.data.default_joint_pos[ready_ids].clone()
+        for jname, jval in GUARD_JOINT_OVERRIDES.items():
+            if jname in robot.joint_names:
+                q[:, robot.joint_names.index(jname)] = jval
+        q += torch.empty_like(q).uniform_(-0.03, 0.03)
+        limits = robot.data.soft_joint_pos_limits[ready_ids]
+        q = q.clamp(limits[..., 0], limits[..., 1])
+        robot.write_joint_state_to_sim(q, torch.zeros_like(q), env_ids=ready_ids)
+    if len(other_ids) > 0:
+        mdp.reset_joints_by_scale(env, other_ids, position_range, velocity_range)
 
 
 def vision_target(env, command_name):
@@ -34,16 +59,7 @@ class G1PunchCommands:
         asset_name="robot",
         hand_names=["right_wrist_yaw_link"],
         resampling_time_range=(1.0e9, 1.0e9),
-        guard_joint_overrides={
-            "right_shoulder_pitch_joint": 0.45,
-            "right_shoulder_roll_joint": -0.22,
-            "right_shoulder_yaw_joint": 0.00,
-            "right_elbow_joint": -0.60,
-            "left_shoulder_pitch_joint": 0.35,
-            "left_shoulder_roll_joint": 0.22,
-            "left_shoulder_yaw_joint": 0.00,
-            "left_elbow_joint": -0.50,
-        },
+        guard_joint_overrides=GUARD_JOINT_OVERRIDES,
     )
 
 
@@ -76,14 +92,14 @@ class G1PunchRewardsCfg(RewardsCfg):
     punch_success_reward = RewTerm(punch_mdp.punch_success_reward, params={"command_name": "punch_command"}, weight=250.0)
     punch_post_hit_stability_reward = RewTerm(punch_mdp.punch_post_hit_stability_reward, params={"command_name": "punch_command"}, weight=0.30)
 
-    # Strong chest-guard WAIT + RECOVER + anti-repeat + real-robot speed safety cap
+    # v5.4: Candidate-3 guard WAIT/RECOVER (gentle upright 0.60, ATTACK free to lean/crouch) + stronger speed cap (-3.5)
     fist_return = RewTerm(punch_mdp.fist_return, params={"command_name": "punch_command"}, weight=1.50)
     torso_upright = RewTerm(punch_mdp.torso_upright, params={"command_name": "punch_command"}, weight=0.60)
     fist_late_speed = RewTerm(punch_mdp.fist_late_speed, params={"command_name": "punch_command"}, weight=-1.20)
     wait_ready_pose = RewTerm(punch_mdp.wait_ready_pose, params={"command_name": "punch_command"}, weight=1.20)
     wait_stillness = RewTerm(punch_mdp.wait_stillness, params={"command_name": "punch_command"}, weight=1.00)
     repeat_punch_penalty = RewTerm(punch_mdp.repeat_punch_penalty, params={"command_name": "punch_command"}, weight=-4.00)
-    fist_overspeed_penalty = RewTerm(punch_mdp.fist_overspeed_penalty, params={"command_name": "punch_command"}, weight=-2.00)
+    fist_overspeed_penalty = RewTerm(punch_mdp.fist_overspeed_penalty, params={"command_name": "punch_command"}, weight=-3.50)
 
 
 @configclass
