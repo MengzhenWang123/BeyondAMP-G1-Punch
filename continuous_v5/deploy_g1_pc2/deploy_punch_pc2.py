@@ -1,15 +1,14 @@
 """50 Hz Real-Robot Deployment Controller for BeyondAMP v5.8 on G1 EDU PC2 (Orin NX, g1-sdk311).
 
-Safety & Keybindings (aligned with lab SONIC & g1-mode-console conventions):
+Safety & Single-Button Physical Remote + Keyboard Controls:
   - Robot MUST be suspended on gantry and in Debug Mode (yellow LED: L2+B -> L2+R2 -> L2+A -> L2+B)
   - Startup: 3.0s smooth linear ramp (INIT) to default_angles -> holds still in WAIT_START
-  - ']'      : Activate 50 Hz v5.8 closed-loop standing & chest guard (WAIT mode, no punching yet)
-  - 't'      : Trigger ONE safe dry-run punch to a fixed test coordinate (0.44, -0.10, 0.24)
-  - 'v'      : Toggle Gemini 335 live vision punching (auto WAIT -> ATTACK -> strict_fk_40ms -> RECOVER -> WAIT)
-  - 'r'      : Pause vision punching and return to WAIT chest guard
-  - 'o' / 'O': SAFE DAMPING STOP (sends 1.0s kp=0, kd=8 damping frames, then exits cleanly)
-  - Ctrl+C   : Also caught -> sends 1.0s kp=0, kd=8 damping frames before exit!
-  - Hardware E-stop: Physical remote L2 + B (always highest priority)
+  - Remote START   (or key ']')     : Activate 50 Hz v5.8 closed-loop standing & chest guard (WAIT)
+  - Remote A       (or key 't')     : Trigger ONE safe fixed-target test punch (0.44, -0.10, 0.24)
+  - Remote X       (or key 'v')     : Toggle Gemini 335 live vision punching
+  - Remote SELECT  (or key 'r')     : Pause vision punching and return to WAIT chest guard
+  - Remote B / L2+B (or key 'o')    : SAFE DAMPING STOP (sends 1.0s kp=0, kd=8 damping frames, then exits)
+  - Ctrl+C                          : Also caught -> sends 1.0s kp=0, kd=8 damping frames before exit!
 """
 import argparse
 import select
@@ -96,6 +95,30 @@ class NumpyPolicy:
             if i < len(self.layers) - 1:
                 h = np.where(h > 0.0, h, np.expm1(np.minimum(h, 0.0)))
         return h
+
+
+# Unitree wireless_remote 16-bit key bitmasks (40-byte frame header 0x55 0x51, bytes[2..3] little-endian)
+BTN_START  = 1 << 2   # 0x0004
+BTN_SELECT = 1 << 3   # 0x0008
+BTN_L2     = 1 << 5   # 0x0020
+BTN_A      = 1 << 8   # 0x0100
+BTN_B      = 1 << 9   # 0x0200
+BTN_X      = 1 << 10  # 0x0400
+
+
+class RemoteEdgeDecoder:
+    """Decode rising-edge single-button presses from rt/lowstate.wireless_remote (0x55 0x51)."""
+    def __init__(self):
+        self.prev_mask = 0
+
+    def update(self, msg):
+        raw = bytes(msg.wireless_remote)
+        if len(raw) < 4 or raw[0] != 0x55 or raw[1] != 0x51:
+            return 0, 0
+        mask = raw[2] | (raw[3] << 8)
+        rising = mask & (~self.prev_mask)
+        self.prev_mask = mask
+        return mask, rising
 
 
 def read_key_nonblocking():
@@ -191,15 +214,17 @@ def main():
         print("[SAFE DAMPING] Done. Safe to power off or hand over.", flush=True)
 
     old_tty = termios.tcgetattr(sys.stdin)
+    rem = RemoteEdgeDecoder()
     try:
         tty.setcbreak(sys.stdin.fileno())
         # Stage 1: 3.0s smooth ramp to default_angles (hanging safe stance)
         q_start = np.array([state_lock_box["msg"].motor_state[i].q for i in range(29)], dtype=np.float64)
-        print("[INIT] 3.0s smooth ramp to default_angles (keep suspended! Press 'o' to damp)...", flush=True)
+        print("[INIT] 3.0s smooth ramp to default_angles (keep suspended! Remote B/L2+B or key 'o' to damp)...", flush=True)
         t0 = time.monotonic()
         while True:
             k_in = read_key_nonblocking()
-            if stop_flag["stop"] or (k_in in ("o", "O")):
+            mask, rising = rem.update(state_lock_box["msg"])
+            if stop_flag["stop"] or (k_in in ("o", "O")) or (mask & BTN_B):
                 return
             alpha = min((time.monotonic() - t0) / 3.0, 1.0)
             send_cmd((1.0 - alpha) * q_start + alpha * q_def_hg, kp_hg, kd_hg)
@@ -207,17 +232,18 @@ def main():
                 break
             time.sleep(0.02)
 
-        print("[INIT DONE] Lower gantry gently so feet touch ground (keep safety rope!). Press ']' to enable 50 Hz policy, 'o' to damp.", flush=True)
+        print("[INIT DONE] Lower gantry gently so feet touch ground (keep safety rope!). Press Remote START (or ']') to enable 50 Hz policy; B/L2+B (or 'o') to damp.", flush=True)
         while True:
             k_in = read_key_nonblocking()
-            if stop_flag["stop"] or (k_in in ("o", "O")):
+            mask, rising = rem.update(state_lock_box["msg"])
+            if stop_flag["stop"] or (k_in in ("o", "O")) or (mask & BTN_B):
                 return
-            if k_in == "]":
+            if k_in == "]" or ((rising & BTN_START) and not (mask & BTN_L2)):
                 break
             send_cmd(q_def_hg, kp_hg, kd_hg)
             time.sleep(0.02)
 
-        print("[ACTIVE] 50 Hz v5.8 policy RUNNING in WAIT chest guard! Keys: 't'=test punch, 'v'=toggle Gemini335 vision, 'r'=pause WAIT, 'o'=DAMP STOP", flush=True)
+        print("[ACTIVE] 50 Hz v5.8 policy RUNNING in WAIT chest guard! Remote: A=test punch, X=toggle vision, SELECT=pause, B/L2+B=DAMP STOP (Keys: t/v/r/o)", flush=True)
         last_action_pol = np.zeros(29, dtype=np.float64)
         phase = WAIT
         vision_enabled = False
@@ -231,24 +257,26 @@ def main():
 
         while not stop_flag["stop"]:
             loop_t0 = time.monotonic()
+            ms = state_lock_box["msg"]
             k_in = read_key_nonblocking()
-            if k_in in ("o", "O"):
+            mask, rising = rem.update(ms)
+            l2_held = bool(mask & BTN_L2)
+            if (k_in in ("o", "O")) or (mask & BTN_B):
                 break
-            elif k_in == "v":
+            elif k_in == "v" or ((rising & BTN_X) and not l2_held):
                 vision_enabled = not vision_enabled
                 print(f"[MODE] Vision punching = {vision_enabled}", flush=True)
-            elif k_in == "r":
+            elif k_in == "r" or ((rising & BTN_SELECT) and not l2_held):
                 vision_enabled = False
                 phase = WAIT
                 paid_est = False
                 phase_t0 = loop_t0
                 print("[MODE] Forced return to WAIT guard.", flush=True)
-            elif k_in == "t" and phase == WAIT:
+            elif (k_in == "t" or ((rising & BTN_A) and not l2_held)) and phase == WAIT:
                 target_b_latched = np.array([0.44, -0.10, 0.24], dtype=np.float64)
                 phase = ATTACK; paid_est = False; atk_t0 = phase_t0 = loop_t0; hit_mark_t = -1.0
                 print(f"[TEST PUNCH] Triggered fixed target {target_b_latched}", flush=True)
 
-            ms = state_lock_box["msg"]
             if loop_t0 - state_lock_box["ts"] > 0.20:
                 print("[ERROR] rt/lowstate stale (>200ms)! Entering damping!", flush=True)
                 break
