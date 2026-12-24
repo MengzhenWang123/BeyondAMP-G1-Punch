@@ -142,3 +142,19 @@ def repeat_punch_penalty(env: "ManagerBasedRLEnv", command_name: str):
     near_reapproach = non_atk & c._left_after_attack & (dist < 0.14) & (vel_proj > 0.25)
     soft = torch.where(near_reapproach, (vel_proj / 1.0).clamp(0.0, 1.0), torch.zeros_like(vel_proj))
     return (viol + 0.5 * soft).clamp(0.0, 1.5)
+
+
+def base_yaw_rate_penalty(env: "ManagerBasedRLEnv", command_name: str):
+    """v5.8: penalize pelvis yaw angular velocity across all phases to prevent foot-pivoting spin."""
+    c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    return c.robot.data.root_ang_vel_b[:, 2].square().clamp(0.0, 4.0)
+
+
+def base_heading_hold(env: "ManagerBasedRLEnv", command_name: str):
+    """v5.8: reward keeping pelvis heading close to episode-initial yaw (waist_yaw remains free to twist)."""
+    c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
+    q = c.robot.data.root_quat_w
+    w, x, y, z = q[:, 0], q[:, 1], q[:, 2], q[:, 3]
+    yaw = torch.atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z))
+    dyaw = torch.atan2(torch.sin(yaw - c._init_yaw), torch.cos(yaw - c._init_yaw))
+    return torch.exp(-dyaw.square() / (0.15 ** 2))

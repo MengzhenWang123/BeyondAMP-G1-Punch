@@ -85,8 +85,8 @@ class AMPOnPolicyRunner:
         self.critic_warmup_iters = int(os.environ.get("V5_CRITIC_WARMUP", "30"))
         self._actor_frozen = False
         # Phase-specific AMP weights: [WAIT, ATTACK, RECOVER]
-        # v5.6: slightly stronger AMP style during ATTACK (0.30) to encourage human torso-twist straight punch
-        self.phase_amp_lerp = torch.tensor([0.00, 0.30, 0.05], device=self.device, dtype=torch.float32)
+        # v5.7: ATTACK AMP 0.35 to reinforce human torso-twist full-extension punch in the extended box
+        self.phase_amp_lerp = torch.tensor([0.00, 0.35, 0.05], device=self.device, dtype=torch.float32)
 
         _, _ = self.env.reset()
 

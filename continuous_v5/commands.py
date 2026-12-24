@@ -97,6 +97,7 @@ class UniformPunchCommand(CommandTerm):
         self._phase_start_step = torch.zeros(self.num_envs, dtype=torch.long, device=self.device)
         self._wait_duration = torch.full((self.num_envs,), 1.5, device=self.device)
         self._recover_duration = torch.full((self.num_envs,), 1.5, device=self.device)
+        self._init_yaw = torch.zeros(self.num_envs, device=self.device)
         self._has_latched_target = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
         self._left_after_attack = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
         self._task_repeat_flagged = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
@@ -234,6 +235,8 @@ class UniformPunchCommand(CommandTerm):
         self._p_target_b[env_ids] = self._neutral_target
         base_pos_w = self.robot.data.root_pos_w[env_ids]
         base_quat_w = self.robot.data.root_quat_w[env_ids]
+        w, x, y, z = base_quat_w[:, 0], base_quat_w[:, 1], base_quat_w[:, 2], base_quat_w[:, 3]
+        self._init_yaw[env_ids] = torch.atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z))
         self._p_target_w[env_ids] = quat_apply(base_quat_w, self._neutral_target.expand(len(env_ids), 3)) + base_pos_w
         self._observed[env_ids] = self._neutral_target
         self._frames[:, env_ids] = self._neutral_target.view(1, 1, 3)
@@ -594,7 +597,7 @@ class UniformPunchCommandCfg(CommandTermCfg):
     # v5.5 Expert Frame-179 retracted right-back boxing guard fist position relative to torso_link (exact MuJoCo FK)
     ready_fist_torso: tuple = (0.2829, -0.1382, 0.1790)
     guard_joint_overrides: dict = None
-    neutral_target_b: tuple = (0.40, -0.12, 0.21)
+    neutral_target_b: tuple = (0.46, -0.09, 0.26)
     train_course: bool = False
     steps_per_iteration: int = 24
     start_box: tuple = ((0.34, 0.46), (-0.18, -0.06), (0.16, 0.26))
@@ -619,9 +622,10 @@ class UniformPunchCommandCfg(CommandTermCfg):
 
     @configclass
     class Ranges:
-        pos_x: tuple[float, float] = (0.30, 0.50)
-        pos_y: tuple[float, float] = (-0.24, 0.00)
-        pos_z: tuple[float, float] = (0.10, 0.32)
+        # v5.7: vision+reach sweet spot (zero Gemini-335 blind zone, invites natural waist-twist extension)
+        pos_x: tuple[float, float] = (0.38, 0.54)
+        pos_y: tuple[float, float] = (-0.22, 0.04)
+        pos_z: tuple[float, float] = (0.16, 0.36)
         punch_action_time_range: tuple[float, float] = (0.0, 1.2)
         punch_expected_time_range: tuple[float, float] = (0.08, 1.2)
 

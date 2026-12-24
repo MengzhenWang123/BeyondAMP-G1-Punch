@@ -104,6 +104,9 @@ class G1PunchRewardsCfg(RewardsCfg):
     wait_stillness = RewTerm(punch_mdp.wait_stillness, params={"command_name": "punch_command"}, weight=1.00)
     repeat_punch_penalty = RewTerm(punch_mdp.repeat_punch_penalty, params={"command_name": "punch_command"}, weight=-4.00)
     fist_overspeed_penalty = RewTerm(punch_mdp.fist_overspeed_penalty, params={"command_name": "punch_command"}, weight=-3.50)
+    # v5.8: eliminate +130 deg pelvis foot-pivoting spin while keeping waist_yaw free to twist
+    base_yaw_rate_penalty = RewTerm(punch_mdp.base_yaw_rate_penalty, params={"command_name": "punch_command"}, weight=-1.50)
+    base_heading_hold = RewTerm(punch_mdp.base_heading_hold, params={"command_name": "punch_command"}, weight=0.80)
 
 
 @configclass
