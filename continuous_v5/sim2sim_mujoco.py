@@ -255,6 +255,8 @@ class Sim:
             d.ctrl[self.aid] = self.q_def + self.scale * action
             last_action = action
             sub_hit = False
+            p_cur, R_cur = base()
+            tb_cur = R_cur.T @ (target_w - p_cur)
             for sub in range(1, DECIM + 1):
                 mj.mj_step(m, d)
                 self.kin()
@@ -262,11 +264,18 @@ class Sim:
                 vec = target_w - tp
                 dist = np.linalg.norm(vec)
                 vproj = float(tv @ vec) / max(dist, 1e-6)
+                tspd = float(np.linalg.norm(tv))
+                cos_al = vproj / max(tspd, 1e-6)
+                p_s, R_s = base()
+                vx_b = float((R_s.T @ tv)[0])
+                hx_b = float((R_s.T @ (tp - p_s))[0])
+                tx_b = float((R_s.T @ (target_w - p_s))[0])
+                fwd_ok = (vx_b > 0.50) and (cos_al > 0.70) and (hx_b <= tx_b + 0.04)
                 j = step * DECIM + sub - 1
-                p_dist[j], p_vel[j] = dist, vproj
+                p_dist[j], p_vel[j] = dist, (vproj if fwd_ok else -abs(vproj))
                 if phase == ATTACK:
                     ticks = (k - sampled_at) * DECIM + sub
-                    if 50 <= ticks <= 240 and dist < 0.03 and vproj > 0.5:
+                    if 16 <= ticks <= 240 and dist < 0.03 and vproj > 0.5 and fwd_ok:
                         sub_hit = True
             k += 1
             if phase == ATTACK and sub_hit and not paid:
@@ -343,7 +352,7 @@ def analyze(results):
     alive = np.array([r["fell_at"] < 0 for r in results])
     all4 = alive.copy()
     for bi, (lbl, t_atk, t_wait, clear, t_end) in enumerate(SCHEDULE):
-        lo, hi = t_atk * 4 + 50, t_atk * 4 + 240
+        lo, hi = t_atk * 4 + 16, t_atk * 4 + 240
         h = {3: np.zeros(n, bool), 4: np.zeros(n, bool), 5: np.zeros(n, bool)}
         rep = rep8 = 0
         mind = []
