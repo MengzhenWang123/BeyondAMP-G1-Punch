@@ -30,7 +30,7 @@ OMEGA = 2.0 * np.pi * 10.0
 ZETA = 2.0
 A5020, A7520_14, A7520_22, A4010 = 0.003609725, 0.010177520, 0.025101925, 0.00425
 
-READY_FIST = np.array([0.2633, -0.1215, 0.2391])  # v5.4 Candidate-3 chest-guard ready fist pos in torso frame
+READY_FIST = np.array([0.2829, -0.1382, 0.1790])  # v5.5 Expert Frame-179 retracted chest-guard ready fist pos in torso frame
 NEUTRAL = np.array([0.40, -0.12, 0.21])
 FIST_OFFSET = np.array([0.167, 0.039, 0.006])
 DT = 0.005
@@ -266,7 +266,7 @@ class Sim:
                 p_dist[j], p_vel[j] = dist, vproj
                 if phase == ATTACK:
                     ticks = (k - sampled_at) * DECIM + sub
-                    if 60 <= ticks <= 240 and dist < 0.03 and vproj > 0.5:
+                    if 50 <= ticks <= 240 and dist < 0.03 and vproj > 0.5:
                         sub_hit = True
             k += 1
             if phase == ATTACK and sub_hit and not paid:
@@ -343,7 +343,7 @@ def analyze(results):
     alive = np.array([r["fell_at"] < 0 for r in results])
     all4 = alive.copy()
     for bi, (lbl, t_atk, t_wait, clear, t_end) in enumerate(SCHEDULE):
-        lo, hi = t_atk * 4 + 60, t_atk * 4 + 240
+        lo, hi = t_atk * 4 + 50, t_atk * 4 + 240
         h = {3: np.zeros(n, bool), 4: np.zeros(n, bool), 5: np.zeros(n, bool)}
         rep = rep8 = 0
         mind = []

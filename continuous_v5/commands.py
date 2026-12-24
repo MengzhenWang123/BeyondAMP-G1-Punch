@@ -445,7 +445,15 @@ class UniformPunchCommand(CommandTerm):
         inside = in_attack & (ticks >= round(lo / env.physics_dt)) & (ticks <= round(hi / env.physics_dt))
 
         dist, vel_proj = self._hand_target_kinematics()
-        matches = in_attack & (dist < self._radius) & (vel_proj > self.cfg.hit_check.vel_min)
+        # v5.6: strict forward straight-punch impact (blocks backward pull-through & sideways grazing)
+        hand_vel_w = self.hand_lin_vel_w
+        hand_spd = hand_vel_w.norm(dim=-1).clamp_min(1e-6)
+        cos_align = vel_proj / hand_spd
+        root_q = self.robot.data.root_quat_w
+        vx_b = quat_apply_inverse(root_q, hand_vel_w)[:, 0]
+        hand_x_b = quat_apply_inverse(root_q, self.hand_pos_w - self.robot.data.root_pos_w)[:, 0]
+        forward_strike = (vx_b > 0.50) & (cos_align > 0.70) & (hand_x_b <= self._p_target_b[:, 0] + 0.04)
+        matches = in_attack & (dist < self._radius) & (vel_proj > self.cfg.hit_check.vel_min) & forward_strike
         self._sub_geom |= matches
         self._sub_hit |= matches & inside
 
@@ -615,7 +623,7 @@ class UniformPunchCommandCfg(CommandTermCfg):
         pos_y: tuple[float, float] = (-0.24, 0.00)
         pos_z: tuple[float, float] = (0.10, 0.32)
         punch_action_time_range: tuple[float, float] = (0.0, 1.2)
-        punch_expected_time_range: tuple[float, float] = (0.25, 1.2)
+        punch_expected_time_range: tuple[float, float] = (0.08, 1.2)
 
     hit_check: HitCheck = HitCheck()
     ranges: Ranges = Ranges()

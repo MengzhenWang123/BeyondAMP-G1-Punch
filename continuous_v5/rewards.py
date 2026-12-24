@@ -23,12 +23,17 @@ def punch_dist_reward(env: "ManagerBasedRLEnv", command_name: str):
 
 
 def punch_velocity_reward_raw(env: "ManagerBasedRLEnv", command_name: str):
+    from isaaclab.utils.math import quat_apply_inverse
     command: "UniformPunchCommand" = env.command_manager.get_term(command_name)
     dir_vec = command.target_pos_w - command.hand_pos_w
     dir_unit = dir_vec / dir_vec.norm(dim=-1, keepdim=True).clamp_min(1e-6)
-    vel_proj = torch.sum(command.hand_lin_vel_w * dir_unit, dim=-1)
-    # v5.3: cap velocity reward at 2.0 m/s for safe real-robot punch speed
-    return torch.clamp(vel_proj, min=0.0, max=2.0)
+    hand_vel_w = command.hand_lin_vel_w
+    vel_proj = torch.sum(hand_vel_w * dir_unit, dim=-1)
+    vx_b = quat_apply_inverse(command.robot.data.root_quat_w, hand_vel_w)[:, 0]
+    cos_align = (vel_proj / hand_vel_w.norm(dim=-1).clamp_min(1e-6)).clamp(0.0, 1.0)
+    # v5.6: only reward forward aligned punch velocity, capped at 1.5 m/s for calm real-robot speed
+    forward_mask = (vx_b > 0.0).float()
+    return torch.clamp(vel_proj, min=0.0, max=1.5) * cos_align * forward_mask
 
 
 def punch_velocity_reward(env: "ManagerBasedRLEnv", command_name: str):
@@ -110,10 +115,10 @@ def wait_ready_pose(env: "ManagerBasedRLEnv", command_name: str):
 
 
 def fist_overspeed_penalty(env: "ManagerBasedRLEnv", command_name: str):
-    """v5.3: penalize fist linear speed above 2.4 m/s to keep peak punch speed in 2.0-2.5 m/s safe band."""
+    """v5.6: penalize fist linear speed above 1.8 m/s to keep peak punch speed in 1.6-2.1 m/s calm safe band."""
     c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
     speed = c.hand_lin_vel_w.norm(dim=1)
-    return ((speed - 2.4) / 1.0).clamp(0.0, 3.0)
+    return ((speed - 1.8) / 1.0).clamp(0.0, 3.0)
 
 
 def wait_stillness(env: "ManagerBasedRLEnv", command_name: str):

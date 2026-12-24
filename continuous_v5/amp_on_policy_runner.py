@@ -85,8 +85,8 @@ class AMPOnPolicyRunner:
         self.critic_warmup_iters = int(os.environ.get("V5_CRITIC_WARMUP", "30"))
         self._actor_frozen = False
         # Phase-specific AMP weights: [WAIT, ATTACK, RECOVER]
-        # v5.4: balanced AMP style during ATTACK (0.25) with absolute joint_pos alignment
-        self.phase_amp_lerp = torch.tensor([0.00, 0.25, 0.05], device=self.device, dtype=torch.float32)
+        # v5.6: slightly stronger AMP style during ATTACK (0.30) to encourage human torso-twist straight punch
+        self.phase_amp_lerp = torch.tensor([0.00, 0.30, 0.05], device=self.device, dtype=torch.float32)
 
         _, _ = self.env.reset()
 
@@ -119,11 +119,12 @@ class AMPOnPolicyRunner:
         ball._task_counts.zero_()
         amp_sync.start(self.alg)
 
-        tot_iter = self.current_learning_iteration + num_learning_iterations
-        for it in range(self.current_learning_iteration, tot_iter):
+        start_iter = self.current_learning_iteration
+        tot_iter = start_iter + num_learning_iterations
+        for it in range(start_iter, tot_iter):
             # Critic warmup: freeze actor + std during early warm-start iters so distorted GAE
-            # from 3s->12s return scale jump cannot corrupt the pretrained 3cm punch actor.
-            should_freeze = (self.base_checkpoint is not None) and (it < self.critic_warmup_iters)
+            # from reward-definition change cannot corrupt the pretrained punch actor.
+            should_freeze = (self.base_checkpoint is not None) and ((it - start_iter) < self.critic_warmup_iters)
             if should_freeze != self._actor_frozen:
                 for p in self.alg.actor_critic.actor.parameters():
                     p.requires_grad_(not should_freeze)
