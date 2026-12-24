@@ -99,12 +99,14 @@ def fist_late_speed(env: "ManagerBasedRLEnv", command_name: str):
 
 
 def wait_ready_pose(env: "ManagerBasedRLEnv", command_name: str):
-    """Encourage standing in Candidate-3 boxing guard posture during WAIT and late RECOVER (arm-weighted)."""
+    """v5.5: Encourage Expert Frame-179 boxing guard (11 upper-body joints, per-joint mean wide+linear kernel)."""
     c: "UniformPunchCommand" = env.command_manager.get_term(command_name)
     d = c.robot.data
-    q_err2 = ((d.joint_pos - c._guard_joint_pos).square() * c._arm_joint_weights).sum(-1)
-    gate = _recover_gate(c, delay=0.30, ramp=0.40) + c.is_wait.float()
-    return gate.clamp(0.0, 1.0) * torch.exp(-q_err2 / 1.8)
+    diff = d.joint_pos[:, c._upper_joint_ids] - c._upper_guard_pos
+    q_mse = (diff.square() * c._upper_joint_weights).sum(-1)
+    q_mae = (diff.abs() * c._upper_joint_weights).sum(-1)
+    gate = _recover_gate(c, delay=0.20, ramp=0.35) + c.is_wait.float()
+    return gate.clamp(0.0, 1.0) * (0.5 * torch.exp(-q_mse / 0.35) + 0.5 * torch.exp(-q_mae / 0.45))
 
 
 def fist_overspeed_penalty(env: "ManagerBasedRLEnv", command_name: str):

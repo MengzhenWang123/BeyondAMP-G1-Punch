@@ -30,7 +30,7 @@ OMEGA = 2.0 * np.pi * 10.0
 ZETA = 2.0
 A5020, A7520_14, A7520_22, A4010 = 0.003609725, 0.010177520, 0.025101925, 0.00425
 
-READY_FIST = np.array([0.22258, -0.20124, -0.19904])
+READY_FIST = np.array([0.2633, -0.1215, 0.2391])  # v5.4 Candidate-3 chest-guard ready fist pos in torso frame
 NEUTRAL = np.array([0.40, -0.12, 0.21])
 FIST_OFFSET = np.array([0.167, 0.039, 0.006])
 DT = 0.005
@@ -215,6 +215,7 @@ class Sim:
         p_dist = np.zeros(n_sub)
         p_vel = np.zeros(n_sub)
         spd = np.zeros(T_STEPS); ferr = np.zeros(T_STEPS); tilt = np.zeros(T_STEPS); bspd = np.zeros(T_STEPS)
+        floc = np.zeros((T_STEPS, 3))
         ph_hist = np.zeros(T_STEPS, dtype=int)
         traj = None
         if save:
@@ -285,6 +286,7 @@ class Sim:
             local = Rt.T @ (tp - d.xpos[self.torso])
             spd[step] = np.linalg.norm(tv)
             ferr[step] = np.linalg.norm(local - READY_FIST)
+            floc[step] = local
             tilt[step] = np.degrees(np.arccos(np.clip(1.0 - 2.0 * (Rt[0, 2] ** 2 + Rt[1, 2] ** 2) * 0 - 0.0, -1, 1))) if False else \
                 np.degrees(np.arccos(np.clip(Rt[2, 2], -1.0, 1.0)))
             bspd[step] = np.linalg.norm(R.T @ d.qvel[:3])
@@ -301,7 +303,7 @@ class Sim:
                 break
 
         n_done = step + 1
-        out = dict(fell_at=fell_at, n_done=n_done, p_dist=p_dist, p_vel=p_vel, spd=spd, ferr=ferr, tilt=tilt,
+        out = dict(fell_at=fell_at, n_done=n_done, p_dist=p_dist, p_vel=p_vel, spd=spd, ferr=ferr, floc=floc, tilt=tilt,
                    bspd=bspd, phase=ph_hist)
         if save:
             if n_done < T_STEPS:  # pad with last frame so the video has constant length
@@ -376,10 +378,11 @@ def analyze(results):
         for name, a0, a1 in (("WAIT_INIT_0.5_2.0s", 25, 100), ("REC_A_4.2_5.5s", 210, 275), ("REC_B_8.0_10.0s", 400, 475),
                              ("FINAL_WAIT_15.5_18s", 775, 900)):
             fe = np.median([r["ferr"][a0:a1].mean() for r in surv]) * 100
+            fl = np.median([r["floc"][a0:a1].mean(axis=0) for r in surv], axis=0) * 100
             hs = np.median([r["spd"][a0:a1].mean() for r in surv])
             tl = np.median([r["tilt"][a0:a1].mean() for r in surv])
             bs = np.median([r["bspd"][a0:a1].mean() for r in surv])
-            print(f"SEG_{name} | fist_err_cm={fe:.2f} | hand_spd={hs:.3f} | tilt_deg={tl:.2f} | base_spd={bs:.3f}", flush=True)
+            print(f"SEG_{name} | fist_err_cm={fe:.2f} | fist_xyz_cm=({fl[0]:+.1f},{fl[1]:+.1f},{fl[2]:+.1f}) | hand_spd={hs:.3f} | tilt_deg={tl:.2f} | base_spd={bs:.3f}", flush=True)
         att = np.concatenate([r["spd"][r["phase"] == ATTACK] for r in surv])
         pk = [r["spd"][(r["phase"] == ATTACK)].max() for r in surv if (r["phase"] == ATTACK).any()]
         print(f"ATTACK_HAND_SPEED | mean={att.mean():.2f} p95={np.percentile(att,95):.2f} peak_median={np.median(pk):.2f} "

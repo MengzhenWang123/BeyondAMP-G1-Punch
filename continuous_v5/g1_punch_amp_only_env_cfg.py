@@ -14,14 +14,18 @@ from isaaclab.envs import mdp
 
 
 GUARD_JOINT_OVERRIDES = {
-    "right_shoulder_pitch_joint": 0.30,
-    "right_shoulder_roll_joint": -0.30,
+    # v5.5 Expert Frame-179 retracted boxing guard (right_elbow=-0.70 has 0.19 rad margin from -0.89 soft limit)
+    "waist_yaw_joint": 0.0,
+    "waist_roll_joint": 0.0,
+    "waist_pitch_joint": 0.0,
+    "right_shoulder_pitch_joint": 0.35,
+    "right_shoulder_roll_joint": -0.38,
     "right_shoulder_yaw_joint": -0.05,
-    "right_elbow_joint": -0.85,
-    "left_shoulder_pitch_joint": 0.05,
-    "left_shoulder_roll_joint": 0.25,
-    "left_shoulder_yaw_joint": 0.05,
-    "left_elbow_joint": -0.70,
+    "right_elbow_joint": -0.70,
+    "left_shoulder_pitch_joint": -0.13,
+    "left_shoulder_roll_joint": 0.30,
+    "left_shoulder_yaw_joint": 0.03,
+    "left_elbow_joint": -0.40,
 }
 
 
@@ -92,11 +96,11 @@ class G1PunchRewardsCfg(RewardsCfg):
     punch_success_reward = RewTerm(punch_mdp.punch_success_reward, params={"command_name": "punch_command"}, weight=250.0)
     punch_post_hit_stability_reward = RewTerm(punch_mdp.punch_post_hit_stability_reward, params={"command_name": "punch_command"}, weight=0.30)
 
-    # v5.4: Candidate-3 guard WAIT/RECOVER (gentle upright 0.60, ATTACK free to lean/crouch) + stronger speed cap (-3.5)
+    # v5.5: Expert Frame-179 guard WAIT/RECOVER (strong non-deadzone upper-body guard 2.50, ATTACK free to lean/crouch)
     fist_return = RewTerm(punch_mdp.fist_return, params={"command_name": "punch_command"}, weight=1.50)
     torso_upright = RewTerm(punch_mdp.torso_upright, params={"command_name": "punch_command"}, weight=0.60)
     fist_late_speed = RewTerm(punch_mdp.fist_late_speed, params={"command_name": "punch_command"}, weight=-1.20)
-    wait_ready_pose = RewTerm(punch_mdp.wait_ready_pose, params={"command_name": "punch_command"}, weight=1.20)
+    wait_ready_pose = RewTerm(punch_mdp.wait_ready_pose, params={"command_name": "punch_command"}, weight=2.50)
     wait_stillness = RewTerm(punch_mdp.wait_stillness, params={"command_name": "punch_command"}, weight=1.00)
     repeat_punch_penalty = RewTerm(punch_mdp.repeat_punch_penalty, params={"command_name": "punch_command"}, weight=-4.00)
     fist_overspeed_penalty = RewTerm(punch_mdp.fist_overspeed_penalty, params={"command_name": "punch_command"}, weight=-3.50)
