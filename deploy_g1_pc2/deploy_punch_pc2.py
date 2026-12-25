@@ -44,8 +44,10 @@ HG_NAMES = [
 ]
 
 NEUTRAL = np.array([0.46, -0.09, 0.26], dtype=np.float64)
-BOX_LO = np.array([0.30, -0.24, 0.10], dtype=np.float64)
-BOX_HI = np.array([0.54,  0.04, 0.36], dtype=np.float64)
+# Raw-camera trigger box mapped to v6.0-widebox after (-1.5, 0.0, -5.3) cm hand-eye calibration:
+# calibrated target lands in X: 36.5..54.0 cm, Y: -28..+12 cm, Z: 7.7..41.7 cm
+BOX_LO = np.array([0.38, -0.28, 0.13], dtype=np.float64)
+BOX_HI = np.array([0.555, 0.12, 0.47], dtype=np.float64)
 WAIT, ATTACK, RECOVER = 0, 1, 2
 
 
@@ -135,9 +137,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--iface", default="eth0", help="PC2 wired interface connected to PC1 (default: eth0)")
     ap.add_argument("--policy", required=True, help="Path to policy_3700.npz or policy_4100.npz")
-    ap.add_argument("--z-comp", type=float, default=0.025, help="Dexterous hand Z gravity-sag compensation in meters (default +0.025 for 383g Revo2; 0.0 for default hand)")
-    ap.add_argument("--x-comp", type=float, default=0.057, help="Dexterous hand X fist-length compensation in meters (+0.057 for clenched Revo2; 0.0 for default hand)")
-    ap.add_argument("--y-comp", type=float, default=0.035, help="Dexterous hand Y lateral-offset compensation in meters (+0.035 for Revo2 vs rubber-hand Y offset; 0.0 for default hand)")
+    ap.add_argument("--z-comp", type=float, default=-0.053, help="Hand-eye Z calibration offset in meters (-0.053 calibrated on real G1 Gemini335 vs fist)")
+    ap.add_argument("--x-comp", type=float, default=-0.015, help="Hand-eye X calibration offset in meters (-0.015 calibrated on real G1 Gemini335 vs fist)")
+    ap.add_argument("--y-comp", type=float, default=0.0, help="Hand-eye Y calibration offset in meters (0.0 calibrated: +0.23cm residual)")
+    ap.add_argument("--idle-alpha", type=float, default=1.0, help="Idle WAIT blend target (1.0=native upright WAIT for v5.9; 0.35 for v5.8)")
     ap.add_argument("--ball-color", default="red", choices=["red", "green", "orange", "yellow"])
     ap.add_argument("--no-camera", action="store_true", help="Disable Gemini 335 camera (for first bring-up / 't' dry-run punch)")
     ap.add_argument("--dry-run", action="store_true", help="Read-only rt/lowstate check without sending rt/lowcmd")
@@ -153,8 +156,6 @@ def main():
     kd_hg = np.array([2.0 * ZETA * joint_params(n)[0] * OMEGA for n in HG_NAMES], dtype=np.float64)
     q_def_hg = np.array([default_pos(n) for n in HG_NAMES], dtype=np.float64)
     fist_offset = DEFAULT_FIST_OFFSET.copy()
-    fist_offset[0] -= args.x_comp  # Real Revo2 knuckle X offset for encoder FK retract trigger
-    fist_offset[1] -= args.y_comp  # Real Revo2 knuckle Y offset (center vs rubber-hand +3.9cm palm offset)
 
     ChannelFactoryInitialize(0, args.iface)
     state_lock_box = {"msg": None, "ts": 0.0}
@@ -318,14 +319,19 @@ def main():
                     in_box = np.all(xyz_p >= BOX_LO) and np.all(xyz_p <= BOX_HI)
                     if phase == WAIT and in_box and (loop_t0 - last_recover_end > 1.0):
                         if not vis_hist or (ts_cam != vis_hist[-1][0]):
-                            if vis_hist and (np.linalg.norm(xyz_p - vis_hist[-1][1]) > 0.04 or (loop_t0 - vis_hist[-1][2]) > 0.25):
+                            if vis_hist and (loop_t0 - vis_hist[-1][2]) > 0.25:
                                 vis_hist.clear()
                             vis_hist.append((ts_cam, xyz_p.copy(), loop_t0))
-                        if len(vis_hist) >= 3:
-                            target_b_latched = np.median([h[1] for h in vis_hist[-3:]], axis=0)
-                            vis_hist.clear()
-                            phase = ATTACK; paid_est = False; atk_t0 = phase_t0 = loop_t0; hit_mark_t = -1.0
-                            print(f"[VISION] Ball stable (3f) -> ATTACK {np.round(target_b_latched*100,1)} cm", flush=True)
+                            if len(vis_hist) > 5:
+                                vis_hist.pop(0)
+                        if len(vis_hist) >= 5:
+                            pts = np.asarray([h[1] for h in vis_hist[-5:]], dtype=np.float64)
+                            med = np.median(pts, axis=0)
+                            if float(np.max(np.linalg.norm(pts - med, axis=1))) < 0.020:
+                                target_b_latched = med
+                                vis_hist.clear()
+                                phase = ATTACK; paid_est = False; atk_t0 = phase_t0 = loop_t0; hit_mark_t = -1.0
+                                print(f"[VISION] Ball steady (5f, <2cm) -> ATTACK {np.round(target_b_latched*100,1)} cm", flush=True)
                     elif phase == ATTACK and in_box:
                         # Lock target once fist is within 15cm so swinging arm occlusion never corrupts aim
                         if np.linalg.norm(target_b_latched - fist_b) > 0.15 and np.linalg.norm(xyz_p - target_b_latched) < 0.08:
@@ -335,16 +341,15 @@ def main():
                 elif phase == WAIT:
                     vis_hist.clear()
 
-            # Zero-GT strict_fk_40ms state machine (verified 95.6-96.9% 3cm / 100% 5cm in Sim2Sim)
+            # Zero-GT strict_fk_40ms state machine (compare encoder FK against calibrated target xyz_cal)
             if phase == ATTACK:
                 elapsed = loop_t0 - atk_t0
+                xyz_cal = target_b_latched + np.array([args.x_comp, args.y_comp, args.z_comp], dtype=np.float64)
                 if elapsed >= 0.08 and hit_mark_t < 0.0:
-                    vec_e = target_b_latched - fist_b
+                    vec_e = xyz_cal - fist_b
                     dist_e = float(np.linalg.norm(vec_e))
-                    vproj_e = float(vel_b @ vec_e) / max(dist_e, 1e-6)
-                    cos_e = vproj_e / max(float(np.linalg.norm(vel_b)), 1e-6)
-                    if (dist_e < 0.045 and vel_b[0] > 0.40) or (
-                        elapsed >= 0.14 and fist_b[0] >= target_b_latched[0] - 0.015 and dist_e < 0.070
+                    if (dist_e < 0.040 and vel_b[0] > 0.40) or (
+                        elapsed >= 0.22 and fist_b[0] >= xyz_cal[0] - 0.015 and dist_e < 0.065
                     ):
                         hit_mark_t = loop_t0
                 if (hit_mark_t > 0.0 and (loop_t0 - hit_mark_t) >= 0.04) or elapsed >= 0.65:
@@ -371,8 +376,8 @@ def main():
                 cmd_tail = np.array([1.0, 0.0, 0.0, 1.0, float(paid_est), rec], dtype=np.float64)
             else:
                 xyz_cmd = NEUTRAL
-                # Stay in upright chest-guard blend (alpha=0.35: tilt 2.7 deg vs 18 deg in pure WAIT!)
-                b_alpha = min(max((loop_t0 - wait_blend_t0) / 1.0, 0.0), 1.0) * 0.35
+                # Smooth 0.8s RECOVER->WAIT blend (idle_alpha=1.0 for v5.9 native 2.4-deg upright WAIT; 0.35 for v5.8)
+                b_alpha = min(max((loop_t0 - wait_blend_t0) / 0.8, 0.0), 1.0) * args.idle_alpha
                 rec_tail = np.array([1.0, 0.0, 0.0, 1.0, 1.0, 1.0], dtype=np.float64)
                 wait_tail = np.array([1.0, 0.0, 1.0, 0.0, 0.0, 0.0], dtype=np.float64)
                 cmd_tail = (1.0 - b_alpha) * rec_tail + b_alpha * wait_tail
