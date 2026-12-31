@@ -313,7 +313,7 @@ def main():
                         else:
                             far_since = None
 
-                        if mode == MODE_PUNCH and phase == WAIT and in_box and (loop_t0 - last_recover_end > 1.0):
+                        if mode == MODE_PUNCH and phase == WAIT and in_box and (loop_t0 - last_recover_end > 1.0) and (loop_t0 - blend_t0 >= BLEND_DUR):
                             if not vis_hist or (ts_cam != vis_hist[-1][0]):
                                 if vis_hist and (loop_t0 - vis_hist[-1][2]) > 0.25:
                                     vis_hist.clear()
