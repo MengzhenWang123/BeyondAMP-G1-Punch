@@ -290,21 +290,28 @@ def main():
                     xyz_cal = xyz_p + comp_vec
                     ball_cal_log = xyz_cal.copy()
 
+                    z_ok = 0.05 <= float(xyz_cal[2]) <= 0.45
+
                     if mode == MODE_WALK:
-                        raw_cmd, in_sweet = compute_approach_cmd(xyz_cal)
-                        # Smooth velocity slew rate so walking policy never sees command snaps
-                        vel_cmd = 0.80 * vel_cmd + 0.20 * raw_cmd
-                        if in_sweet and float(np.linalg.norm(wb)) < 0.35:
-                            if calm_since is None:
-                                calm_since = loop_t0
-                            elif (loop_t0 - calm_since) >= 0.40:
-                                switch_mode(MODE_PUNCH, loop_t0, f"arrived at ball {np.round(xyz_cal*100,1)} cm (R={rad_m*100:.1f}cm)")
-                        else:
+                        if not z_ok:
+                            # Ignore out-of-height targets (e.g. red floor mats/shoes or overhead red objects)
+                            vel_cmd *= 0.85
                             calm_since = None
+                        else:
+                            raw_cmd, in_sweet = compute_approach_cmd(xyz_cal)
+                            # Smooth velocity slew rate so walking policy never sees command snaps
+                            vel_cmd = 0.80 * vel_cmd + 0.20 * raw_cmd
+                            if in_sweet and float(np.linalg.norm(wb)) < 0.35:
+                                if calm_since is None:
+                                    calm_since = loop_t0
+                                elif (loop_t0 - calm_since) >= 0.40:
+                                    switch_mode(MODE_PUNCH, loop_t0, f"arrived at ball {np.round(xyz_cal*100,1)} cm (R={rad_m*100:.1f}cm)")
+                            else:
+                                calm_since = None
                     else:
-                        # MODE_PUNCH: trigger when steady in calibrated v6.0 box, or walk if ball moved far away
+                        # MODE_PUNCH: trigger when steady in calibrated v6.0 box, or walk if valid-height ball moved far away
                         in_box = bool(np.all(xyz_cal >= CAL_BOX_LO) and np.all(xyz_cal <= CAL_BOX_HI))
-                        too_far = (xyz_cal[0] > 0.62) or (xyz_cal[0] < 0.32) or (abs(xyz_cal[1] - GOAL_Y) > 0.24)
+                        too_far = z_ok and ((xyz_cal[0] > 0.62) or (xyz_cal[0] < 0.32) or (abs(xyz_cal[1] - GOAL_Y) > 0.24))
                         if phase == WAIT and too_far and (loop_t0 - last_recover_end > 0.8):
                             if far_since is None:
                                 far_since = loop_t0
