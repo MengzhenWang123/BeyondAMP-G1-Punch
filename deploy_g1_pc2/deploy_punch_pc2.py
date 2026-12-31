@@ -44,10 +44,10 @@ HG_NAMES = [
 ]
 
 NEUTRAL = np.array([0.46, -0.09, 0.26], dtype=np.float64)
-# Raw-camera trigger box mapped to v6.0-widebox after (-1.5, 0.0, -5.3) cm hand-eye calibration:
-# calibrated target lands in X: 36.5..54.0 cm, Y: -28..+12 cm, Z: 7.7..41.7 cm
-BOX_LO = np.array([0.38, -0.28, 0.13], dtype=np.float64)
-BOX_HI = np.array([0.555, 0.12, 0.47], dtype=np.float64)
+# Calibrated target trigger box directly aligned with v6.0-widebox training envelope:
+# X: 36.5..54.0 cm, Y: -28.0..+12.0 cm, Z: 7.7..41.7 cm (pelvis frame)
+CAL_BOX_LO = np.array([0.365, -0.28, 0.077], dtype=np.float64)
+CAL_BOX_HI = np.array([0.540,  0.12, 0.417], dtype=np.float64)
 WAIT, ATTACK, RECOVER = 0, 1, 2
 
 
@@ -137,14 +137,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--iface", default="eth0", help="PC2 wired interface connected to PC1 (default: eth0)")
     ap.add_argument("--policy", required=True, help="Path to policy_3700.npz or policy_4100.npz")
-    ap.add_argument("--z-comp", type=float, default=-0.053, help="Hand-eye Z calibration offset in meters (-0.053 calibrated on real G1 Gemini335 vs fist)")
-    ap.add_argument("--x-comp", type=float, default=-0.015, help="Hand-eye X calibration offset in meters (-0.015 calibrated on real G1 Gemini335 vs fist)")
-    ap.add_argument("--y-comp", type=float, default=0.0, help="Hand-eye Y calibration offset in meters (0.0 calibrated: +0.23cm residual)")
-    ap.add_argument("--idle-alpha", type=float, default=1.0, help="Idle WAIT blend target (1.0=native upright WAIT for v5.9; 0.35 for v5.8)")
+    ap.add_argument("--z-comp", type=float, default=None, help="Fixed hand-eye mount Z offset in m (auto: -0.033 for ray/sphere_fit, -0.053 for surface)")
+    ap.add_argument("--x-comp", type=float, default=None, help="Fixed hand-eye mount X offset in m (auto: -0.044 for ray/sphere_fit, -0.015 for surface)")
+    ap.add_argument("--y-comp", type=float, default=0.0, help="Fixed hand-eye mount Y offset in m (0.0 calibrated: +0.23cm residual)")
+    ap.add_argument("--idle-alpha", type=float, default=1.0, help="Idle WAIT blend target (1.0=native upright WAIT for v5.9/v6.0; 0.35 for v5.8)")
     ap.add_argument("--ball-color", default="red", choices=["red", "green", "orange", "yellow"])
+    ap.add_argument("--detector", default="hsv", choices=["hsv", "yolo"], help="Ball detector backend (hsv or yolo)")
+    ap.add_argument("--yolo-model", default="yolov8n.pt", help="YOLO weights path when --detector yolo")
+    ap.add_argument("--center-mode", default="ray", choices=["ray", "sphere_fit", "surface"], help="3D sphere center estimation mode (ray/sphere_fit=size-adaptive, surface=legacy)")
     ap.add_argument("--no-camera", action="store_true", help="Disable Gemini 335 camera (for first bring-up / 't' dry-run punch)")
     ap.add_argument("--dry-run", action="store_true", help="Read-only rt/lowstate check without sending rt/lowcmd")
     args = ap.parse_args()
+
+    # Auto-select ball-size-independent mount residual unless explicitly overridden
+    if args.x_comp is None:
+        args.x_comp = -0.015 if args.center_mode == "surface" else -0.044
+    if args.z_comp is None:
+        args.z_comp = -0.053 if args.center_mode == "surface" else -0.033
+    comp_vec = np.array([args.x_comp, args.y_comp, args.z_comp], dtype=np.float64)
 
     from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelPublisher, ChannelSubscriber
     from unitree_sdk2py.idl.default import unitree_hg_msg_dds__LowCmd_
@@ -187,7 +197,12 @@ def main():
     tracker = None
     if not args.no_camera:
         from gemini335_ball_tracker import Gemini335BallTracker
-        tracker = Gemini335BallTracker(color_preset=args.ball_color)
+        tracker = Gemini335BallTracker(
+            color_preset=args.ball_color,
+            center_mode=args.center_mode,
+            backend=args.detector,
+            yolo_model=args.yolo_model,
+        )
         tracker.start()
 
     stop_flag = {"stop": False}
@@ -313,10 +328,11 @@ def main():
 
             # Vision update (Gemini 335 torso -> pelvis via waist FK)
             if vision_enabled and tracker is not None:
-                xyz_t, ts_cam = tracker.get_latest(max_age_s=0.15)
+                xyz_t, rad_m, ts_cam = tracker.get_latest_full(max_age_s=0.15)
                 if xyz_t is not None:
                     xyz_p = torso_point_to_pelvis(xyz_t, q_hg)
-                    in_box = np.all(xyz_p >= BOX_LO) and np.all(xyz_p <= BOX_HI)
+                    xyz_p_cal = xyz_p + comp_vec
+                    in_box = np.all(xyz_p_cal >= CAL_BOX_LO) and np.all(xyz_p_cal <= CAL_BOX_HI)
                     if phase == WAIT and in_box and (loop_t0 - last_recover_end > 1.0):
                         if not vis_hist or (ts_cam != vis_hist[-1][0]):
                             if vis_hist and (loop_t0 - vis_hist[-1][2]) > 0.25:
@@ -331,10 +347,14 @@ def main():
                                 target_b_latched = med
                                 vis_hist.clear()
                                 phase = ATTACK; paid_est = False; atk_t0 = phase_t0 = loop_t0; hit_mark_t = -1.0
-                                print(f"[VISION] Ball steady (5f, <2cm) -> ATTACK {np.round(target_b_latched*100,1)} cm", flush=True)
+                                print(
+                                    f"[VISION] Ball steady (mode={args.center_mode}, R={rad_m*100:.1f}cm, 5f <2cm) "
+                                    f"-> ATTACK cal={np.round((target_b_latched + comp_vec)*100,1)} cm",
+                                    flush=True,
+                                )
                     elif phase == ATTACK and in_box:
                         # Lock target once fist is within 15cm so swinging arm occlusion never corrupts aim
-                        if np.linalg.norm(target_b_latched - fist_b) > 0.15 and np.linalg.norm(xyz_p - target_b_latched) < 0.08:
+                        if np.linalg.norm((target_b_latched + comp_vec) - fist_b) > 0.15 and np.linalg.norm(xyz_p - target_b_latched) < 0.08:
                             target_b_latched = xyz_p.copy()
                     elif phase == WAIT:
                         vis_hist.clear()
@@ -344,7 +364,7 @@ def main():
             # Zero-GT strict_fk_40ms state machine (compare encoder FK against calibrated target xyz_cal)
             if phase == ATTACK:
                 elapsed = loop_t0 - atk_t0
-                xyz_cal = target_b_latched + np.array([args.x_comp, args.y_comp, args.z_comp], dtype=np.float64)
+                xyz_cal = target_b_latched + comp_vec
                 if elapsed >= 0.08 and hit_mark_t < 0.0:
                     vec_e = xyz_cal - fist_b
                     dist_e = float(np.linalg.norm(vec_e))
